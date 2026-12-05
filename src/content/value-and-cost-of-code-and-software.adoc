@@ -49,7 +49,7 @@ ____
 
 두 번째 주장인 소프트웨어의 개발 비용은 Anthropic의 CEO Dario Amodei가 말했습니다.
 그는 2026년 다보스 포럼에서 진행한 https://www.youtube.com/watch?v=K7F6ohcBJus[Wall Street Journal 인터뷰]에서 소프트웨어가 싸지고 어쩌면 거의 무료가 될 것이라고 했습니다.
-소프트웨어를 만든 비용을 수백만 사용자에게 나눠서 회수해야 한다는 전제가 틀릴 수 있다고 하면서, 회의 참석자끼리 대화하는 앱을 그 회의 하나를 위해 몇 센트에 만드는 상황을 예로 들었습니다.
+소프트웨어를 만든 비용을 수백만 사용자에게 나눠서 회수해야 한다는 전제가 틀릴 수 있다고 하면서, 앱 하나를 만드는 데 몇 센트(a few cents)면 될 수 있다고 했습니다.
 
 세 번째 주장인 코드의 가치는 스펙을 먼저 작성하고 코드는 AI가 생성하게 하는 Spec-Driven Development(SDD)와 함께 자주 나옵니다.
 GitHub의 https://github.com/github/spec-kit/blob/main/spec-driven.md[spec-kit 문서]는 명세가 개발의 중심이 되고 코드는 계속 다시 생성되는 산출물이 된다고 설명합니다.
