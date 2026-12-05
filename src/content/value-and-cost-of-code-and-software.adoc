@@ -41,7 +41,7 @@ InfoWorld의 2026년 10월 칼럼 https://www.infoworld.com/article/4234704/the-
 ____
 If I can feed specs into a frontier model and get a half-way functioning replica, then why am I going to buy something, especially now that the industry has moved to subscriptions?
 
-스펙을 frontier model에 넣어서 절반쯤 동작하는 복제품을 얻을 수 있다면 무엇 하러 소프트웨어를 사겠는가? 업계가 구독 방식으로 넘어간 지금은 더욱 그렇다.
+스펙을 frontier model에 넣어서 그럭저럭 동작하는 복제품을 얻을 수 있다면 무엇 하러 소프트웨어를 사겠는가? 업계가 구독 방식으로 넘어간 지금은 더욱 그렇다.
 ____
 
 다만 이 칼럼도 모든 소프트웨어가 그렇게 된다고 하지는 않습니다.
@@ -49,7 +49,7 @@ ____
 
 두 번째 주장인 소프트웨어의 개발 비용은 Anthropic의 CEO Dario Amodei가 말했습니다.
 그는 2026년 다보스 포럼에서 진행한 https://www.youtube.com/watch?v=K7F6ohcBJus[Wall Street Journal 인터뷰]에서 소프트웨어가 싸지고 어쩌면 거의 무료가 될 것이라고 했습니다.
-소프트웨어를 만든 비용을 수백만 사용자에게 나눠서 회수해야 한다는 전제가 틀릴 수 있다고 하면서, 회의 하나를 위한 앱을 몇 센트에 만드는 상황을 예로 들었습니다.
+소프트웨어를 만든 비용을 수백만 사용자에게 나눠서 회수해야 한다는 전제가 틀릴 수 있다고 하면서, 회의 참석자끼리 대화하는 앱을 그 회의 하나를 위해 몇 센트에 만드는 상황을 예로 들었습니다.
 
 세 번째 주장인 코드의 가치는 스펙을 먼저 작성하고 코드는 AI가 생성하게 하는 Spec-Driven Development(SDD)와 함께 자주 나옵니다.
 GitHub의 https://github.com/github/spec-kit/blob/main/spec-driven.md[spec-kit 문서]는 명세가 개발의 중심이 되고 코드는 계속 다시 생성되는 산출물이 된다고 설명합니다.
@@ -70,7 +70,7 @@ ____
 ____
 As the cost of code goes to zero, it is much easier for companies to reach feature parity and much harder to build a moat around single features.
 
-코드의 비용이 0으로 가면서 기업이 경쟁사와 같은 수준의 기능을 갖추기는 쉬워지고, 기능 하나로 경쟁 우위를 쌓기는 어려워진다.
+코드의 비용이 0으로 가면서 기업이 경쟁사와 같은 수준의 기능을 갖추기는 훨씬 쉬워지고, 기능 하나로 경쟁 우위를 쌓기는 훨씬 어려워진다.
 ____
 
 Optiver의 글은 소프트웨어의 가치가 없어진다고 말하지 않습니다.
@@ -96,7 +96,7 @@ Linux 커널은 누구나 kernel.org에서 소스 코드를 무료로 내려받�
 코드를 얻는 비용이 0원인 상황이 30년 넘게 이어진 선례이기도 합니다.
 가격이 0원인 이 커널을 기반으로 Android의 커널이 만들어졌습니다.
 Android는 수많은 단말에 설치되어 부가가치를 창출합니다.
-Microsoft는 2022년에 Azure 고객이 사용하는 컴퓨트 코어의 60% 이상이 Linux 기반이라고 https://azure.microsoft.com/en-us/blog/learn-how-open-source-plays-a-key-role-in-microsoft-s-cloud-strategy-with-inside-azure-for-it/[밝혔습니다].
+Microsoft는 2022년에 Azure 고객이 사용하는 컴퓨트 코어의 60%가 넘는 수가 Linux 기반이라고 https://azure.microsoft.com/en-us/blog/learn-how-open-source-plays-a-key-role-in-microsoft-s-cloud-strategy-with-inside-azure-for-it/[밝혔습니다].
 
 널리 사용되는 오픈소스 소프트웨어의 가치를 추정한 연구도 있습니다. 하버드 경영대학원의 2024년 워킹 페이퍼 https://www.hbs.edu/faculty/Pages/item.aspx?num=65230[The Value of Open Source Software]는 대상 소프트웨어를 한 번씩 다시 만드는 비용을 41억 5천만 달러로, 그 소프트웨어를 사용하는 기업들이 각자 만들어야 할 때 드는 비용을 8조 8천억 달러로 추정했습니다. 오픈소스가 없다면 기업들이 소프트웨어에 지금의 3.5배를 지출해야 한다는 계산도 함께 실었습니다. 이 추정의 표본에는 운영체제가 빠져 있어서 Linux 커널의 가치는 포함되지 않았고, 연구진은 그만큼 실제 가치보다 낮게 추정했다고 밝힙니다. 다만 이 추정은 사람이 다시 작성하는 인건비로 계산한 값이라서, AI로 다시 작성하는 비용이 내려가면 같은 방식의 추정치는 줄어듭니다.
 
@@ -147,7 +147,7 @@ Cursor의 개발자 Lauren Tan은 2026년 8월의 워크숍 https://maven.com/p/
 
 [quote, Lauren Tan, How Cursor Turned AI Agents Into Better Engineers (2026년 8월)]
 ____
-(...) the most important skill you should have in your toolbox when you work with agents is verification. (...) It doesn't guarantee your agent writes good code, but it allows them to at least write correct code
+(...) the most important skill that you should have in your toolbox when you work with agents is verification. (...) It doesn't guarantee your agent writes good code, but it allows them to at least write correct code
 
 에이전트와 일할 때 도구 상자에 갖춰야 할 가장 중요한 기술은 검증이다. (...) 검증이 에이전트가 좋은 코드를 작성하도록 보장하지는 않지만, 적어도 올바른 코드를 작성하게는 해 준다.
 ____
@@ -211,7 +211,7 @@ AI가 로그를 읽고 장애 원인을 추정하거나 느린 쿼리의 개선�
 내 컴퓨터에서 나만 사용하는 프로그램은 대체로 검증 비용과 운영 비용이 작습니다.
 실행 환경이 하나이고, 모니터링할 서버가 없고, 오류가 생겨도 나만 불편하며, 즉시 고치면 됩니다.
 이런 프로그램을 AI로 만들어 본 사람이 '개발 비용이 0원에 가깝다'고 느끼는 것은 자연스럽습니다.
-Amodei가 든 예도 회의 하나를 위해 만들어서 사용하는 앱이었습니다.
+Amodei가 든 예도 회의 하나에서 참석자끼리 대화하려고 만들어 사용하는 앱이었습니다. 여러 사람이 사용하지만, 그 회의가 끝나면 필요 없어지고 오류가 나도 피해가 작다는 점은 같습니다.
 이런 프로그램은 0원까지는 아니지만 AI 도구의 구독료와 스펙을 정리할 시간만 들 정도로 저렴해졌습니다.
 
 다양한 환경에서 다양한 사용자가 사용하고 돈을 거래하는 시스템은 검증 비용과 운영 비용이 큽니다.
@@ -236,7 +236,7 @@ The entire development workflow reorganizes around specifications as the central
 개발 과정 전체가 기준이 되는 명세를 중심으로 재구성되고, 구현 계획과 코드는 계속 다시 생성되는 산출물이 된다.
 ____
 
-이 주장에는 사람이 코드를 미리 읽고 검토하지 않게 된다는 것과 코드를 보관하지 않아도 된다는 것이 함께 들어 있습니다.
+spec-kit 문서가 직접 말하지는 않지만, 이 주장을 밀고 나가면 사람이 코드를 미리 읽고 검토하지 않아도 된다는 것과 코드를 보관하지 않아도 된다는 것까지 이어집니다.
 코드를 미리 검토하지 않는 것은 일부 현장에서 이미 일어나고 있습니다.
 Lauren Tan은 앞에서 소개한 워크숍에서 에이전트가 PR을 스스로 병합하게 하고, 자신은 병합된 뒤에 확인한다고 말했습니다.
 이 절에서 반박하는 것은 코드를 보관하지 않고 스펙에서 다시 생성하면 된다는 주장입니다.
@@ -257,7 +257,7 @@ ____
 
 이 글을 작성하는 2026년 12월 초까지 이 전망은 개발 현장의 일반적인 방식이 되지 않았습니다.
 지금 널리 사용되는 AI 코딩 에이전트는 소스 코드를 생성하고, 그 코드는 기존 컴파일러가 빌드합니다.
-Kevin Cornwell이 2026년 9월에 연구 현황을 정리한 글 https://kevincornwell.com/blog/straight-to-binary-llms-machine-code/[Straight to Binary: The State of LLMs at the Machine-Code Level]에 따르면, LLM이 컴파일러에 적용할 최적화 단계를 고르거나 작은 함수의 중간 표현을 어셈블리로 바꾸는 연구는 있지만 이것도 소스 코드에서 만든 중간 표현을 입력으로 받습니다.
+Kevin Cornwell이 2026년 9월에 연구 현황을 정리한 글 https://kevincornwell.com/blog/straight-to-binary-llms-machine-code/[Straight to Binary: The State of LLMs at the Machine-Code Level]에 따르면, LLM이 컴파일러에 적용할 최적화 단계를 고르거나 작은 함수의 중간 표현을 어셈블리로 바꾸는 연구는 있지만 이것도 소스 코드에서 만든 중간 표현을 입력으로 받습니다. 범용 모델이 소스 코드에서 어셈블리를 바로 생성하게 한 평가도 소개하는데, 컴파일에 성공하는 비율이 낮았습니다.
 
 자연어 명세에서 실행 파일의 바이트를 바로 생성한 공개 실험은 있습니다.
 https://github.com/lusob/nlc[nlc] 실험은 테스트에 실패하면 오류를 모델에 돌려주며 다시 생성하는 루프로 439바이트 크기의 HTTP 서버를 생성했습니다.
@@ -316,7 +316,7 @@ ____
 
 그는 2008년의 글 https://martinfowler.com/bliki/ModelDrivenSoftwareDevelopment.html[Model Driven Software Development]에서도 모델이 그 자체로 프로그래밍 언어보다 높은 추상화라는 전제에 동의하지 않는다고 했고, 모델을 편집하는 도구가 소스 관리 같은 실무 문제를 일으킨다는 점도 들었습니다.
 
-실증 연구는 전체를 대체한 경우는 드물고 부분에 적용해서 성과를 얻었다고 보고합니다. 2014년 IEEE Software에 실린 https://www.infoq.com/articles/the-state-of-practice-in-model-driven-engineering[The State of Practice in Model-Driven Engineering]은 실무자 450명을 설문하고 22명을 인터뷰했습니다. 이 연구에 따르면 모델에서 시스템 전체를 생성하는 경우는 드물었고, 개발자들은 시스템의 핵심 부분을 만드는 데 모델을 적용했습니다. 코드 생성의 생산성에 관한 보고는 27% 손실에서 800% 향상까지 차이가 컸고, 연구진은 대부분의 회사가 20~30%의 향상을 경험하는 것으로 보았습니다. 경영진의 지시로 도입한 조직은 대체로 어려움을 겪었습니다.
+실증 연구는 전체를 대체한 경우는 드물고 부분에 적용해서 성과를 얻었다고 보고합니다. 2014년 IEEE Software에 실린 https://www.infoq.com/articles/the-state-of-practice-in-model-driven-engineering[The State of Practice in Model-Driven Engineering]은 실무자 450명을 설문하고 22명을 인터뷰했습니다. 이 연구에 따르면 모델에서 시스템 전체를 생성하는 경우는 드물었고, 개발자들은 시스템의 핵심 부분을 만드는 데 모델을 적용했습니다. 연구진은 선행 연구를 인용해 코드 생성의 생산성에 관한 보고가 27% 손실에서 800% 향상까지 차이가 크고, 대부분의 회사는 20~30% 향상을 경험하는 것으로 보인다고 소개했습니다. 그리고 MDE에 드는 교육 비용과 조직 변화가 그 정도의 향상을 쉽게 상쇄한다고 덧붙였습니다. 경영진의 지시로 도입한 조직은 대체로 어려움을 겪었습니다.
 
 Martin Fowler의 사이트에 실린 Birgitta Böckeler의 2025년 글 https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html[Understanding Spec-Driven-Development: Kiro, spec-kit, and Tessl]은 사람이 스펙만 고치고 코드는 손대지 않는 방식(spec-as-source)이 MDD와 닮았다고 지적합니다. 글쓴이는 MDD가 비즈니스 애플리케이션 개발에 정착하지 못한 이유로 어중간한 추상화 수준, 과도한 부담과 제약을 들었습니다. LLM을 사용하면 미리 정의한 스펙 언어와 코드 생성기가 필요 없어지지만 그 대가로 비결정성이 따릅니다. 그래서 MDD의 경직성과 LLM의 비결정성이라는 두 단점을 함께 안게 될 수 있다고 우려했습니다.
 
@@ -389,7 +389,7 @@ ____
 
 같은 기능을 고치더라도 코드의 상태에 따라 AI가 소비하는 토큰과 시간이 달라진다는 것을 저는 실무에서 경험하고 있습니다. 중복이 많은 코드에서는 같은 로직을 여러 곳에서 찾아 고쳐야 하고, 한 곳이라도 놓치면 부작용이 생깁니다. 의도를 파악하기 어려운 코드에서는 AI가 주변 코드를 더 많이 읽고도 의도와 다르게 고칠 가능성이 커집니다. 비슷한 관심사가 여러 파일과 디렉터리에 흩어져 있으면 관련 코드를 찾느라 AI가 읽는 파일이 늘어나고, 그만큼 입력 토큰과 시간이 늘어납니다.
 
-그래서 저는 클린 코드가 사람뿐 아니라 AI를 위해서도 필요하다고 생각합니다. 앞에서 소개한 Lauren Tan도 다른 발표 https://www.youtube.com/watch?v=O_zcc6Xl12g[All Code Is Slop (Except Mine)]에서 같은 방향의 경험을 소개했습니다. 에이전트는 코드베이스에 있는 임시방편을 정해진 패턴으로 받아들여 따라 하므로, 더 이상 사용하지 않는 코드를 먼저 정리하고 리뷰에서 반복되는 지적은 lint 규칙 같은 자동 검사로 바꾼다는 것입니다. 그는 자신이 소비하는 토큰의 대부분이 검증에 들어간다고도 했습니다.
+그래서 저는 클린 코드가 사람뿐 아니라 AI를 위해서도 필요하다고 생각합니다. 앞에서 소개한 Lauren Tan도 다른 발표 https://www.youtube.com/watch?v=O_zcc6Xl12g[All Code Is Slop (Except Mine)]에서 같은 방향의 경험을 소개했습니다. 에이전트는 코드베이스에 있는 임시방편, 안티패턴, 더 이상 사용하지 않는 코드를 정해진 패턴으로 받아들여 따라 하므로, 에이전트를 바로잡을 때는 먼저 lint 규칙으로 안티패턴이 새로 생기지 않게 막고 기존 코드의 안티패턴도 정리한다는 것입니다. 그는 자신이 소비하는 토큰의 대부분이 검증에 들어간다고도 했습니다.
 
 테스트를 통한 빠른 오류 피드백 사이클도 필요합니다. AI가 고친 코드의 오류를 테스트가 바로 알려 주면 AI는 그 결과를 보고 다시 고칠 수 있습니다. 테스트가 없거나 느리면 오류는 사람이 확인하거나 운영 환경에서 드러날 때까지 발견되지 않습니다. 앞에서 본 C 컴파일러 실험에서 글쓴이가 노력의 대부분을 테스트와 피드백 환경을 설계하는 데 들인 것도 같은 이유입니다.
 
@@ -419,7 +419,7 @@ LLM의 가격 대비 성능이 획기적으로 좋아지면 코드 생성 비용
 저는 '코드의 비용은 0원'이라는 말을 비용이 크게 내려갔다는 뜻의 과장이나 문학적인 표현 정도로 받아들입니다. 이 말을 근거로 검증과 테스트, 코드 보존의 가치를 과소평가하기에는 아직 이릅니다.
 
 AI의 도움으로 작성한 리만 가설의 증명이 발표되고 https://leanprover-community.github.io/blog/posts/riemann-hypothesis/[검증까지 마친] 시대입니다.
-그 증명을 믿을 수 있었던 것은 형식 언어인 Lean으로 작성되어 여러 검사기가 명제와 증명을 기계적으로 확인했기 때문입니다.
+그 증명을 믿을 수 있었던 것은 형식 언어인 Lean으로 작성되어 있었기 때문입니다. 전문가가 검토해 둔 리만 가설의 명제와 증명한 명제가 같은지를 도구로 비교했고, 증명 자체는 여러 검사기가 기계적으로 확인했습니다.
 생성한 결과를 그렇게 판정할 수단이 운영 환경에까지 갖춰지면, 코드의 비용을 0원으로 느끼는 날도 올지 모릅니다.
 하지만 다양한 환경에서 돈이 걸린 시스템을 운영하는 현장에서는 오늘은 아닙니다. 영화 '탑건: 매버릭'(2022)에서 조종사의 시대가 끝나 간다는 제독의 말에 주인공이 한 대답과 같습니다.
 
@@ -442,7 +442,7 @@ video::ow2XziL0JyE[youtube,width=315,height=560]
 ** https://www.leoniscap.com/research/zero-or-hero-a-technical-framework-for-valuing-ai-companies-(part-ii-ai-applications)[Zero or hero: A technical framework for valuing AI companies (Part II: AI applications)] (Leonis Capital, 2025)
 ** https://keon.kim/writing/cost-of-code-is-going-to-zero/[The Cost of Code Is Going to Zero] (Keon Kim, 2026)
 ** https://stratechery.com/2026/microsoft-and-software-survival/[Microsoft and Software Survival] (Ben Thompson, Stratechery, 2026)
-** https://www.youtube.com/watch?v=kv9bXtroCgE[Value Of Code Is Infinite, But Value Of Coding Is Zero: Recognize's Francisco D'Souza] (CNBC-TV18 인터뷰 영상)
+** https://www.youtube.com/watch?v=kv9bXtroCgE[Value Of Code Is Infinite, But Value Of Coding Is Zero: Recognize's Francisco D'Souza] (CNBC-TV18 인터뷰 영상, 2026): 코딩이라는 행위의 가치는 0으로 가지만 코드의 가치는 오히려 커진다는 반대 의견
 ** https://www.infoworld.com/article/4234704/the-value-of-software-is-approaching-zero.html[The value of software is approaching zero] (Andrew C. Oliver, InfoWorld, 2026)
 ** https://www.youtube.com/watch?v=K7F6ohcBJus[Watch: Anthropic CEO Dario Amodei From World Economic Forum] (The Wall Street Journal 인터뷰 영상, 2026)
 ** https://techcrunch.com/2026/03/01/saas-in-saas-out-heres-whats-driving-the-saaspocalypse/[SaaS in, SaaS out: Here's what's driving the SaaSpocalypse] (Dominic-Madori Davis, TechCrunch, 2026)
@@ -458,7 +458,7 @@ video::ow2XziL0JyE[youtube,width=315,height=560]
 * 명세에서 코드를 생성하려는 시도
 ** https://martinfowler.com/bliki/ModelDrivenArchitecture.html[Model Driven Architecture] (Martin Fowler, 2004)
 ** https://martinfowler.com/bliki/ModelDrivenSoftwareDevelopment.html[Model Driven Software Development] (Martin Fowler, 2008)
-** https://www.infoq.com/articles/the-state-of-practice-in-model-driven-engineering[The State of Practice in Model-Driven Engineering] (Jon Whittle, John Hutchinson, Mark Rouncefield, IEEE Software, 2014)
+** https://www.infoq.com/articles/the-state-of-practice-in-model-driven-engineering[The State of Practice in Model-Driven Engineering] (Jon Whittle, John Hutchinson, Mark Rouncefield, IEEE Software, 2014, InfoQ 전재)
 ** https://github.com/github/spec-kit/blob/main/spec-driven.md[Specification-Driven Development (SDD)] (GitHub spec-kit 문서)
 ** https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html[Understanding Spec-Driven-Development: Kiro, spec-kit, and Tessl] (Birgitta Böckeler, 2025)
 ** https://martinfowler.com/fragments/2026-01-08.html[Fragments: January 8] (Martin Fowler, 2026)
