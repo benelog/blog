@@ -288,8 +288,21 @@ UI도 유사합니다. 버튼의 색상과 폭을 '파란색 계열의 적당한
 ----
 
 화면 캡처를 스펙에 넣는 방법도 있습니다.
-그러나 캡처에는 320픽셀이나 1a73e8 같은 정확한 값이 담기지 않아서 AI가 픽셀을 보고 추정해야 합니다.
-웹 페이지의 캡처를 주고 코드를 생성하게 한 https://arxiv.org/abs/2403.03163[Design2Code] 벤치마크에서도 모델들은 화면의 요소를 빠짐없이 재현하고 레이아웃을 맞추는 데 한계를 보였습니다.
+버튼의 색상과 크기는 화면에 드러나므로 AI가 캡처에서 읽어 낼 수 있습니다.
+그러나 캡처는 한 순간, 한 화면 너비의 모습만 담습니다.
+결제 버튼을 누른 뒤 응답을 기다리는 동안 버튼을 비활성화해서 중복 결제를 막는지, 상품명이 길면 줄을 바꾸는지 말줄임표로 자르는지, 모바일 화면에서는 버튼이 어디로 옮겨 가는지는 캡처에 나타나지 않습니다.
+
+웹 페이지의 캡처를 주고 코드를 생성하게 한 https://arxiv.org/abs/2403.03163[Design2Code] 벤치마크도 이런 동작은 평가하지 않았습니다.
+연구진은 테스트 페이지에서 `<script>` 태그를 모두 제거해 정적인 페이지만 남겼고, 논문의 한계 절에서 다음과 같이 밝혔습니다.
+
+[quote, "Chenglei Si 외", "Design2Code: Benchmarking Multimodal Code Generation for Automated Front-End Engineering"]
+____
+Extending from static webpages to also include dynamic webpages. This also requires the evaluation to consider interactive functions beyond just visual similarity.
+
+정적인 웹 페이지에서 동적인 웹 페이지까지 포함하도록 확장해야 한다. 그러려면 평가에서도 시각적 유사도를 넘어 상호작용 기능을 고려해야 한다.
+____
+
+동작을 빼고 화면만 재현하는 이 과제에서도 모델들은 화면의 요소를 빠짐없이 재현하고 레이아웃을 맞추는 데 한계를 보였습니다.
 
 === 자연어의 모호함
 
