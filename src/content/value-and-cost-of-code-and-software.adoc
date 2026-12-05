@@ -9,7 +9,8 @@
 :toclevels: 1
 :idprefix:
 
-AI 에이전트가 코드를 생성해 주면서 '코드의 생산 비용은 0원에 가까워지고 있다', '코드의 가치는 0으로 수렴한다'는 말을 자주 접합니다. 저는 2026년 10월 네이버 D2에 기고한 https://d2.naver.com/helloworld/1975819[AI 시대의 개발자를 꿈꾸는 학생 개발자에게]에서 이 주장에 공감하기 어렵다고 밝혔습니다.
+AI 에이전트가 코드를 생성해 주면서 '코드의 생산 비용은 0원에 가까워지고 있다', '코드의 가치는 0으로 수렴한다'는 말을 자주 접합니다.
+저는 2026년 10월 네이버 D2에 기고한 https://d2.naver.com/helloworld/1975819[AI 시대의 개발자를 꿈꾸는 학생 개발자에게]에서 이 주장에 공감하기 어렵다고 밝혔습니다.
 이 글에서는 그 이유를 더 자세히 설명하겠습니다.
 
 == 구분할 네 가지 주장
@@ -40,7 +41,7 @@ AI 에이전트가 코드를 생성해 주면서 '코드의 생산 비용은 0�
 저는 위의 두 가지 해석에 대해서도 다른 의견을 가지고 있습니다.
 소프트웨어의 가치와 비용, 코드의 가치와 비용 순서로 각 주장들을 검토해보면서 위의 해석에 대한 의견도 말씀드리겠습니다.
 
-== 소프트웨어의 가치: 시장 가격 0원 != 가치 0원
+== 소프트웨어의 가치: 시장 가격 0원 != 사용 가치 0원
 
 InfoWorld의 2026년 10월 칼럼 https://www.infoworld.com/article/4234704/the-value-of-software-is-approaching-zero.html[The value of software is approaching zero]는 소프트웨어의 가치(value)가 0달러에 가까워지고 있다고 주장하고, 그 이유를 이렇게 설명합니다.
 
@@ -64,13 +65,13 @@ As the cost of code goes to zero, it is much easier for companies to reach featu
 ____
 
 InfoWorld 칼럼은 제목에 '가치(value)'라는 단어를 사용했지만, 근거와 결론은 사용자가 돈을 낼 이유에 관한 것입니다.
-이 절에서 가격은 사용자가 지불하는 금액을, 가치는 사용해서 얻는 효용을 가리킵니다.
+이 절에서 가격은 사용자가 지불하는 금액을, 사용 가치는 소프트웨어를 사용해서 얻는 효용을 가리킵니다.
 이 구분으로 보면 칼럼이 0달러에 가까워진다고 한 것은 가격입니다.
 Leonis Capital의 글은 기반 모델에 기능을 흡수당하는 AI 애플리케이션의 가치가 0으로 떨어질 수 있다고 분석하지만, 이는 경쟁 우위를 잃은 회사의 기업 가치를 평가한 것입니다.
 이 글에서 인용한 출처 가운데 효용이 0이 된다고 주장한 곳은 없습니다.
 다만 '소프트웨어의 가치가 0으로 간다'는 표현만 보면 효용까지 사라진다는 뜻으로 오해될 수 있습니다.
 
-가격이 0원이라고 효용 가치가 0원이지는 않습니다.
+가격이 0원이라고 사용 가치가 0원이지는 않습니다.
 소프트웨어를 직접 판매하지 않고도 그 소프트웨어 위에서 제공하는 서비스나 지원으로 대가를 받을 수도 있습니다.
 
 Linux가 그 사례입니다.
@@ -295,6 +296,14 @@ UI도 유사합니다. 버튼의 색상과 폭을 '파란색 계열의 적당한
 자연어는 전문가가 정밀하게 작성해도 사람마다 여러 해석이 나올 가능성이 있습니다.
 미국 메인주의 당시 초과근무 수당 면제 조항은 쉼표 하나가 없어서 두 가지로 해석되었고, 연방 항소법원은 2017년 https://media.ca1.uscourts.gov/pdf.opinions/16-1901P-01A.pdf[O'Connor v. Oakhurst Dairy] 판결에서 이 조항이 모호하다고 판단했습니다.
 
+자연어의 모호함을 줄이려는 규약도 있습니다.
+인터넷 표준 문서에서 사용하는 https://www.rfc-editor.org/rfc/rfc2119[RFC 2119](1997)는 MUST, SHOULD, MAY 같은 단어가 나타내는 요구 수준을 정의해서, 명세에서 반드시 지킬 것과 권장하는 것을 구분하게 합니다.
+그런데 SHOULD는 '특정 상황에서는 무시할 타당한 이유가 있을 수 있다'는 뜻이라 어떤 상황이 그런지는 여전히 구현하는 사람이 판단해야 합니다.
+2017년에는 이 단어들을 소문자로 표기했을 때도 같은 뜻인지가 모호하다는 이유로, https://www.rfc-editor.org/rfc/rfc8174[RFC 8174]가 대문자로 표기했을 때만 정의된 뜻을 가진다고 보완했습니다.
+항공 정비 문서에 사용하는 https://asd-ste100.org/about_STE.html[ASD-STE100 Simplified Technical English]는 단어마다 뜻과 품사를 하나씩만 허용한 약 900개의 승인 단어와 53개의 작성 규칙으로 영어 자체를 제한합니다.
+이런 규약을 따르더라도 자연어 명세는 컴파일러가 검증하는 소스 코드에 비하면 상대적으로 모호하고 느슨할 수밖에 없습니다.
+규약을 지켰는지는 사람이나 검사 도구가 확인할 수 있어도, 문장이 단 하나의 동작으로 해석되는지를 컴파일러처럼 보장해 주지는 않기 때문입니다.
+
 Edsger W. Dijkstra는 1970년대 후반에 작성한 글 https://www.cs.utexas.edu/~EWD/transcriptions/EWD06xx/EWD667.html[On the foolishness of “natural language programming”]에서 형식 언어로 작성한 텍스트의 장점을 다음과 같이 설명했습니다.
 
 [quote, Edsger W. Dijkstra, "On the foolishness of “natural language programming” (EWD667)"]
@@ -487,7 +496,7 @@ Lauren Tan이 앞의 발표에서 소프트웨어 엔지니어의 일이 정원 
 두 번째 해석에서 생산 비용에서 코드 보관이 필요 없다는 결론으로 넘어가는 단계에서는 스펙에 담기지 않는 결정과 재생성의 비결정성이 빠졌습니다.
 주장마다 정리하면 다음과 같습니다.
 
-* **소프트웨어의 가치**: 가격이 0원에 가까워지는 소프트웨어는 늘어날 것입니다. 그러나 가격과 효용 가치는 다릅니다. 가격이 0원인 Linux가 Android와 클라우드의 기반이 된 것처럼, 오랫동안 여러 환경에서 검증된 소프트웨어는 같은 기능의 코드를 새로 생성해도 쉽게 대체되지 않습니다.
+* **소프트웨어의 가치**: 가격이 0원에 가까워지는 소프트웨어는 늘어날 것입니다. 그러나 가격과 사용 가치는 다릅니다. 가격이 0원인 Linux가 Android와 클라우드의 기반이 된 것처럼, 오랫동안 여러 환경에서 검증된 소프트웨어는 같은 기능의 코드를 새로 생성해도 쉽게 대체되지 않습니다.
 * **소프트웨어의 개발 비용**: 코드를 작성하는 구간의 비용은 크게 내려갔고, 혼자 사용하는 프로그램에서는 0원에 가깝게 느껴집니다. 무엇을 만들지 찾고 정하는 비용과 검증 비용은 지금도 들고, 실행 환경과 사용자가 다양하고 돈이 걸린 시스템일수록 큽니다. 직접 만들지 살지를 판단할 때는 모니터링과 인프라 같은 운영 비용도 함께 비교해야 합니다.
 * **코드의 가치**: 자연어 명세는 소통을 돕는 표현 계층이고, 구현 세부 사항은 코드에 가장 모호함 없이 담겨 있습니다. 잘 작성된 테스트 코드는 지적 재산으로써 큰 가치가 있습니다.
 * **코드의 생산 비용**: 넷 가운데 그나마 과장의 정도가 적은 주장입니다. 그럼에도 토큰과 시간이 들고, 다시 생성하면 결과가 달라질 수 있어 검증을 다시 해야 합니다. 코드의 구조와 테스트의 피드백 속도에 따라 AI가 소비하는 토큰과 시간도 달라집니다.
@@ -531,6 +540,9 @@ video::ow2XziL0JyE[youtube,width=315,height=560]
 ** https://d2.naver.com/helloworld/1975819[AI 시대의 개발자를 꿈꾸는 학생 개발자에게] (네이버 D2, 2026)
 ** https://www.cs.utexas.edu/~EWD/transcriptions/EWD06xx/EWD667.html[On the foolishness of “natural language programming”] (Edsger W. Dijkstra, EWD667)
 ** https://media.ca1.uscourts.gov/pdf.opinions/16-1901P-01A.pdf[O'Connor v. Oakhurst Dairy 판결문] (미국 연방 제1순회 항소법원, 2017)
+** https://www.rfc-editor.org/rfc/rfc2119[RFC 2119: Key words for use in RFCs to Indicate Requirement Levels] (S. Bradner, 1997)
+** https://www.rfc-editor.org/rfc/rfc8174[RFC 8174: Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words] (B. Leiba, 2017)
+** https://asd-ste100.org/about_STE.html[About ASD-STE100 Simplified Technical English] (ASD STEMG)
 ** https://arxiv.org/abs/2403.03163[Design2Code: Benchmarking Multimodal Code Generation for Automated Front-End Engineering] (Chenglei Si 외, NAACL 2025)
 * 명세에서 코드를 생성하려는 시도
 ** https://martinfowler.com/bliki/ModelDrivenArchitecture.html[Model Driven Architecture] (Martin Fowler, 2004)
