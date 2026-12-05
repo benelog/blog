@@ -540,10 +540,11 @@ video::ow2XziL0JyE[youtube,width=315,height=560]
 ** https://d2.naver.com/helloworld/1975819[AI 시대의 개발자를 꿈꾸는 학생 개발자에게] (네이버 D2, 2026)
 ** https://www.cs.utexas.edu/~EWD/transcriptions/EWD06xx/EWD667.html[On the foolishness of “natural language programming”] (Edsger W. Dijkstra, EWD667)
 ** https://media.ca1.uscourts.gov/pdf.opinions/16-1901P-01A.pdf[O'Connor v. Oakhurst Dairy 판결문] (미국 연방 제1순회 항소법원, 2017)
+** https://arxiv.org/abs/2403.03163[Design2Code: Benchmarking Multimodal Code Generation for Automated Front-End Engineering] (Chenglei Si 외, NAACL 2025)
+* 자연어의 모호함을 줄이려는 규약
 ** https://www.rfc-editor.org/rfc/rfc2119[RFC 2119: Key words for use in RFCs to Indicate Requirement Levels] (S. Bradner, 1997)
 ** https://www.rfc-editor.org/rfc/rfc8174[RFC 8174: Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words] (B. Leiba, 2017)
 ** https://asd-ste100.org/about_STE.html[About ASD-STE100 Simplified Technical English] (ASD STEMG)
-** https://arxiv.org/abs/2403.03163[Design2Code: Benchmarking Multimodal Code Generation for Automated Front-End Engineering] (Chenglei Si 외, NAACL 2025)
 * 명세에서 코드를 생성하려는 시도
 ** https://martinfowler.com/bliki/ModelDrivenArchitecture.html[Model Driven Architecture] (Martin Fowler, 2004)
 ** https://martinfowler.com/bliki/ModelDrivenSoftwareDevelopment.html[Model Driven Software Development] (Martin Fowler, 2008)
