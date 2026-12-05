@@ -1,4 +1,4 @@
-# 코드와 소프트웨어의 가치와 비용: '0이 된다'는 네 가지 주장 사실 관계 검증 — 2026-12-05
+# 코드와 소프트웨어의 가치와 비용: '0원이 된다'는 네 가지 주장 사실 관계 검증 — 2026-12-05
 
 - 대상: [value-and-cost-of-code-and-software.adoc](../src/content/value-and-cost-of-code-and-software.adoc). 검증 당시의 제목은 "코드 생산 비용과 소프트웨어의 가치", 파일명은 `cost-of-code-and-value-of-software.adoc`였다.
 - 검토 기준 커밋: `a810d6903cc806efc775d37bcd4c76a781525357` (미커밋 변경 포함. 대상 글은 아직 커밋되지 않은 새 파일이다)
@@ -7,7 +7,7 @@
 - 방법: Codex 작업(`task`, 글 전체 대상)으로 의심 지점을 모은 뒤, Claude가 원문을 curl로 받아 태그를 벗기고 인용문을 글자 단위로 대조했다. PDF(판결문, 하버드 워킹 페이퍼, OpenGL ES 3.0 규격)는 pdftotext로 풀었다. 게임 사례는 게임 저장소의 `TECH_NOTE.md`, 소스 주석, 커밋 메시지, 이슈 #190·#227과 대조했다. 실행 재현은 하지 않았다(소스 대조 판정).
 - 결과: **우선 수정할 사항 4건, 표현을 보완할 사항 16건.** 영어 인용문은 모두 원문과 맞는다. 네 가지 주장을 나눠 반박하는 구성과 "가격과 가치는 다르다", "검증 비용은 남는다"는 중심 논지는 타당하다. 고칠 곳은 게임 사례에서 기록보다 넓게 쓴 문장, Leonis 글의 요약, 오픈소스 가치 추정에 운영체제가 빠져 있다는 단서였다.
 - 반영 상태: **20건 모두 본문에 반영함.** 글이 처음 커밋될 때 반영한 본문과 이 기록을 같은 커밋에 담았다. 항목마다 반영한 문장을 적었다. 검증 뒤에 글쓴이 요청으로 추가된 내용은 맨 아래 "검증 뒤 추가된 내용"에 따로 정리했다.
-- 행 번호: 항목 제목의 "검토 판본 N행"은 Codex와 Claude가 검토한 204행 판본 기준이고, "현재 N행"은 반영과 추가를 마친 245행 판본 기준이다.
+- 행 번호: 항목 제목의 "검토 판본 N행"은 Codex와 Claude가 검토한 204행 판본 기준이고, "현재 N행"은 반영과 추가를 마친 245행 판본(커밋 `f21b41e`) 기준이다. 그 뒤 "추가 조사"의 내용이 들어가면서 지금 파일의 행 번호는 이와 다르다.
 
 ## 우선 수정할 사항
 
@@ -115,7 +115,7 @@ Leonis 글은 부제가 "Why Vertical AI Apps Will Survive (But Horizontal Ones 
 
 **반영 완료.** Codex 지적을 채택했다.
 
-> 표에서는 주장을 '0이다'로 줄였지만, 실제 발언은 '0으로 간다', '0으로 수렴한다'처럼 전망의 형태가 많습니다. 이 글은 먼 미래의 전망이 틀렸다고 주장하지 않습니다. 지금 그 값을 0으로 취급해도 되는지를 사례와 수치로 확인합니다.
+> 실제 발언도 '0으로 간다', '0으로 수렴한다'처럼 전망의 형태가 많습니다. 이 글은 먼 미래의 전망이 틀렸다고 주장하지 않습니다. 지금 그 값을 0원으로 취급해도 되는지를 사례와 수치로 확인합니다.
 
 ### 6. 확인한 범위보다 넓은 "대부분"과 전파 경위
 
@@ -244,8 +244,40 @@ Leonis 글은 부제가 "Why Vertical AI Apps Will Survive (But Horizontal Ones 
 
 - 현재 65~69행: 패키지 소프트웨어의 시장 가격이 0원에 가까워질 것이라는 전망, 수익 모델, 차별화된 데이터·지적 자산·지능·거래가 없는 소프트웨어의 가격 전망. 데이터 이용료·광고·거래 수수료는 Claude가 든 예시다.
 - 현재 99~103행: 운영과 유지보수 비용. 운영 데이터 조회와 구성 변경 권한을 AI에 바로 허용하지 않는다는 서술은 글쓴이의 관찰이고, 그 이유(개인정보와 거래 내역, 구성 변경의 장애 위험)와 AI 활용 예시(장애 원인 추정, 느린 쿼리 개선안)는 Claude가 덧붙였다. 출처는 붙이지 않았다.
-- 현재 75~81행: 무엇을 만들지 정하는 비용과 복제. "AI로 기존 소프트웨어와 같은 기능을 짧은 기간에 다시 만든 사례를 두고 개발 비용이 0에 가까워졌다고 말하기도 합니다"는 출처를 붙이지 않은 서술이다.
+- 현재 75~81행: 무엇을 만들지 정하는 비용과 복제. "AI로 기존 소프트웨어와 같은 기능을 짧은 기간에 다시 만든 사례를 두고 개발 비용이 0원에 가까워졌다고 말하기도 합니다"는 출처를 붙이지 않은 서술이다.
 - 현재 176~185행: Anthropic C 컴파일러 글 인용.
 - 현재 197행: 느린 컴파일의 예시에 Rust 추가.
 - 현재 205행: 검증 데이터와 환경이 갖춰지고 로컬 모델로 버그 없는 코드를 만드는 날이 올 것이라는 전망.
 - 현재 217행: 영화 장면 영상 삽입.
+- 표기: 본문에서 비용, 가격, 가치를 말하는 '0'을 '0원'으로 바꿨다(제목 포함 34곳). 영어 인용문의 번역("코드의 비용은 0으로 가고 있다" 등), Leonis 글을 요약한 문장, 원래 발언의 형태를 옮긴 '0으로 간다', '0으로 수렴한다'는 원문에 단위가 없어 그대로 두었다. 이 기록의 항목 제목과 설명에 남은 "0이다"는 검증 당시의 표기다.
+- 참고 자료: Colyer와 Hunt 인용의 출처로 걸었던 devnote의 test quote 노트를 원서와 번역서로 바꿨다. 번역서의 서지는 [알라딘](https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=6348651)에서 확인했다(에드 번즈 지음, 김도균 옮김, 정보문화사, 2010-02-16, 407쪽, ISBN 9788956744919). 인용문과 쪽수를 인쇄본과 대조하지 못했다는 한계는 그대로다.
+- 참고 자료: devnote의 ai productivity 노트 링크를 그 노트에 걸려 있던 글의 링크로 바꿨다. 넣은 것은 [The Cost of Code Is Going to Zero](https://keon.kim/writing/cost-of-code-is-going-to-zero/)(Keon Kim, 2026-02-13), [Microsoft and Software Survival](https://stratechery.com/2026/microsoft-and-software-survival/)(Ben Thompson, 2026-02-03), [CNBC-TV18의 Francisco D'Souza 인터뷰 영상](https://www.youtube.com/watch?v=kv9bXtroCgE)이다. 두 글은 제목과 게시일을 원문 페이지에서, 영상은 제목과 채널을 YouTube oEmbed로 확인했다. 영상은 재생하지 않았다. 본문은 이 세 자료를 인용하지 않는다.
+- 참고 자료에 넣지 않은 링크: 노트가 "BG2 Pod 인터뷰"로 건 영상(`b4PhtbjZL30`)은 제목이 "SaaS is changing forever - Reaction to Microsoft CEO Satya Nadella | Ep. 236", 채널이 Nyedis인 반응 영상이라 뺐다. Karpathy의 Software 2.0은 Medium이 403을 돌려줘 확인하지 못했고, 노트도 비용 0 주장의 직접 근거가 아니라고 적고 있어 뺐다. Gemini 공유 대화도 넣지 않았다.
+- 네 가지 주장 표: 칸의 문구를 "0원이다"에서 "0원에 가까워지고 있다"로 바꿔 인용한 발언의 전망 형태와 맞췄다. 그래서 표현 보완 5번에서 넣었던 "표에서는 주장을 '0이다'로 줄였지만"이라는 단서는 뺐다.
+
+## 추가 조사: 실제 주장 사례와 MDD 관련 인용
+
+글쓴이 요청으로 같은 날 두 가지를 조사해 본문에 넣었다. 소프트웨어의 가치나 개발 비용이 0에 가까워진다는 주장이 실제로 있는지, 그리고 명세에서 코드를 생성하려던 과거 시도(MDD)에 관한 Martin Fowler와 Kent Beck의 글이다. Codex 리뷰는 거치지 않았고, Claude가 WebSearch로 찾은 뒤 원문을 curl로 받아 인용문을 글자 단위로 대조했다.
+
+| 주장 | 판정 | 근거 |
+|---|---|---|
+| InfoWorld 칼럼이 소프트웨어의 가치가 0달러에 가까워지고 있다고 주장함 | **확인.** 제목 "The value of software is approaching zero", Andrew C. Oliver, 2026-10-14. 본문에 "software is approaching the value of $0" | [InfoWorld](https://www.infoworld.com/article/4234704/the-value-of-software-is-approaching-zero.html) |
+| "If I can feed specs into a frontier model … subscriptions?" | **확인.** 글자 단위 일치 | 위와 같음 |
+| Dario Amodei가 다보스 포럼의 WSJ 인터뷰에서 소프트웨어가 싸지고 거의 무료가 될 수 있다고 말함 | **확인(대본 기준).** 영상 제목 "Watch: Anthropic CEO Dario Amodei From World Economic Forum \| WSJ", 채널 The Wall Street Journal. 제3자가 올린 대본에 "software is going to become cheap maybe essentially free the premise that you need to amortize a piece of software you build across millions of users that may start to be false" | [WSJ 영상](https://www.youtube.com/watch?v=K7F6ohcBJus), [대본을 실은 글](https://www.ernestchiang.com/en/notes/ai/anthropic-ceo-dario-amodei-from-world-economic-forum-wsj/) |
+| Fowler가 CASE 도구의 실패 이유를 일관된 프로그래밍 환경의 부재로 설명함 | **확인.** "they couldn't come up with a coherent programming environment that would allow people to build general enterprise applications more effectively than the alternatives", 2004-02-02 | [Model Driven Architecture](https://martinfowler.com/bliki/ModelDrivenArchitecture.html) |
+| "As an example, consider behavioral logic. … execute and test them." | **확인.** 글자 단위 일치 | 위와 같음 |
+| Fowler가 모델이 그 자체로 더 높은 추상화라는 전제에 동의하지 않고, 도구의 소스 관리 문제를 듦 | **확인.** "models are ipso facto a higher level abstraction than programming languages. I don't agree with that argument", "source control is the canonical example", 2008-07-14 | [Model Driven Software Development](https://martinfowler.com/bliki/ModelDrivenSoftwareDevelopment.html) |
+| MDE 실증 연구: 450명 설문과 22명 인터뷰, 시스템 전체 생성은 드묾, 생산성 27% 손실~800% 향상, 경영진 주도 도입은 어려움 | **확인.** IEEE Software 게재 글의 InfoQ 전재본에서 네 문장을 모두 찾음. 저자 Jon Whittle, John Hutchinson, Mark Rouncefield | [InfoQ 전재본](https://www.infoq.com/articles/the-state-of-practice-in-model-driven-engineering) |
+| Böckeler가 spec-as-source를 MDD와 비교하고, MDD가 정착하지 못한 이유와 두 단점의 결합을 우려함 | **확인.** "Ultimately, MDD never took off for business applications, it sits at an awkward abstraction level and just creates too much overhead and constraints.", "Inflexibility and non-determinism", 2025-10-15 | [Understanding Spec-Driven-Development](https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html) |
+| Kent Beck의 "The descriptions of Spec-Driven development … change the specification." | **확인(재인용).** Fowler의 글에 인용 블록으로 실려 있고 LinkedIn 원글 링크가 붙어 있다. 글자 단위 일치 | [Fragments: January 8](https://martinfowler.com/fragments/2026-01-08.html) |
+| Fowler가 실험하며 배우는 과정이 명세에 필요하다고 덧붙임 | **확인.** "the learning loop of experimentation is essential to the model building that's at the heart of any kind of worthwhile specification" | 위와 같음 |
+| "When I wrote a Fortran function, … same behavior each time." | **확인.** 글자 단위 일치, 2025-06-24 | [LLMs bring new nature of abstraction](https://martinfowler.com/articles/2025-nature-abstraction.html) |
+
+추가 조사의 한계는 다음과 같다.
+
+- Amodei의 발언은 WSJ 영상을 재생해 확인하지 않았고, 제3자가 올린 대본으로 확인했다. 그래서 본문에는 인용 블록 없이 요지만 옮겼다. 인터뷰 시점은 2026년 1월 다보스 포럼으로 보도되지만 일부 매체는 5월로 썼다.
+- Kent Beck의 LinkedIn 원글은 로그인이 필요해 직접 확인하지 못했다. Fowler의 재인용을 출처로 밝혔다.
+- InfoWorld 칼럼은 Satya Nadella도 같은 말을 해 왔다고 썼지만, Nadella의 해당 발언은 확인하지 않았고 본문에도 넣지 않았다.
+- Replit의 CEO Amjad Masad가 2025년 6월 Y Combinator AI Startup School에서 모든 애플리케이션 소프트웨어의 가치가 0으로 간다고 말했다는 보도가 있으나, 2차 출처뿐이라 본문에 넣지 않았다.
+- IEEE Software 원문(DOI 10.1109/MS.2013.65)이 아니라 InfoQ 전재본으로 확인했다.
+- "자연어 명세는 소통을 돕는 표현 계층이다", "자연어와 코드의 동기화를 AI가 자동으로 해 준다", "서로 대체하려는 시도는 실용적이지 않다"는 글쓴이의 의견이다. "예전에는 문서가 코드와 어긋난 채 남기 쉬웠다"는 문장과 할인 순서 예시는 Claude가 덧붙였다.

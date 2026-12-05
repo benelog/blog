@@ -1,4 +1,4 @@
-= 코드와 소프트웨어의 가치와 비용: '0이 된다\'는 네 가지 주장
+= 코드와 소프트웨어의 가치와 비용: '0원이 된다\'는 네 가지 주장
 정상혁
 2026-12-05
 :jbake-type: post
@@ -9,30 +9,30 @@
 :toclevels: 1
 :idprefix:
 
-AI 코딩 에이전트가 코드를 생성해 주면서 '코드의 생산 비용은 0이 된다', '코드의 가치는 0으로 수렴한다'는 말을 자주 접합니다. 저는 2026년 10월 네이버 D2에 실은 https://d2.naver.com/helloworld/1975819[AI 시대의 개발자를 꿈꾸는 학생 개발자에게]에서 이 주장에 공감하기 어렵다고 밝히고 세 문단으로 반론했습니다. 이 글에서는 그 반론을 주장별로 나눠 다시 정리합니다.
+AI 에이전트가 코드를 생성해 주면서 '코드의 생산 비용은 0원이 된다', '코드의 가치는 0으로 수렴한다'는 말을 자주 접합니다. 저는 2026년 10월 네이버 D2에 실은 https://d2.naver.com/helloworld/1975819[AI 시대의 개발자를 꿈꾸는 학생 개발자에게]에서 이 주장에 공감하기 어렵다고 밝히고 세 문단으로 반론했습니다. 이 글에서는 그 반론을 주장별로 나눠 다시 정리합니다.
 
 == 구분할 네 가지 주장
 
-'0이 된다'는 말에는 서로 다른 주장이 섞여 있습니다. 0이 되는 대상이 소프트웨어 전체인지 코드인지, 0이 되는 것이 가치인지 비용인지에 따라 넷으로 나뉩니다.
+'0원이 된다'는 말에는 서로 다른 주장이 섞여 있습니다. 0원이 되는 대상이 소프트웨어 전체인지 코드인지, 0원이 되는 것이 가치인지 비용인지에 따라 넷으로 나뉩니다.
 
 [cols="1,2,2", options="header"]
 |===
 |대상 |가치 |비용
 
 |소프트웨어
-|소프트웨어의 가치는 0이다
-|소프트웨어의 개발 비용은 0이다
+|소프트웨어의 가치는 0원에 가까워지고 있다
+|소프트웨어의 개발 비용은 0원에 가까워지고 있다
 
 |코드
-|코드의 가치는 0이다
-|코드의 생산 비용은 0이다
+|코드의 가치는 0원에 가까워지고 있다
+|코드의 생산 비용은 0원에 가까워지고 있다
 |===
 
 이 글에서 소프트웨어는 운영 환경에서 동작하며 사용자에게 기능을 제공하는 결과물을, 코드는 그 결과물을 만드는 소스 코드를 가리킵니다.
 
-표에서는 주장을 '0이다'로 줄였지만, 실제 발언은 '0으로 간다', '0으로 수렴한다'처럼 전망의 형태가 많습니다. 이 글은 먼 미래의 전망이 틀렸다고 주장하지 않습니다. 지금 그 값을 0으로 취급해도 되는지를 사례와 수치로 확인합니다.
+실제 발언도 '0으로 간다', '0으로 수렴한다'처럼 전망의 형태가 많습니다. 이 글은 먼 미래의 전망이 틀렸다고 주장하지 않습니다. 지금 그 값을 0원으로 취급해도 되는지를 사례와 수치로 확인합니다.
 
-제가 출처를 확인한 발언은 네 번째 주장인 코드의 생산 비용을 말합니다. Optiver의 2026년 7월 글 https://www.optiver.com/in-exchange/beyond-ai-models-databricks-and-optiver-on-the-future-of-enterprise-ai/[Beyond AI Models: Databricks and Optiver on the Future of Enterprise AI]에 실린 Databricks의 제품 총괄 David Meyer의 말이 그 예입니다.
+먼저 네 번째 주장인 코드의 생산 비용을 말한 발언입니다. Optiver의 2026년 7월 글 https://www.optiver.com/in-exchange/beyond-ai-models-databricks-and-optiver-on-the-future-of-enterprise-ai/[Beyond AI Models: Databricks and Optiver on the Future of Enterprise AI]에 실린 Databricks의 제품 총괄 David Meyer의 말이 그 예입니다.
 
 [quote, David Meyer (Databricks SVP of Product), Beyond AI Models: Databricks and Optiver on the Future of Enterprise AI]
 ____
@@ -50,23 +50,34 @@ As the cost of code goes to zero, it is much easier for companies to reach featu
 코드의 비용이 0으로 가면서 기업이 경쟁사와 같은 수준의 기능을 갖추기는 쉬워지고, 기능 하나로 경쟁 우위를 쌓기는 어려워진다.
 ____
 
-Optiver의 글은 소프트웨어의 가치가 없어진다고 말하지 않습니다. Leonis Capital의 글은 기반 모델에 기능을 흡수당하는 AI 애플리케이션의 가치가 0으로 떨어질 수 있다고 분석하지만, 이는 경쟁 우위를 잃은 회사의 기업 가치를 평가한 것이고 소프트웨어를 사용해서 얻는 효용이 사라진다는 뜻은 아닙니다. 그런데 '코드의 가치가 0이다', '소프트웨어의 가치가 0이다'처럼 범위가 더 넓은 주장도 접하게 됩니다. 그래서 범위가 가장 넓은 주장부터 차례로 반박하겠습니다.
+Optiver의 글은 소프트웨어의 가치가 없어진다고 말하지 않습니다. Leonis Capital의 글은 기반 모델에 기능을 흡수당하는 AI 애플리케이션의 가치가 0으로 떨어질 수 있다고 분석하지만, 이는 경쟁 우위를 잃은 회사의 기업 가치를 평가한 것이고 소프트웨어를 사용해서 얻는 효용이 사라진다는 뜻은 아닙니다.
+
+범위가 더 넓은 주장도 있습니다. InfoWorld의 2026년 10월 칼럼 https://www.infoworld.com/article/4234704/the-value-of-software-is-approaching-zero.html[The value of software is approaching zero]는 소프트웨어의 가치가 0달러에 가까워지고 있다고 주장하고, 그 이유를 이렇게 설명합니다.
+
+[quote, Andrew C. Oliver, The value of software is approaching zero]
+____
+If I can feed specs into a frontier model and get a half-way functioning replica, then why am I going to buy something, especially now that the industry has moved to subscriptions?
+
+스펙을 frontier model에 넣어서 절반쯤 동작하는 복제품을 얻을 수 있다면 무엇 하러 소프트웨어를 사겠는가? 업계가 구독 방식으로 넘어간 지금은 더욱 그렇다.
+____
+
+Anthropic의 CEO Dario Amodei도 2026년 다보스 포럼에서 진행한 https://www.youtube.com/watch?v=K7F6ohcBJus[Wall Street Journal 인터뷰]에서 소프트웨어가 싸지고 어쩌면 거의 무료가 될 것이라고 말했습니다. 소프트웨어를 만든 비용을 수백만 사용자에게 나눠서 회수해야 한다는 전제가 틀린 것이 될 수 있다는 말도 덧붙였습니다. InfoWorld의 칼럼은 소프트웨어의 가치를, Amodei의 발언은 소프트웨어를 만드는 비용을 말합니다. 그래서 범위가 가장 넓은 주장부터 차례로 반박하겠습니다.
 
 == 소프트웨어의 가치: 가격이 0원인 Linux와 수익 모델
 
-Leonis Capital의 분석대로 코드를 만드는 비용이 내려가면 비슷한 기능의 소프트웨어가 많아집니다. 그러면 경쟁 때문에 가격도 내려갈 수 있습니다. 그러나 가격이 0이라고 가치가 0이지는 않습니다. 가격은 시장에서 치르는 값이고, 가치는 그 소프트웨어를 사용해서 얻는 효용입니다.
+Leonis Capital의 분석대로 코드를 만드는 비용이 내려가면 비슷한 기능의 소프트웨어가 많아집니다. 그러면 경쟁 때문에 가격도 내려갈 수 있습니다. 그러나 가격이 0원이라고 가치가 0원이지는 않습니다. 가격은 시장에서 치르는 값이고, 가치는 그 소프트웨어를 사용해서 얻는 효용입니다.
 
 Linux가 그 사례입니다. Linux 커널은 누구나 kernel.org에서 소스 코드를 무료로 내려받아 사용할 수 있습니다. 여기서 무료는 라이선스 비용이 없다는 뜻이고, 운영 인력이나 상용 배포판의 지원 계약에는 비용이 듭니다. 가격이 0원인 이 커널을 기반으로 Android의 커널이 만들어졌습니다. Microsoft는 2022년에 Azure 고객이 사용하는 컴퓨트 코어의 60% 이상이 Linux 기반이라고 https://azure.microsoft.com/en-us/blog/learn-how-open-source-plays-a-key-role-in-microsoft-s-cloud-strategy-with-inside-azure-for-it/[밝혔습니다].
 
 널리 사용되는 오픈소스 소프트웨어의 가치를 추정한 연구도 있습니다. 하버드 경영대학원의 2024년 워킹 페이퍼 https://www.hbs.edu/faculty/Pages/item.aspx?num=65230[The Value of Open Source Software]는 대상 소프트웨어를 한 번씩 다시 만드는 비용을 41억 5천만 달러로, 그 소프트웨어를 사용하는 기업들이 각자 만들어야 할 때 드는 비용을 8조 8천억 달러로 추정했습니다. 오픈소스가 없다면 기업들이 소프트웨어에 지금의 3.5배를 지출해야 한다는 계산도 함께 실었습니다. 이 추정의 표본에는 운영체제가 빠져 있어서 Linux 커널의 가치는 포함되지 않았고, 연구진은 그만큼 실제 가치보다 낮게 추정했다고 밝힙니다.
 
-Linux의 사례는 코드와 별도로 드는 비용도 보여 줍니다. 코드를 0원에 얻을 수 있는데도 기업들은 Red Hat Enterprise Linux 같은 상용 배포판의 구독료를 냅니다. 구독에는 테스트를 거친 보안 패치와 제품 업그레이드가 들어 있고, 상품에 따라 기술 지원이 더해집니다. 코드를 얻는 비용이 0이어도 그 코드를 운영 환경에 올려 안정적으로 유지하는 데는 비용이 따로 듭니다.
+Linux의 사례는 코드와 별도로 드는 비용도 보여 줍니다. 코드를 0원에 얻을 수 있는데도 기업들은 Red Hat Enterprise Linux 같은 상용 배포판의 구독료를 냅니다. 구독에는 테스트를 거친 보안 패치와 제품 업그레이드가 들어 있고, 상품에 따라 기술 지원이 더해집니다. 코드를 얻는 비용이 0원이어도 그 코드를 운영 환경에 올려 안정적으로 유지하는 데는 비용이 따로 듭니다.
 
-가격만 놓고 보면 0이 되는 소프트웨어가 늘어날 것이라고 저도 생각합니다. 요구 사항이 명확하고 시장에서 이미 답이 나와 있는 패키지 소프트웨어는 AI로 같은 기능을 다시 구현하기가 쉬워져서, 시장 가격이 0원에 가까워질 것입니다.
+가격만 놓고 보면 0원이 되는 소프트웨어가 늘어날 것이라고 저도 생각합니다. 요구 사항이 명확하고 시장에서 이미 답이 나와 있는 패키지 소프트웨어는 AI로 같은 기능을 다시 구현하기가 쉬워져서, 시장 가격이 0원에 가까워질 것입니다.
 
 그런데 소프트웨어의 수익이 코드의 판매에서만 나오지는 않습니다. 소프트웨어가 무엇을 전달하느냐에 따라 수익 모델이 다양합니다. 데이터를 전달하는 소프트웨어는 데이터 이용료나 광고로, 상거래를 중개하는 소프트웨어는 거래 수수료로 수익을 냅니다. 앞에서 본 Red Hat은 패치와 기술 지원을 전달하고 구독료를 받습니다. 이런 수익 모델은 코드의 생산 비용이 내려가도 계속 존재할 것입니다.
 
-그래서 저는 시장 가격이 0이 되는 것은 차별화된 데이터, 지적 자산, 지능, 거래 가운데 어느 것도 전달하지 않는 소프트웨어일 것이라고 봅니다. Leonis Capital의 글이 경쟁 우위의 원천으로 깊은 업무 통합, 규제 대응, 독점 데이터를 드는 것과 같은 방향의 전망입니다. 이것도 가격에 관한 전망이고, 가격이 0원이 된 소프트웨어에도 Linux처럼 사용 가치는 남습니다.
+그래서 저는 시장 가격이 0원이 되는 것은 차별화된 데이터, 지적 자산, 지능, 거래 가운데 어느 것도 전달하지 않는 소프트웨어일 것이라고 봅니다. Leonis Capital의 글이 경쟁 우위의 원천으로 깊은 업무 통합, 규제 대응, 독점 데이터를 드는 것과 같은 방향의 전망입니다. 이것도 가격에 관한 전망이고, 가격이 0원이 된 소프트웨어에도 Linux처럼 사용 가치는 남습니다.
 
 == 소프트웨어의 개발 비용: 무엇을 만들지 정하는 비용, 검증 비용, 운영 비용
 
@@ -76,7 +87,7 @@ Linux의 사례는 코드와 별도로 드는 비용도 보여 줍니다. 코드
 
 소프트웨어 개발 비용의 많은 부분은 어떤 문제를 해결할지, 무엇을 개발할지를 찾고 정하는 단계에 들어갑니다. 코드를 작성하기 전에 치르는 비용입니다.
 
-AI로 기존 소프트웨어와 같은 기능을 짧은 기간에 다시 만든 사례를 두고 개발 비용이 0에 가까워졌다고 말하기도 합니다. 그런데 이미 구현된 소프트웨어를 복제하는 일은 이 단계를 건너뛴 것입니다. 무엇을 만들어야 하는지는 원래 제품이 비용을 치르고 찾아낸 답이고, 복제하는 쪽은 그 답을 받아서 구현만 했습니다. 그래서 복제 사례를 근거로 소프트웨어의 개발 비용이 0이라고 말하기는 어렵습니다.
+앞에서 본 InfoWorld의 칼럼은 스펙을 모델에 넣어 기존 소프트웨어의 복제품을 얻을 수 있다는 점을 근거로 소프트웨어의 가치가 0달러에 가까워진다고 주장합니다. 그런데 이미 구현된 소프트웨어를 복제하는 일은 이 단계를 건너뛴 것입니다. 무엇을 만들어야 하는지는 원래 제품이 비용을 치르고 찾아낸 답이고, 복제하는 쪽은 그 답을 받아서 구현만 했습니다. 그래서 복제 사례를 근거로 소프트웨어의 개발 비용이 0원에 가까워졌다고 말하기는 어렵습니다.
 
 앞 절에서 시장 가격이 0원에 가까워질 것이라고 한 패키지 소프트웨어가 이런 복제의 대상입니다. 복제하기 쉬워져서 가격은 내려가지만, 새로운 문제의 답을 찾는 비용까지 내려간 것은 아닙니다.
 
@@ -104,9 +115,9 @@ Android 폰의 Chrome에서는 다른 문제가 나왔습니다. 테스트용 Pi
 
 === 혼자 사용하는 프로그램과 돈을 거래하는 시스템
 
-내 컴퓨터에서 나만 사용하는 프로그램은 대체로 검증 비용과 운영 비용이 작습니다. 실행 환경이 하나이고, 모니터링할 서버가 없고, 틀리게 동작해도 나만 불편하며, 눈에 띄면 그때 고치면 됩니다. 다만 혼자 사용하더라도 파일을 지우거나 백업하는 프로그램처럼 오류를 되돌리기 어려운 경우는 예외입니다. 이런 프로그램을 AI로 만들어 본 사람이 '개발 비용이 0에 가깝다'고 느끼는 것은 자연스럽습니다.
+내 컴퓨터에서 나만 사용하는 프로그램은 대체로 검증 비용과 운영 비용이 작습니다. 실행 환경이 하나이고, 모니터링할 서버가 없고, 틀리게 동작해도 나만 불편하며, 눈에 띄면 그때 고치면 됩니다. 다만 혼자 사용하더라도 파일을 지우거나 백업하는 프로그램처럼 오류를 되돌리기 어려운 경우는 예외입니다. 이런 프로그램을 AI로 만들어 본 사람이 '개발 비용이 0원에 가깝다'고 느끼는 것은 자연스럽습니다.
 
-다양한 환경에서 다양한 사용자가 사용하고 돈을 거래하는 시스템은 검증 비용과 운영 비용이 큽니다. 할인 금액을 잘못 계산하면 금전 손실과 고객 응대가 따르고, 이미 끝난 결제는 되돌리기도 어렵습니다. 그래서 같은 분량의 코드라도 검증을 거쳐 운영 환경에서 돌아가고 있는 코드는 방금 생성한 코드와 가치가 다릅니다. '개발 비용은 0이다'는 혼자 사용하는 프로그램의 경험을 이런 시스템까지 넓힌 일반화라고 생각합니다.
+다양한 환경에서 다양한 사용자가 사용하고 돈을 거래하는 시스템은 검증 비용과 운영 비용이 큽니다. 할인 금액을 잘못 계산하면 금전 손실과 고객 응대가 따르고, 이미 끝난 결제는 되돌리기도 어렵습니다. 그래서 같은 분량의 코드라도 검증을 거쳐 운영 환경에서 돌아가고 있는 코드는 방금 생성한 코드와 가치가 다릅니다. '개발 비용이 0원에 가까워졌다'는 혼자 사용하는 프로그램의 경험을 이런 시스템까지 넓힌 일반화라고 생각합니다.
 
 == 코드의 가치: 명세로서의 코드와 테스트 코드
 
@@ -153,11 +164,43 @@ ____
 
 큰 의도와 배경, 논리의 흐름은 자연어 문서로 남겨 둘 가치가 있습니다. 그러나 구현 세부 사항까지 자연어에 의존하면 프로그래밍 언어라는 더 적합한 표현 수단을 두고 덜 적합한 수단을 사용하게 됩니다. 코드는 시스템이 실제로 하는 일을 사람과 기계가 함께 읽을 수 있게 담은 가장 상세한 기록입니다.
 
+=== 자연어 명세와 코드의 역할 구분
+
+자연어 명세가 필요 없다는 말은 아닙니다. 저는 자연어 명세를 사람과 사람, 사람과 AI, AI와 AI 사이의 소통을 돕는 표현(presentation) 계층이라고 생각합니다. 이 계층은 코드보다 추상화 수준이 대체로 높을 때 효율이 높습니다. '쿠폰, 멤버십, 카드 할인은 고객에게 유리한 순서로 적용한다'는 한 문장은 그 순서를 계산하는 코드를 읽는 것보다 빨리 의도를 전달합니다. 반대로 인덱스 hint나 버튼의 폭처럼 코드와 같은 수준의 세부 사항을 자연어로 옮기면, 앞에서 본 것처럼 분량은 코드와 비슷해지고 모호함이 늘어납니다.
+
+엄격한 명세를 먼저 정의하고 거기서 코드를 생성하려는 시도는 LLM 이전에도 있었습니다. 1980년대의 CASE 도구, 2000년대의 MDA(Model Driven Architecture)와 MDD(Model-Driven Development)가 그 예입니다. UML이나 DSL로 작성한 모델을 명세로 두고 코드 생성기가 코드를 만드는 방식이었습니다. Martin Fowler는 2004년의 글 https://martinfowler.com/bliki/ModelDrivenArchitecture.html[Model Driven Architecture]에서 CASE 도구가 실패한 근본 이유를 설명했습니다. 일반적인 엔터프라이즈 애플리케이션을 다른 대안보다 효과적으로 만들 수 있는 일관된 프로그래밍 환경을 내놓지 못했다는 것입니다. 그는 MDA도 같은 문제를 넘지 못한다고 보았습니다.
+
+[quote, Martin Fowler, Model Driven Architecture (2004)]
+____
+As an example, consider behavioral logic. I can't see that drawing sequence diagrams or activity diagrams is as good, let alone better, than writing code in a modern language. I find this is true even when I have to write code to a greater degree of precision than the diagrams, as I do if I want to execute and test them.
+
+동작 로직을 예로 들어 보자. 시퀀스 다이어그램이나 액티비티 다이어그램을 그리는 일이 현대적인 언어로 코드를 작성하는 일만큼 좋다고는 생각하지 않는다. 더 낫다고는 더욱 생각하지 않는다. 실행하고 테스트하려면 코드를 다이어그램보다 더 정밀하게 작성해야 하는데, 그런 경우에도 마찬가지다.
+____
+
+그는 2008년의 글 https://martinfowler.com/bliki/ModelDrivenSoftwareDevelopment.html[Model Driven Software Development]에서도 모델이 그 자체로 프로그래밍 언어보다 높은 추상화라는 전제에 동의하지 않는다고 했고, 모델을 편집하는 도구가 소스 관리 같은 실무 문제를 일으킨다는 점도 들었습니다.
+
+실증 연구의 결과도 비슷합니다. 2014년 IEEE Software에 실린 https://www.infoq.com/articles/the-state-of-practice-in-model-driven-engineering[The State of Practice in Model-Driven Engineering]은 실무자 450명을 설문하고 22명을 인터뷰했습니다. 이 연구에 따르면 모델에서 시스템 전체를 생성하는 경우는 드물었고, 개발자들은 시스템의 핵심 부분을 만드는 데 모델을 적용했습니다. 코드 생성으로 얻은 생산성은 27% 손실에서 800% 향상까지 보고마다 차이가 컸고, 경영진의 지시로 도입한 조직은 대체로 어려움을 겪었습니다.
+
+Martin Fowler의 사이트에 실린 Birgitta Böckeler의 2025년 글 https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html[Understanding Spec-Driven-Development: Kiro, spec-kit, and Tessl]은 사람이 스펙만 고치고 코드는 손대지 않는 방식(spec-as-source)이 MDD와 닮았다고 지적합니다. 글쓴이는 MDD가 비즈니스 애플리케이션 개발에 정착하지 못한 이유로 어중간한 추상화 수준, 과도한 부담과 제약을 들었습니다. LLM을 사용하면 미리 정의한 스펙 언어와 코드 생성기가 필요 없어지지만 그 대가로 비결정성이 따릅니다. 그래서 MDD의 경직성과 LLM의 비결정성이라는 두 단점을 함께 안게 될 수 있다고 우려했습니다.
+
+Kent Beck은 구현하기 전에 명세 전체를 작성하는 방식을 비판했습니다. 아래는 Martin Fowler가 https://martinfowler.com/fragments/2026-01-08.html[2026년 1월 8일의 글]에 옮긴 Kent Beck의 LinkedIn 글입니다.
+
+[quote, Kent Beck, Martin Fowler의 Fragments: January 8 (2026)에 인용된 LinkedIn 글]
+____
+The descriptions of Spec-Driven development that I have seen emphasize writing the whole specification before implementation. This encodes the (to me bizarre) assumption that you aren't going to learn anything during implementation that would change the specification.
+
+내가 본 Spec-Driven development의 설명들은 구현하기 전에 명세 전체를 작성하는 것을 강조한다. 이는 구현하는 동안 명세를 바꿀 만한 것을 아무것도 배우지 못한다는 (내게는 기이한) 가정을 담고 있다.
+____
+
+Fowler는 이 인용 뒤에, 실험하며 배우는 과정이 쓸 만한 명세의 중심인 모델을 만드는 데 꼭 필요하다고 덧붙였습니다.
+
+AI 시대에는 환경이 달라졌습니다. 예전에는 문서와 코드를 사람이 따로 고쳐야 해서 문서가 코드와 어긋난 채 남기 쉬웠습니다. 지금은 코드를 고치면 AI가 자연어 문서를 갱신하고 문서를 고치면 AI가 코드에 반영하는 식으로, 자연어와 소스 코드의 동기화를 AI가 자동으로 해 줍니다. 그래도 둘의 역할은 다릅니다. 자연어 명세는 의도와 배경을 높은 추상화 수준에서 전달하고, 코드는 시스템이 실제로 하는 일을 세부 사항까지 확정합니다. 동기화 비용이 내려가서 둘을 함께 유지하기가 쉬워졌으므로, 한쪽으로 다른 쪽을 대체하려는 시도는 실용적이지 않다고 생각합니다.
+
 === 테스트 코드의 가치
 
 스펙에서 코드를 다시 만든다면, 다시 만든 코드가 이전과 같이 동작하는지 판정할 기준이 필요합니다. 그 기준이 테스트 코드입니다. 테스트가 검사하지 않는 입력이나 성능까지 보장하지는 못하지만, 기록해 둔 사례만큼은 자동으로 판정합니다. 앞에서 든 할인 조합의 예에서 조합마다 기대하는 결제 금액을 명시한 테스트 케이스는 정책 담당자와 확인하며 쌓은 결과물이라 다시 만들기가 어렵습니다.
 
-LLM이 나오기 한참 전에도 구현 코드보다 테스트 코드를 더 높게 평가한 개발자들이 있었습니다. Ed Burns의 인터뷰집 https://www.goodreads.com/book/show/227849.Secrets_of_the_Rock_Star_Programmers[Secrets of the Rock Star Programmers](2008)에서 AspectJ 프로젝트의 리더였던 Adrian Colyer는 테스트 세트와 실제 코드 가운데 하나만 가질 수 있다면 무엇을 고르겠느냐는 질문을 받은 일을 이렇게 말했습니다. 인용문과 쪽수는 번역서 '세상을 뒤흔든 프로그래머들의 비밀'(김도균 옮김, 정보문화사, 2010)을 따랐습니다.
+LLM이 나오기 한참 전에도 구현 코드보다 테스트 코드를 더 높게 평가한 개발자들이 있었습니다. Ed Burns의 인터뷰집 https://www.goodreads.com/book/show/227849.Secrets_of_the_Rock_Star_Programmers[Secrets of the Rock Star Programmers](2008)에서 AspectJ 프로젝트의 리더였던 Adrian Colyer는 테스트 세트와 실제 코드 가운데 하나만 가질 수 있다면 무엇을 고르겠느냐는 질문을 받은 일을 이렇게 말했습니다. 인용문과 쪽수는 번역서 https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=6348651[세상을 뒤흔든 프로그래머들의 비밀](김도균 옮김, 정보문화사, 2010)을 따랐습니다.
 
 [quote, Adrian Colyer, 세상을 뒤흔든 프로그래머들의 비밀 67쪽]
 ____
@@ -184,25 +227,34 @@ ____
 
 이 실험에서 구현 코드는 에이전트가 작성했고, 사람은 검증 수단을 만드는 데 시간을 들였습니다. 글쓴이는 품질이 높은 컴파일러 테스트 스위트를 찾고, 오픈소스 패키지를 빌드하고 검증하는 스크립트를 작성하고, Claude가 저지르는 실수를 지켜보며 새 테스트를 설계했다고 합니다. C 컴파일러는 언어 규격이 있고 기존 컴파일러인 GCC와 테스트 스위트로 정답을 판정할 수 있는 과제여서, 앞에서 말한 무엇을 만들지 정하는 비용이 들지 않은 사례이기도 합니다.
 
-구현 코드를 재생성하는 시대에 지적 재산권의 관점에서 가장 가치 있는 것은 어쩌면 테스트 코드일지도 모르겠습니다. 그렇다면 코드의 가치는 0이 되는 것이 아니라 구현 코드에서 테스트 코드로 비중이 옮겨 가는 것이라고 생각합니다.
+구현 코드를 재생성하는 시대에 지적 재산권의 관점에서 가장 가치 있는 것은 어쩌면 테스트 코드일지도 모르겠습니다. 그렇다면 코드의 가치는 0원이 되는 것이 아니라 구현 코드에서 테스트 코드로 비중이 옮겨 가는 것이라고 생각합니다.
 
 == 코드의 생산 비용: 토큰과 시간
 
-네 번째 주장은 범위가 가장 좁고, 넷 가운데 사실에 가장 가깝습니다. 코드를 만드는 비용은 분명히 크게 내려갔습니다. 그래도 0은 아닙니다. LLM을 사용하는 데는 토큰 비용이 들고, 생성을 기다리고 결과를 확인하는 시간이 듭니다. 앞에서 소개한 C 컴파일러 실험은 10만 줄의 코드를 얻는 데 2주 동안 입력 20억 토큰과 출력 1억 4천만 토큰을 소비했고, 비용은 2만 달러에 조금 못 미쳤습니다. 글쓴이는 이 금액이 자신이 직접 만들 때 드는 비용의 일부라고 평가하면서도 매우 비싼 프로젝트였다고 덧붙였습니다. 여기까지는 코드를 생성하는 데만 드는 비용이고, 운영 환경에서 잘 돌아가는 코드를 얻으려면 앞에서 본 검증 비용이 그 위에 더해집니다.
+네 번째 주장은 범위가 가장 좁고, 넷 가운데 사실에 가장 가깝습니다. 코드를 만드는 비용은 분명히 크게 내려갔습니다. 그래도 0원은 아닙니다. LLM을 사용하는 데는 토큰 비용이 들고, 생성을 기다리고 결과를 확인하는 시간이 듭니다. 앞에서 소개한 C 컴파일러 실험은 10만 줄의 코드를 얻는 데 2주 동안 입력 20억 토큰과 출력 1억 4천만 토큰을 소비했고, 비용은 2만 달러에 조금 못 미쳤습니다. 글쓴이는 이 금액이 자신이 직접 만들 때 드는 비용의 일부라고 평가하면서도 매우 비싼 프로젝트였다고 덧붙였습니다. 여기까지는 코드를 생성하는 데만 드는 비용이고, 운영 환경에서 잘 돌아가는 코드를 얻으려면 앞에서 본 검증 비용이 그 위에 더해집니다.
 
 === 삭제 후 재생성하는 비용
 
-SDD로 만든 프로그램이라도 코드를 지우고 스펙에서 다시 생성하는 비용은 0이 아닙니다. 다시 생성하는 데 시간과 토큰이 들고, 같은 결과가 나온다는 보장도 없습니다. 자연어 스펙에는 해석의 여지가 있고 LLM의 출력은 실행할 때마다 달라질 수 있어서, 같은 스펙에서 이전과 다른 해석을 따른 코드가 나올 수 있습니다. 결과가 달라지면 검증을 다시 해야 합니다.
+SDD로 만든 프로그램이라도 코드를 지우고 스펙에서 다시 생성하는 비용은 0원이 아닙니다. 다시 생성하는 데 시간과 토큰이 들고, 같은 결과가 나온다는 보장도 없습니다. 자연어 스펙에는 해석의 여지가 있고 LLM의 출력은 실행할 때마다 달라질 수 있어서, 같은 스펙에서 이전과 다른 해석을 따른 코드가 나올 수 있습니다. 결과가 달라지면 검증을 다시 해야 합니다.
+
+Martin Fowler도 2025년의 글 https://martinfowler.com/articles/2025-nature-abstraction.html[LLMs bring new nature of abstraction]에서 컴파일과 LLM의 이 차이를 지적했습니다.
+
+[quote, Martin Fowler, LLMs bring new nature of abstraction (2025)]
+____
+When I wrote a Fortran function, I could compile it a hundred times, and the result still manifested the exact same bugs. Large Language Models introduce a non-deterministic abstraction, so I can't just store my prompts in git and know that I'll get the same behavior each time.
+
+Fortran 함수를 작성하면 백 번을 컴파일해도 결과에는 똑같은 버그가 나타났다. Large Language Model은 비결정적인 추상화를 도입한다. 그래서 프롬프트를 git에 저장해 두는 것만으로는 매번 같은 동작을 얻는다고 확신할 수 없다.
+____
 
 재생성을 컴파일과 비교해 보겠습니다. 큰 코드베이스에서는 Kotlin, Swift, Rust 같은 언어도 컴파일이 느리다는 평가를 받습니다. LLM이 자연어를 해석해 코드를 생성하는 과정은 그보다 더 오래 걸립니다. 앞의 C 컴파일러 실험에서는 10만 줄을 처음부터 생성하는 데 2주가 걸렸습니다. 컴파일러는 고친 파일과 그 영향을 받는 부분만 다시 컴파일할 수 있습니다. 자연어 스펙은 구조의 경계가 모호해서 고친 부분의 영향 범위만 골라 다시 생성하기가 어렵습니다.
 
 === 컴파일 비용과 LLM 비용의 차이
 
-소스 코드에서 바이너리를 만드는 데도 전기료가 들지만 개발자는 그 비용을 0으로 느낍니다. 개발자 PC가 소비하는 전기의 요금을 개발 비용으로 계산하는 사람도 드뭅니다. 비용이 충분히 작고, 같은 소스에서는 같은 동작의 바이너리가 나온다고 믿을 수 있어서 결과를 다시 검증하지 않기 때문입니다.
+소스 코드에서 바이너리를 만드는 데도 전기료가 들지만 개발자는 그 비용을 0원으로 느낍니다. 개발자 PC가 소비하는 전기의 요금을 개발 비용으로 계산하는 사람도 드뭅니다. 비용이 충분히 작고, 같은 소스에서는 같은 동작의 바이너리가 나온다고 믿을 수 있어서 결과를 다시 검증하지 않기 때문입니다.
 
 LLM의 가격 대비 성능이 획기적으로 좋아지면 코드 생성 비용도 그렇게 인식되는 날이 올지 모릅니다. 그러려면 토큰 가격만 내려가서는 부족하고, 생성한 결과를 믿기 위해 치르는 검증 비용도 함께 내려가야 합니다.
 
-저는 그런 날이 언젠가는 올 것 같습니다. 개발자의 핵심 역할이 검증에 필요한 데이터와 환경을 제공하는 일로 바뀌고, 모든 개발 현장에서 그 일이 끝나 있고, 내 컴퓨터에서 전기료만 내고 실행하는 모델이 다양하고 험난한 운영 환경에서도 버그가 없는 코드를 만들어 내는 날입니다. 그때는 코드의 생산 비용도 컴파일 비용처럼 0으로 느낄 것입니다. 하지만 오늘은 아닙니다. 영화 '탑건: 매버릭'(2022)에서 조종사의 시대가 끝나 간다는 제독의 말에 주인공이 한 대답과 같습니다.
+저는 그런 날이 언젠가는 올 것 같습니다. 개발자의 핵심 역할이 검증에 필요한 데이터와 환경을 제공하는 일로 바뀌고, 모든 개발 현장에서 그 일이 끝나 있고, 내 컴퓨터에서 전기료만 내고 실행하는 모델이 다양하고 험난한 운영 환경에서도 버그가 없는 코드를 만들어 내는 날입니다. 그때는 코드의 생산 비용도 컴파일 비용처럼 0원으로 느낄 것입니다. 하지만 오늘은 아닙니다. 영화 '탑건: 매버릭'(2022)에서 조종사의 시대가 끝나 간다는 제독의 말에 주인공이 한 대답과 같습니다.
 
 [quote, 영화 '탑건: 매버릭'(2022)]
 ____
@@ -218,28 +270,36 @@ video::ow2XziL0JyE[youtube,width=315,height=560]
 
 == 네 가지 주장의 정리
 
-* **소프트웨어의 가치**: 0이 아닙니다. 가격과 가치는 다르고, 가격이 0원인 Linux가 그 사례입니다. 차별화된 데이터, 지적 자산, 지능, 거래를 전달하지 않는 소프트웨어는 시장 가격이 0이 될 수 있지만 그것은 가격에 관한 전망입니다.
-* **소프트웨어의 개발 비용**: 0이 아닙니다. 무엇을 만들지 찾고 정하는 비용은 복제 사례에서 빠져 있고, 코드 작성 비용이 내려가도 검증 비용과 모니터링, 인프라, 성능 최적화 같은 운영 비용이 남습니다. 실행 환경과 사용자가 다양하고 돈이 걸린 시스템일수록 그 비용이 큽니다.
-* **코드의 가치**: 0이 아닙니다. 코드는 구현 세부 사항을 모호함 없이 담는 기록이고, 테스트 코드는 재생성한 코드를 판정하는 기준입니다.
-* **코드의 생산 비용**: 크게 내려갔지만 0이 아닙니다. 토큰과 시간이 들고, 다시 생성하면 결과가 달라질 수 있어 검증을 다시 해야 합니다.
+* **소프트웨어의 가치**: 0원이 아닙니다. 가격과 가치는 다르고, 가격이 0원인 Linux가 그 사례입니다. 차별화된 데이터, 지적 자산, 지능, 거래를 전달하지 않는 소프트웨어는 시장 가격이 0원이 될 수 있지만 그것은 가격에 관한 전망입니다.
+* **소프트웨어의 개발 비용**: 0원이 아닙니다. 무엇을 만들지 찾고 정하는 비용은 복제 사례에서 빠져 있고, 코드 작성 비용이 내려가도 검증 비용과 모니터링, 인프라, 성능 최적화 같은 운영 비용이 남습니다. 실행 환경과 사용자가 다양하고 돈이 걸린 시스템일수록 그 비용이 큽니다.
+* **코드의 가치**: 0원이 아닙니다. 자연어 명세는 소통을 돕는 표현 계층이고 코드는 구현 세부 사항을 모호함 없이 담는 기록이라서 서로 대체하지 못합니다. 그리고 테스트 코드는 재생성한 코드를 판정하는 기준입니다.
+* **코드의 생산 비용**: 크게 내려갔지만 0원이 아닙니다. 토큰과 시간이 들고, 다시 생성하면 결과가 달라질 수 있어 검증을 다시 해야 합니다.
 
-저는 '코드의 비용은 0'이라는 말을 비용이 크게 내려갔다는 뜻의 과장이나 문학적인 표현 정도로 받아들입니다. 문자 그대로 믿고 검증과 테스트, 코드 보존에 들이는 노력을 줄이기에는 아직 이릅니다.
+저는 '코드의 비용은 0원'이라는 말을 비용이 크게 내려갔다는 뜻의 과장이나 문학적인 표현 정도로 받아들입니다. 문자 그대로 믿고 검증과 테스트, 코드 보존에 들이는 노력을 줄이기에는 아직 이릅니다.
 
 == 참고 자료
 
-* '코드의 비용은 0'이라는 주장
+* 코드와 소프트웨어의 가치나 비용이 0원에 가까워진다는 주장과 분석
 ** https://www.optiver.com/in-exchange/beyond-ai-models-databricks-and-optiver-on-the-future-of-enterprise-ai/[Beyond AI Models: Databricks and Optiver on the Future of Enterprise AI] (Optiver, 2026)
 ** https://www.leoniscap.com/research/zero-or-hero-a-technical-framework-for-valuing-ai-companies-(part-ii-ai-applications)[Zero or hero: A technical framework for valuing AI companies (Part II: AI applications)] (Leonis Capital, 2025)
-** https://devnote.benelog.net/ai-productivity.html[devnote의 ai productivity 노트] ('코드 생산 비용과 소프트웨어의 가치' 절)
+** https://keon.kim/writing/cost-of-code-is-going-to-zero/[The Cost of Code Is Going to Zero] (Keon Kim, 2026)
+** https://stratechery.com/2026/microsoft-and-software-survival/[Microsoft and Software Survival] (Ben Thompson, Stratechery, 2026)
+** https://www.youtube.com/watch?v=kv9bXtroCgE[Value Of Code Is Infinite, But Value Of Coding Is Zero: Recognize's Francisco D'Souza] (CNBC-TV18 인터뷰 영상)
+** https://www.infoworld.com/article/4234704/the-value-of-software-is-approaching-zero.html[The value of software is approaching zero] (Andrew C. Oliver, InfoWorld, 2026)
+** https://www.youtube.com/watch?v=K7F6ohcBJus[Watch: Anthropic CEO Dario Amodei From World Economic Forum] (The Wall Street Journal 인터뷰 영상, 2026)
 * 자연어 명세의 한계
 ** https://d2.naver.com/helloworld/1975819[AI 시대의 개발자를 꿈꾸는 학생 개발자에게] (네이버 D2, 2026)
 ** https://www.cs.utexas.edu/~EWD/transcriptions/EWD06xx/EWD667.html[On the foolishness of “natural language programming”] (Edsger W. Dijkstra, EWD667)
 ** https://media.ca1.uscourts.gov/pdf.opinions/16-1901P-01A.pdf[O'Connor v. Oakhurst Dairy 판결문] (미국 연방 제1순회 항소법원, 2017)
+* 명세에서 코드를 생성하려는 시도
+** https://martinfowler.com/bliki/ModelDrivenArchitecture.html[Model Driven Architecture] (Martin Fowler, 2004)
+** https://martinfowler.com/bliki/ModelDrivenSoftwareDevelopment.html[Model Driven Software Development] (Martin Fowler, 2008)
+** https://www.infoq.com/articles/the-state-of-practice-in-model-driven-engineering[The State of Practice in Model-Driven Engineering] (Jon Whittle, John Hutchinson, Mark Rouncefield, IEEE Software, 2014)
+** https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html[Understanding Spec-Driven-Development: Kiro, spec-kit, and Tessl] (Birgitta Böckeler, 2025)
+** https://martinfowler.com/fragments/2026-01-08.html[Fragments: January 8] (Martin Fowler, 2026)
+** https://martinfowler.com/articles/2025-nature-abstraction.html[LLMs bring new nature of abstraction] (Martin Fowler, 2025)
 * https://www.hbs.edu/faculty/Pages/item.aspx?num=65230[The Value of Open Source Software] (Manuel Hoffmann, Frank Nagle, Yanuo Zhou, 2024)
-* https://www.anthropic.com/research/building-c-compiler[Building a C compiler with a team of parallel Claudes] (Nicholas Carlini, Anthropic, 2026)
-* https://devnote.benelog.net/test-quote.html[devnote의 test quote 노트]
-* https://www.youtube.com/shorts/ow2XziL0JyE[But not today] (영화 '탑건: 매버릭'의 장면)
-
-'''
-
-이 포스트는 Claude Code와 정상혁이 함께 작성했습니다.
+* 테스트 코드의 가치
+** https://www.goodreads.com/book/show/227849.Secrets_of_the_Rock_Star_Programmers[Secrets of the Rock Star Programmers] (Ed Burns, McGraw-Hill, 2008)
+** https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=6348651[세상을 뒤흔든 프로그래머들의 비밀] (에드 번즈 지음, 김도균 옮김, 정보문화사, 2010): 위 책의 번역서
+** https://www.anthropic.com/research/building-c-compiler[Building a C compiler with a team of parallel Claudes] (Nicholas Carlini, Anthropic, 2026)
