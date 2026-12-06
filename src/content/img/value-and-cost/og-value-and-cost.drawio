@@ -1,0 +1,22 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="og-value-and-cost" name="og-value-and-cost">
+    <mxGraphModel dx="1200" dy="700" grid="1" gridSize="10" page="1" pageWidth="600" pageHeight="315" background="#ffffff">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+<mxCell id="bg" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="0" y="0" width="600" height="315" as="geometry"/></mxCell>
+<mxCell id="band" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f7fa;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="0" y="0" width="600" height="86" as="geometry"/></mxCell>
+<mxCell id="title" value="코드와 소프트웨어의 가치와 비용이&lt;br&gt;0원에 가까워진다는 주장에 대하여" style="text;html=1;fontSize=22;fontStyle=1;align=left;verticalAlign=middle;fontColor=#222222;" vertex="1" parent="1"><mxGeometry x="30" y="10" width="540" height="66" as="geometry"/></mxCell>
+<mxCell id="h1" value="가치 → 0원?" style="text;html=1;fontSize=13;fontStyle=1;align=center;verticalAlign=middle;fontColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="110" y="96" width="228" height="22" as="geometry"/></mxCell>
+<mxCell id="h2" value="비용 → 0원?" style="text;html=1;fontSize=13;fontStyle=1;align=center;verticalAlign=middle;fontColor=#b46504;" vertex="1" parent="1"><mxGeometry x="348" y="96" width="228" height="22" as="geometry"/></mxCell>
+<mxCell id="r1" value="소프트웨어" style="text;html=1;fontSize=13;fontStyle=1;align=right;verticalAlign=middle;fontColor=#444444;" vertex="1" parent="1"><mxGeometry x="20" y="122" width="80" height="72" as="geometry"/></mxCell>
+<mxCell id="r2" value="코드" style="text;html=1;fontSize=13;fontStyle=1;align=right;verticalAlign=middle;fontColor=#444444;" vertex="1" parent="1"><mxGeometry x="20" y="202" width="80" height="72" as="geometry"/></mxCell>
+<mxCell id="c1" value="&lt;font style=&quot;font-size:14px&quot;&gt;&lt;b&gt;(1) 소프트웨어의 가치&lt;/b&gt;&lt;/font&gt;&lt;br&gt;가격 0원 ≠ 사용 가치 0원" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;spacing=8;" vertex="1" parent="1"><mxGeometry x="110" y="122" width="228" height="72" as="geometry"/></mxCell>
+<mxCell id="c2" value="&lt;font style=&quot;font-size:14px&quot;&gt;&lt;b&gt;(2) 소프트웨어의 개발 비용&lt;/b&gt;&lt;/font&gt;&lt;br&gt;스펙 결정·검증·운영 비용은 여전히 든다" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=12;fillColor=#ffe6cc;strokeColor=#d79b00;spacing=8;" vertex="1" parent="1"><mxGeometry x="348" y="122" width="228" height="72" as="geometry"/></mxCell>
+<mxCell id="c3" value="&lt;font style=&quot;font-size:14px&quot;&gt;&lt;b&gt;(3) 코드의 가치&lt;/b&gt;&lt;/font&gt;&lt;br&gt;스펙과 테스트에 옮기지 않은 결정은&lt;br&gt;구현 코드에만 있다" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;spacing=8;" vertex="1" parent="1"><mxGeometry x="110" y="202" width="228" height="72" as="geometry"/></mxCell>
+<mxCell id="c4" value="&lt;font style=&quot;font-size:14px&quot;&gt;&lt;b&gt;(4) 코드의 생산 비용&lt;/b&gt;&lt;/font&gt;&lt;br&gt;크게 내려갔지만 토큰과 시간이 든다" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=12;fillColor=#ffe6cc;strokeColor=#d79b00;spacing=8;" vertex="1" parent="1"><mxGeometry x="348" y="202" width="228" height="72" as="geometry"/></mxCell>
+<mxCell id="caption" value="코드의 생산 비용이 내려가도 스펙 결정과 검증 비용까지 0원이 되지는 않습니다." style="text;html=1;fontSize=13;align=center;verticalAlign=middle;fontColor=#333333;" vertex="1" parent="1"><mxGeometry x="20" y="282" width="560" height="26" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

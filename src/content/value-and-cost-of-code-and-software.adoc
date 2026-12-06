@@ -5,6 +5,7 @@
 :jbake-status: published
 :jbake-tags: AI, llm, test
 :description: '코드의 가치는 0에 가까워진다'는 말을 네 가지 주장(소프트웨어의 가치, 소프트웨어의 개발 비용, 코드의 가치, 코드의 생산 비용)으로 나누고 주장마다 의견을 제시합니다.
+:jbake-og: {"image": "img/value-and-cost/og-value-and-cost.png"}
 :toc:
 :toclevels: 1
 :idprefix:
