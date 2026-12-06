@@ -43,7 +43,7 @@ image::img/llm-information-layers/mindmap.drawio.png[LLM에 정보를 전달하�
 
 == 프롬프트 레이어
 
-해당 레이어는 추론 시점에 컨텍스트 윈도우로 들어가는 모든 것입니다.가중치는 건드리지 않습니다.
+해당 레이어는 추론 시점에 컨텍스트 윈도우로 들어가는 모든 것입니다. 가중치는 건드리지 않습니다.
 
 * 시스템 프롬프트 / 페르소나 지시
 * Few-shot 예시 (in-context learning)
