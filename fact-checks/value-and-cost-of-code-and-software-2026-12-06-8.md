@@ -6,7 +6,7 @@
 - 범위: 글 전체의 논리. 글이 세운 주장의 형태와 반박이 겨냥한 형태가 같은지, 한 절의 전제가 다른 절의 결론을 무너뜨리지 않는지, 상대가 낼 가장 현실적인 답에 버티는지를 봤다. 7차 이후에 들어온 두 문단(사내 업무 도구 254~256행, RFC 362~365행)은 앞뒤 문단과 맞는지를 따로 확인했다. 인용·수치의 사실 관계는 5차 기록에 기대고, 이번 수정 제안에 새로 들어가는 사실만 원문으로 확인했다.
 - 방법: 글쓴이 요청으로 Codex에 맡기지 않고 Claude가 본문 전체를 직접 읽고 판정했다. 지적 후보를 먼저 뽑은 뒤 이전 기록 전체를 검색해 이미 다룬 항목을 걸렀다. 수정 제안의 근거가 되는 RFC 2119, 5234, 6410, 9110, 9112와 Böckeler의 글은 curl로 받아 해당 문장을 확인했다(소스 대조 판정). 다른 리뷰어의 교차 검토는 없다.
 - 결과: **우선 수정할 사항 3건, 논리 보강 4건, 표현 보완 6건.** 네 주장에 대한 판정과 정리 절의 구조 논거(613~616행)는 타당하다. 이번에 걸린 것은 세 가지다. 서두와 정리 절의 두 해석이 '내려간다'로 서술되어 있어 글쓴이도 동의하는 추론을 반박하는 모양이 된 곳, 테스트 코드가 가장 비싸다는 결론의 근거가 구현 코드를 보존한 경우에는 성립하지 않는 곳, 7차 반영으로 들어온 RFC 문단의 "자연어 명세만 보고"가 사실과 다른 곳이다. 셋 다 고치면 글의 논지가 오히려 강해진다.
-- 반영 상태: **우선 수정 3건, 논리 보강 3건(1, 2, 4), 표현 보완 6건을 반영했다. 논리 보강 3은 미반영.** 우선 수정과 논리 보강은 커밋 `6cac642`에, 표현 보완은 그다음 커밋에 들어간다. 반영 뒤 `korean-tech-writing`의 `lint.py`(금지 0건, 검토 1건은 기존 문장 '에 의한')와 `./gradlew bake`로 확인했다. 반영으로 본문 행 번호가 바뀌었으므로, 아래 행 번호는 반영 전인 기준 커밋의 번호다.
+- 반영 상태: **우선 수정 3건, 논리 보강 4건, 표현 보완 6건을 모두 반영했다.** 우선 수정과 논리 보강 1·2·4는 커밋 `6cac642`에, 표현 보완은 `85b4a18`에, 논리 보강 3은 그다음 커밋에 들어간다. 반영 뒤 `korean-tech-writing`의 `lint.py`(금지 0건, 검토 1건은 기존 문장 '에 의한')와 `./gradlew bake`로 확인했다. 반영으로 본문 행 번호가 바뀌었으므로, 아래 행 번호는 반영 전인 기준 커밋의 번호다.
 - 아래 행 번호는 위 커밋 기준이다.
 - 항목 제목 끝의 '(○차 ○○ 재확인)'은 이전 기록에서 제안했으나 반영되지 않은 항목을 이번에도 같은 판정으로 본 것이다. 표시가 없으면 이번에 새로 낸 지적이다.
 
@@ -142,6 +142,14 @@ Claude의 추론이다. 가격을 낮추는 요인은 고객의 직접 개발만
 근거: [RFC 6410 §2.2](https://www.rfc-editor.org/rfc/rfc6410#section-2.2) ("(1) There are at least two independent interoperating implementations with widespread deployment and successful operational experience.").
 
 소스 대조 판정이다. 우선 수정 3을 반영하면 RFC 문단이 네 문장으로 늘어나므로, 이 항목까지 넣을지는 문단 길이를 보고 글쓴이가 판단한다.
+
+**반영 완료.** RFC 문단 뒤에 새 문단으로 넣었다. 글쓴이가 링크를 동사('확인합니다')에 걸지 말고 무엇으로 확인하는지를 문장에 밝히자고 해서, 출처(RFC 6410)와 확인 절차를 문장에 넣어 세 문장으로 했다.
+
+> 명세가 충분한지를 확인하는 수단도 구현입니다.
+> IETF의 표준화 절차를 개정한 RFC 6410에 따르면, 명세를 제안 표준(Proposed Standard)에서 인터넷 표준(Internet Standard)으로 승격하려면 서로 독립적으로 만든 구현이 둘 이상 상호 운용되면서 널리 배포되어 운영된 경험이 있어야 합니다.
+> 이 조건을 충족했는지는 IESG(Internet Engineering Steering Group)가 4주 이상 진행하는 IETF 전체 의견 수렴(Last Call)으로 확인합니다.
+
+근거: [RFC 6410](https://www.rfc-editor.org/rfc/rfc6410) 초록("This document updates the Internet Engineering Task Force (IETF) Standards Process defined in RFC 2026."), 2.2절("The IESG, in an IETF-wide Last Call of at least four weeks, confirms that a document advances from Proposed Standard to Internet Standard."). 참고 자료에 RFC 6410을 추가했다. request smuggling 사례는 넣지 않았다.
 
 384행("이전과 같은 해석이 나온다는 보장이 없습니다")을 받칠 사례도 RFC에 있다. HTTP/1.1을 정의한 RFC 9112의 보안 고려 사항은 수신자마다 프로토콜을 다르게 파싱하는 차이를 악용하는 공격(request smuggling)을 다룬다. 같은 명세를 구현한 서버들이 같은 메시지를 다르게 해석한다는 사례다. 다만 RFC 9112는 그 차이의 원인이 명세의 모호함이라고 하지 않으며, 구현의 관대한 파싱이나 버그도 원인이 될 수 있다. 본문에 넣으려면 이 한정이 필요하므로 수정 제안은 만들지 않았다. 근거: [RFC 9112 §11.2](https://www.rfc-editor.org/rfc/rfc9112#section-11.2) ("Request smuggling ([Linhart]) is a technique that exploits differences in protocol parsing among various recipients to hide additional requests").
 
