@@ -103,3 +103,8 @@ pre b.conum * {
 pre {
     tab-size: 4;
 }
+
+/* AsciiDoc 표의 칸 정렬(^, >)을 반영한다. main.css의 th { text-align: left }보다 우선한다 */
+th.halign-left, td.halign-left { text-align: left; }
+th.halign-center, td.halign-center { text-align: center; }
+th.halign-right, td.halign-right { text-align: right; }
