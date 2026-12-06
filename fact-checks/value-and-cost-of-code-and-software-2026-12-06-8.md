@@ -151,6 +151,15 @@ Claude의 추론이다. 가격을 낮추는 요인은 고객의 직접 개발만
 
 근거: [RFC 6410](https://www.rfc-editor.org/rfc/rfc6410) 초록("This document updates the Internet Engineering Task Force (IETF) Standards Process defined in RFC 2026."), 2.2절("The IESG, in an IETF-wide Last Call of at least four weeks, confirms that a document advances from Proposed Standard to Internet Standard."). 참고 자료에 RFC 6410을 추가했다. request smuggling 사례는 넣지 않았다.
 
+**반영 뒤 수정.** 글쓴이가 이 문단이 왜 있어야 하는지 물었고, 확인해 보니 문단이 두 가지 이유로 약했다. 독립 구현이 왜 명세의 충분성을 보여 주는지가 빠져 있었고, Last Call 문장은 확인 주체가 사람의 의견 수렴이라는 쪽으로 초점을 옮겼다. 글쓴이 요청으로 Last Call 문장을 빼고, 독립 구현의 상호 운용이 같은 해석의 증거가 된다는 해석(Claude의 추론이라 '볼 수 있습니다'로 표현)과 RFC 6410 §2.2의 조건 (2)를 넣었다. 조건 (2)는 384행의 '이전과 같은 해석이 나온다는 보장이 없습니다'와 맞물린다.
+
+> 명세가 충분히 명확한지도 명세만 보고 판정하지 않고 구현으로 확인합니다.
+> IETF의 표준화 절차를 개정한 RFC 6410은 명세를 제안 표준(Proposed Standard)에서 인터넷 표준(Internet Standard)으로 승격하는 조건으로, 서로 독립적으로 만든 구현이 둘 이상 상호 운용되면서 널리 배포되어 운영된 경험이 있을 것을 요구합니다.
+> 같은 문서를 따로 구현한 팀들의 구현이 서로 통신한다면 그 문서가 같은 뜻으로 해석되었다고 볼 수 있습니다.
+> 새 구현이 이미 배포된 구현과 상호 운용되지 못하게 만드는 정오표(errata)가 없을 것도 조건에 들어 있습니다.
+
+근거: [RFC 6410 §2.2](https://www.rfc-editor.org/rfc/rfc6410#section-2.2) ("(2) There are no errata against the specification that would cause a new implementation to fail to interoperate with deployed ones."). curl로 원문을 받아 확인했다.
+
 384행("이전과 같은 해석이 나온다는 보장이 없습니다")을 받칠 사례도 RFC에 있다. HTTP/1.1을 정의한 RFC 9112의 보안 고려 사항은 수신자마다 프로토콜을 다르게 파싱하는 차이를 악용하는 공격(request smuggling)을 다룬다. 같은 명세를 구현한 서버들이 같은 메시지를 다르게 해석한다는 사례다. 다만 RFC 9112는 그 차이의 원인이 명세의 모호함이라고 하지 않으며, 구현의 관대한 파싱이나 버그도 원인이 될 수 있다. 본문에 넣으려면 이 한정이 필요하므로 수정 제안은 만들지 않았다. 근거: [RFC 9112 §11.2](https://www.rfc-editor.org/rfc/rfc9112#section-11.2) ("Request smuggling ([Linhart]) is a technique that exploits differences in protocol parsing among various recipients to hide additional requests").
 
 ### 4. 스펙을 짧게 유지하는 방법은 결정을 보관하는 다른 파일로 옮긴다 (7차 논리 보강 2 재확인)
