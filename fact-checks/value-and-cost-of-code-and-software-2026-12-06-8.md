@@ -160,6 +160,10 @@ Claude의 추론이다. 가격을 낮추는 요인은 고객의 직접 개발만
 
 근거: [RFC 6410 §2.2](https://www.rfc-editor.org/rfc/rfc6410#section-2.2) ("(2) There are no errata against the specification that would cause a new implementation to fail to interoperate with deployed ones."). curl로 원문을 받아 확인했다.
 
+**글쓴이 요청으로 결론 문장 추가.** 문단이 사실과 해석만 제시하고 그것이 무엇을 뜻하는지는 밝히지 않아서, 앞 문단에서 인정한 반례(RFC는 자연어 명세가 작동한 사례)로 돌아가는 문장을 끝에 넣었다. 글쓴이가 제안한 '자연어 스펙만으로는 완벽한 검증이 어렵다'는 RFC 6410이 직접 말하지 않는 내용이고, '완벽한'이 들어가면 아무도 하지 않은 주장을 반박하는 모양이 되므로 쓰지 않았다.
+
+> RFC처럼 자연어 명세가 작동한 사례에서도, 그 명세가 충분한지를 판정하는 근거는 문서가 아니라 서로 맞물려 동작하는 코드였습니다.
+
 384행("이전과 같은 해석이 나온다는 보장이 없습니다")을 받칠 사례도 RFC에 있다. HTTP/1.1을 정의한 RFC 9112의 보안 고려 사항은 수신자마다 프로토콜을 다르게 파싱하는 차이를 악용하는 공격(request smuggling)을 다룬다. 같은 명세를 구현한 서버들이 같은 메시지를 다르게 해석한다는 사례다. 다만 RFC 9112는 그 차이의 원인이 명세의 모호함이라고 하지 않으며, 구현의 관대한 파싱이나 버그도 원인이 될 수 있다. 본문에 넣으려면 이 한정이 필요하므로 수정 제안은 만들지 않았다. 근거: [RFC 9112 §11.2](https://www.rfc-editor.org/rfc/rfc9112#section-11.2) ("Request smuggling ([Linhart]) is a technique that exploits differences in protocol parsing among various recipients to hide additional requests").
 
 ### 4. 스펙을 짧게 유지하는 방법은 결정을 보관하는 다른 파일로 옮긴다 (7차 논리 보강 2 재확인)
