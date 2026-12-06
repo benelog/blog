@@ -48,7 +48,7 @@ image::img/llm-information-layers/mindmap.drawio.png[LLM에 정보를 전달하�
 * 시스템 프롬프트 / 페르소나 지시
 * Few-shot 예시 (in-context learning)
 * Chain-of-Thought, ReAct(Reasoning + Acting), self-consistency 같은 reasoning 패턴 유도
-* Tool use / function calling의 결과를 컨텍스트로 되먹임
+* Tool use / function calling으로 호출한 도구의 실행 결과
 * RAG(Retrieval-Augmented Generation)로 검색해 온 문서 청크
 * 외부 메모리 시스템에서 불러온 과거 대화 (Claude의 memory 같은 것)
 * 구조화된 출력 지시 (XML 태그, JSON 형식 지시)
