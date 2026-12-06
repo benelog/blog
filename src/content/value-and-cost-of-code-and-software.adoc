@@ -298,7 +298,7 @@ ____
 뒤에서 소개할 Böckeler의 글에 따르면, 2025년 비공개 베타 당시 Tessl(코드가 아니라 스펙을 주된 산출물로 삼는 SDD 도구)은 생성한 코드 파일의 첫머리에 ``// GENERATED FROM SPEC - DO NOT EDIT``라는 주석을 넣었습니다.
 그래서 이 절에서는 이 주장을 '사람이 읽고 고치는 대상은 스펙이고, 코드는 필요할 때 스펙에서 다시 생성한다'는 강한 형태로 검토하겠습니다.
 
-=== 소스 코드 없이 바이너리를 생성한다는 전망
+=== 소스 코드 없이 자연어에서 바이너리를 생성한다는 전망
 
 코드라는 중간 산출물조차 필요 없어진다는 전망도 있습니다.
 Elon Musk는 2026년 2월 xAI의 전체 회의에서 이르면 그해 말에는 AI가 코드를 거치지 않고 바이너리를 바로 생성할 것이라고 말했습니다. https://www.malaymail.com/news/money/2026/02/12/musk-overhauls-xai-leadership-after-spacex-merger-ahead-of-planned-megaipo/209006[Malay Mail에 실린 Reuters 기사]가 이 발언을 전합니다.
@@ -326,6 +326,25 @@ Cornwell의 글에 따르면 Musk는 같은 자리에서 AI가 어떤 컴파일�
 같은 글이 소개한 연구 가운데에는 LLM이 생성한 어셈블리가 컴파일러의 최적화 결과를 앞선 것도 있지만, 작은 함수 단위의 결과였고 기능이 맞게 생성된 비율은 x86-64에서 64%였습니다.
 뒤에서 다시 다루겠지만, 소스 코드를 컴파일하는 데 드는 금액은 개발자가 0원으로 느낄 만큼 작습니다.
 소스 코드를 건너뛰어서 줄어드는 것이 분명한 것은 컴파일 시간 정도이고, 그 대신 사람이 변경 내용을 읽고 비교할 수단과 컴파일러의 검사를 잃습니다.
+
+=== 명세로서의 코드의 가치
+
+스펙에서 코드를 다시 생성할 때 지켜야 하는 것은 문서에 명시한 동작만이 아닙니다.
+운영 중인 코드의 동작에는 문서에 명시하지 않은 것까지 누군가 의존하고 있기도 합니다.
+Google에서 C++ 핵심 라이브러리를 개선하는 일을 했던 Hyrum Wright는 이 현상을 다음과 같이 설명했고, 이 설명은 하이럼의 법칙(Hyrum's Law)으로 알려졌습니다.
+
+[quote, Hyrum Wright, "Hyrum's Law"]
+____
+With a sufficient number of users of an API, it does not matter what you promise in the contract: all observable behaviors of your system will be depended on by somebody.
+
+API의 사용자가 충분히 많으면 계약에서 무엇을 약속했는지는 중요하지 않다. 시스템에서 관찰할 수 있는 모든 동작에 누군가는 의존하게 된다.
+____
+
+여기서 계약은 API 문서처럼 시스템의 동작을 명시한 약속입니다.
+예를 들어 주문 목록 API가 결과를 최신순으로 돌려준다는 내용이 문서에 없어도, 그 순서를 가정하고 첫 번째 항목을 최근 주문으로 보여 주는 화면이 있을 수 있습니다.
+문서와 실행 중인 코드가 어긋날 때 어느 쪽이 의도였는지는 사람이 판단해야 하지만, 사용자와 다른 시스템이 이미 의존하고 있는 쪽은 실행 중인 코드의 동작입니다.
+그래서 운영 중인 시스템에서는 실행 중인 코드가 문서보다 우선하는 사실상의 명세가 됩니다.
+스펙 문서에서 코드를 다시 생성하면 문서에 명시하지 않은 동작이 바뀔 수 있고, 그 동작에 의존하던 사용자나 시스템이 있었다는 사실은 운영 환경에 배포한 뒤에야 드러나기도 합니다.
 
 === 구현 세부 사항을 담은 자연어 명세의 길이
 
@@ -449,7 +468,7 @@ ____
 
 그는 2008년의 글 https://martinfowler.com/bliki/ModelDrivenSoftwareDevelopment.html[Model Driven Software Development]에서도 모델이 그 자체로 프로그래밍 언어보다 높은 추상화라는 전제에 동의하지 않는다고 했고, 모델을 편집하는 도구가 소스 관리 같은 실무 문제를 일으킨다는 점도 들었습니다.
 
-MDD는 흔히 코드를 생성해서 같은 일을 더 빠르고 싸게 하는 기술로 소개되었습니다.
+MDD는 코드 자동 생성으로 개발 생산성을 높이는 기술로 소개되었습니다.
 2014년 IEEE Software에 실린 https://www.infoq.com/articles/the-state-of-practice-in-model-driven-engineering[The State of Practice in Model-Driven Engineering]은 실무자 450명을 설문하고 22명을 인터뷰해서 MDE(Model-Driven Engineering)가 실제로 어떻게 사용되는지를 조사했습니다. 이 연구에 따르면 MDE는 흔히 생각하는 것보다 널리 사용되고 있을 수 있지만, 모델에서 시스템 전체를 생성하는 경우는 드물었고, 개발자들은 시스템의 핵심 부분을 만드는 데 모델을 적용했습니다.
 연구진은 선행 연구를 인용해 코드 생성의 생산성에 관한 보고가 27% 손실에서 800% 향상까지 차이가 크고, 대부분의 회사는 20~30% 향상을 경험하는 것으로 보인다고 소개했습니다.
 그리고 MDE에 드는 교육 비용과 조직 변화가 그 정도의 향상을 쉽게 상쇄한다고 덧붙였습니다.
@@ -462,7 +481,7 @@ SDD는 AI가 코드를 생성한다는 점에서 MDD와 다르기는 합니다.
 그럼에도 Martin Fowler의 사이트에 실린 Birgitta Böckeler의 2025년 글 https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html[Understanding Spec-Driven-Development: Kiro, spec-kit, and Tessl]은 사람이 스펙만 고치고 코드는 손대지 않는 방식(spec-as-source)이 MDD와 닮았다고 지적합니다.
 Böckeler는 MDD가 비즈니스 애플리케이션 개발에 정착하지 못한 이유로 어중간한 추상화 수준, 과도한 부담과 제약을 들었습니다.
 LLM을 사용하면 미리 정의한 스펙 언어와 코드 생성기가 필요 없어지지만 그 대가로 비결정성이 따릅니다.
-그래서 MDD의 경직성과 LLM의 비결정성이라는 두 단점을 함께 안게 될 수 있다고 우려했습니다.
+그래서 SDD는 MDD의 경직성과 LLM의 비결정성이라는 두 단점을 함께 안게 될 수 있다고 우려했습니다.
 
 Böckeler는 Tessl을 직접 사용해 본 경험도 소개합니다.
 Tessl의 스펙은 코드 파일 하나에 스펙 하나가 대응하는 꽤 낮은 추상화 수준이었는데, 그 수준에서도 같은 스펙에서 코드를 여러 번 생성하면서 비결정성을 겪었다고 합니다.
@@ -499,6 +518,7 @@ Beck이 비판한 것은 구현하기 전에 명세 전체를 확정하는 방�
 
 LLM이 나오기 한참 전에도 구현 코드보다 테스트 코드를 더 높게 평가한 개발자들이 있었습니다.
 Ed Burns의 인터뷰집 https://www.goodreads.com/book/show/227849.Secrets_of_the_Rock_Star_Programmers[Secrets of the Rock Star Programmers](2008)에서 AspectJ 프로젝트의 리더였던 Adrian Colyer는 테스트 세트와 실제 코드 가운데 하나만 가질 수 있다면 무엇을 고르겠느냐는 질문을 받은 일을 이렇게 말했습니다.
+AspectJ는 Java에 관점 지향 프로그래밍(AOP)을 더하는 확장 언어와 그 컴파일러·런타임 라이브러리로, Spring AOP도 AspectJ의 애너테이션과 pointcut 표현식을 사용합니다.
 인용문과 쪽수는 번역서 https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=6348651[세상을 뒤흔든 프로그래머들의 비밀](김도균 옮김, 정보문화사, 2010)을 따랐습니다.
 
 [quote, Adrian Colyer, 세상을 뒤흔든 프로그래머들의 비밀 67쪽]
@@ -516,10 +536,10 @@ ____
 Andy Hunt의 말은 '코드는 다시 만들 수 있다'는 지금의 주장과 닮았습니다.
 다만 그가 소스 코드를 다시 만들 수 있다고 한 근거는 자연어 스펙이 아니라 시스템의 동작을 실행 가능한 형태로 정의한 테스트였고, 테스트도 코드입니다.
 
-테스트가 판정하는 범위 안에서는 구현 코드를 다시 생성해도 된다는 점에 저도 동의합니다.
-그 판정 기준은 사람마다 다르게 해석할 수 있는 자연어 문서가 아니라, 기대 결과를 실행해서 비교할 수 있게 기록한 테스트입니다.
-그리고 앞에서 본 인덱스 hint나 타임아웃 값처럼 테스트가 검사하지 않는 결정은 테스트만으로 되살릴 수 없습니다.
-테스트 코드도 AI가 생성할 수 있지만, 앞에서 본 것처럼 스펙이 모호한 곳에서 어떤 결과가 맞는지는 정책을 결정한 사람이 답해야 합니다.
+모든 동작을 테스트하는 정밀한 테스트가 있다면 이를 기준으로 구현 코드를 다시 생성할 수 있다는 주장에 저도 동의합니다.
+자연어 문서에 비하면 훨씬 명확하고 결정적인 기준이 됩니다.
+다만 그렇게 할 수 있으려면 앞에서 본 인덱스 hint나 타임아웃 값처럼 구현 코드에 담긴 결정마다, 그 결정을 바꾸면 실패하는 테스트가 있어야 합니다.
+AspectJ와 같은 라이브러리에서는 그런 방향을 추구하는 것이 바람직하지만, 비즈니스 애플리케이션에서는 그 난이도가 더 높기는 합니다.
 
 AI 에이전트가 코드를 작성한 최근 사례에서도 사람의 노력은 테스트에 집중됐습니다. Anthropic의 Nicholas Carlini는 2026년 2월 글 https://www.anthropic.com/research/building-c-compiler[Building a C compiler with a team of parallel Claudes]에서 Claude 에이전트 16개가 C 컴파일러를 처음부터 만들게 한 실험을 소개했습니다.
 이 실험에서 구현 코드는 에이전트가 작성했고, Carlini는 자신의 노력 대부분이 품질이 높은 테스트 스위트를 찾고, 검증 스크립트를 작성하고, Claude의 실수를 지켜보며 새 테스트를 설계하는 등 Claude 주변 환경을 설계하는 데 들어갔다고 밝혔습니다.
@@ -532,16 +552,10 @@ Claude will work autonomously to solve whatever problem I give it. So it’s imp
 Claude는 내가 준 문제가 무엇이든 자율적으로 풀려고 한다. 그래서 작업을 검증하는 장치가 거의 완벽해야 한다. 그렇지 않으면 Claude는 엉뚱한 문제를 풀게 된다.
 ____
 
-코드를 보존해서 피하는 비용으로 보면, AI 시대에 다시 만들기 가장 비싼 코드는 어쩌면 테스트 코드일지도 모르겠습니다.
-구현 코드는 테스트를 기준으로 다시 생성할 수 있습니다.
-반대로 구현 코드의 현재 동작을 그대로 기대 결과로 삼아 테스트를 다시 생성할 수도 있습니다.
-운영 환경에서 오래 문제없이 실행된 동작이라면 정책에 맞을 가능성이 높다고 볼 수 있습니다.
-그러나 그렇게 만든 테스트는 운영에서 한 번도 실행되지 않은 조합의 결과와 아직 발견되지 않은 버그까지 맞는 결과로 고정합니다.
-어느 동작이 운영에서 실행된 것인지는 구현 코드에 표시되어 있지 않아서, 그 밖의 결과는 정책을 결정한 사람에게 물어야 합니다.
-
+AI 시대에 가장 보존할 가치가 높은 코드는 정밀하게 작성한 테스트 코드일지도 모르겠습니다.
+수준 높은 테스트가 있다면 AI가 그 테스트를 기준으로 구현 코드를 다시 생성할 수 있기 때문입니다.
+반대로 테스트의 기대 결과는 구현 코드에서 거꾸로 뽑아내면 버그까지 정답으로 굳어지므로, 정책을 결정한 사람이 확인해야 합니다.
 그렇다면 코드의 가치는 0원이 되는 것이 아니라 구현 코드에서 테스트 코드로 비중이 옮겨 가는 것이라고 생각합니다.
-그리고 같은 분량의 코드라도 검증을 거쳐 운영 환경에서 돌아가고 있는 구현 코드는 방금 생성한 코드보다 대체하는 비용이 큽니다.
-이 코드를 버리면 자동화된 테스트는 다시 실행하면 되지만, 운영 환경의 데이터와 실행 환경에서 확인한 부분은 다시 확인해야 하기 때문입니다.
 
 == 코드의 생산 비용: 토큰과 시간
 
@@ -712,6 +726,7 @@ video::JZ2Q1SmXCxY[youtube,width=560,height=315]
 ** https://dannorth.net/blog/introducing-deliberate-discovery/[Introducing Deliberate Discovery] (Dan North, 2010)
 ** https://www.slideshare.net/slideshow/chasing-elephants-alberto-brandolini-codemotion-rome-2017/74316738[Chasing Elephants] (Alberto Brandolini 발표 슬라이드, Codemotion Rome, 2017)
 * 자연어 명세의 한계
+** https://www.hyrumslaw.com/[Hyrum's Law] (Hyrum Wright)
 ** https://d2.naver.com/helloworld/1975819[AI 시대의 개발자를 꿈꾸는 학생 개발자에게] (네이버 D2, 2026)
 ** https://www.cs.utexas.edu/~EWD/transcriptions/EWD06xx/EWD667.html[On the foolishness of “natural language programming”] (Edsger W. Dijkstra, EWD667)
 ** https://media.ca1.uscourts.gov/pdf.opinions/16-1901P-01A.pdf[O'Connor v. Oakhurst Dairy 판결문] (미국 연방 제1순회 항소법원, 2017)
