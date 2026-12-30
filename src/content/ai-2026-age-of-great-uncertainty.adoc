@@ -1,10 +1,11 @@
-= 2026 AI 트렌드
+= 2026년 AI 회고: 대불확실성의 시대
 정상혁
 2026-12-31
 :jbake-type: post
-:jbake-status: draft
+:jbake-status: published
 :jbake-tags: AI, llm, 보안
-:description: 2026년 AI 분야의 흐름을 모델의 발전 속도와 대수면 이론, 토큰 맥싱의 퇴조, 하네스·루프·그래프 엔지니어링과 SDD 및 증명을 이용한 검증, 수학과 과학의 성과, 보안 위협의 다섯 가지로 정리합니다.
+:jbake-og: {"image": "img/ai-2026/og-ai-2026.png"}
+:description: 2026년 AI 분야의 흐름을 모델의 발전 속도와 대수면 이론, 토큰 맥싱의 퇴조, 하네스·루프·그래프 엔지니어링과 SDD 및 증명을 이용한 검증, 수학과 과학의 성과, 보안 위협의 다섯 가지로 정리하고, 전문가의 예측도 빗나간 '대불확실성의 시대'를 돌아봅니다.
 :toc:
 :toclevels: 1
 :table-caption!:
@@ -12,7 +13,7 @@
 
 2026년 AI 분야의 큰 흐름을 다섯 가지로 요약해 봅니다.
 
-== 모델의 빠른 발전
+== 1. 모델의 빠른 발전
 
 Anthropic, OpenAI, Google의 모델 출시 일정을 모아서 보면 2월부터는 매달 새 모델이 나왔습니다.
 
@@ -79,7 +80,7 @@ Anthropic, OpenAI, Google의 모델 출시 일정을 모아서 보면 2월부터
 
 ( https://developers.openai.com/api/docs/changelog[OpenAI], https://platform.claude.com/docs/en/release-notes/overview[Anthropic], https://ai.google.dev/gemini-api/docs/changelog[Google]의 API 변경 이력을 기준으로 정리했고, 코딩·음성·이미지 전용 모델과 mini 같은 소형 파생 모델은 제외했습니다. )
 
-모델의 성능이 비약적으로 발전해서, 다음 다섯 가지의 평가 지표도 크게 상승했습니다.
+모델의 성능이 향상되면서, 다음 표의 평가 기록도 크게 올랐습니다.
 
 .2025년과 2026년에 공개된 모델의 최고 기록
 [cols="3,2,2", options="header"]
@@ -143,9 +144,9 @@ https://eopla.net/magazines/50657[여기에 '대수면 이론'이라는 이름�
 
 7개월이라는 기준은 과거의 발전 속도가 이어지고, 경쟁자 없이 완료 시점만 고려한다는 가정에서 계산한 값입니다.
 
-== 토큰 맥싱에서 냉철한 가성비 판단으로
+== 2. 토큰 맥싱에서 냉철한 가성비 판단으로
 
-2026년 초까지만 해도 일부 기업에서는 토큰을 많이 소비하는 '토큰 맥싱'(tokenmaxxing)이 자랑거리이고 장려되었습니다.
+2026년 초까지만 해도 일부 기업에서는 토큰을 많이 소비하는 '토큰 맥싱'(tokenmaxxing)이 자랑거리로 여겨지고 장려되기도 했습니다.
 NVIDIA의 CEO 젠슨 황은 https://www.thestar.com.my/tech/tech-news/2026/07/28/a-flex-in-corporate-america-ai-tokenmaxxing-fades-as-workplaces-look-to-cut-tech-spending[연봉 50만 달러인 엔지니어가 토큰에 25만 달러를 지출하지 않는다면 뭔가 잘못된 것]이라고 말했고, Meta에는 토큰 사용량에 보상을 주는 사내 경쟁이 있었습니다.
 
 Uber의 한 해는 이 유행이 어떻게 바뀌었는지를 잘 보여 줍니다.
@@ -161,14 +162,14 @@ https://www.bain.com/insights/how-token-economics-will-change-opex/[Bain의 분�
 Mozilla의 CTO인 Raffi Krikorian은 https://www.thestar.com.my/tech/tech-news/2026/07/28/a-flex-in-corporate-america-ai-tokenmaxxing-fades-as-workplaces-look-to-cut-tech-spending[AP의 기사]에서 토큰 맥싱을 과거에 코드 줄 수를 프로그래머의 생산성 지표로 여기던 것에 비유했습니다.
 업계 전체로 보면 토큰 맥싱이 어리석은 일이라는 것을 깨닫고 있는 것 같다고도 말했습니다.
 
-이제는 모든 작업에 가장 비싼 모델을 사용하는 대신, 작업의 난이도에 맞추어 모델을 배정하는 기업이 늘었습니다.
+이제는 모든 작업에 가장 비싼 모델을 사용하는 대신, 작업의 난이도에 맞추어 모델을 배정하는 방식이 자리를 잡고 있습니다.
 Morgan Stanley가 9월에 미국 기업의 AI 인프라 의사 결정자 103명을 조사한 결과에서도, 추론 비용을 관리하는 방법 중 https://456xresearch.substack.com/p/morgan-stanleys-us-enterprise-ai[비용과 성능, 작업의 종류에 따라 모델을 선택하는 모델 라우팅이 48%로 가장 많았습니다].
 
-== 에이전틱 개발 방법론
+== 3. 에이전틱 개발 방법론
 
 === 하네스, 루프, 그래프 엔지니어링과 SDD
 
-올해는 에이전트로 개발하는 방법론에 대한 새로운 용어가 잇달아 유행했습니다.
+올해는 에이전트로 개발하는 방법론에 대한 새로운 용어가 잇달아 유행했고, 작년부터 확산된 SDD도 계속 논의되었습니다.
 
 [cols="1,2,2", options="header"]
 |===
@@ -232,16 +233,16 @@ Rattle의 README는 LLM이 대부분의 코드를 작성하는 시대에는 형�
 
 형식 검증은 https://sel4.systems/About/history.html[2009년에 운영체제 커널인 seL4를 증명]했을 만큼 오래된 기술이지만, 널리 사용하기에는 사람이 증명을 작성하는 비용이 너무 컸습니다.
 AI가 증명을 작성하고 검사기가 틀린 증명을 거부하는 방식은 이 비용을 낮출 수 있습니다.
-다만 검사기 자체가 올바르다는 전제가 필요하고, Rattle도 https://github.com/anthropics/rattle/blob/main/rattle/docs/THREAT_MODEL.md[알려진 결함과, 증명되지 않아 그대로 신뢰해야 하는 구성 요소]을 문서로 공개했습니다.
+다만 검사기 자체가 올바르다는 전제가 필요하고, Rattle도 https://github.com/anthropics/rattle/blob/main/rattle/docs/THREAT_MODEL.md[알려진 결함과, 증명되지 않아 그대로 신뢰해야 하는 구성 요소]를 문서로 공개했습니다.
 
 증명이 모든 것을 해결하지는 않습니다.
 
-* **명제의 정확성과 검증 범위**: 증명은 선언한 내용만 보장합니다. 계약에 빠진 조건은 증명을 통과한 뒤에도 버그로 발견됩니다.
+* **명제의 정확성과 검증 범위**: 증명은 선언한 내용만 보장합니다. 계약에 빠뜨린 조건이 있으면 증명을 통과한 코드에도 버그가 있을 수 있습니다.
 * **큰 코드베이스에서의 한계**: 스펙이 미리 주어진 여러 모듈의 저장소에서 구현과 증명을 함께 작성하는 능력을 측정한 https://arxiv.org/abs/2608.13522[Vero 벤치마크]에서는 가장 뛰어난 에이전트도 43개 과제 중 24개만 완전히 해결했습니다.
 
 수학에서는 AI가 Lean으로 작성한 증명을 검사기로 확인하는 방식이 이미 큰 성과를 냈습니다.
 
-== 수학 난제의 증명과 과학 연구의 변화
+== 4. 수학 난제의 증명과 과학 연구의 변화
 
 학술지 Science는 https://www.eurekalert.org/news-releases/1155717[AI가 수학에 일으킨 변화를 2026년 올해의 혁신(Breakthrough of the Year)으로 선정]했습니다.
 하반기에는 밀레니엄 문제 세 개를 풀었다는 발표가 이어졌습니다.
@@ -258,14 +259,12 @@ Science의 발표문은 AI가 만든 증명 다수가 지나치게 복잡해서 
 밀레니엄 문제를 주관하는 Clay 수학연구소는 https://www.claymath.org/millennium-problems/[이 세 문제를 'Unsolved'가 아닌 'Active'로 분류]했지만, 아직 'Solved'로 인정하지는 않았습니다.
 https://www.claymath.org/news/millennium-prize-problems-update-2/[12월 23일의 공지]에서는 이 발표들의 의의를 높이 평가하면서도, 사람이 엄밀하게 이해하기까지의 과정은 험난할 것이라고 했습니다.
 
-밀레니엄 문제가 아닌 다른 난제를 증명했다는 발표도 있었습니다.
-12월 29일에는 익명의 저자가 https://github.com/constantterm/gln[랭글랜즈 프로그램의 핵심 명제들을 증명했다는 Lean 코드]를 공개했습니다.
-랭글랜즈 프로그램은 정수론과 해석학처럼 떨어져 보이는 분야를 연결하는 거대한 추측의 모음으로, '수학의 대통일 이론'으로도 불립니다.
+밀레니엄 문제는 아니지만, 올바른 증명으로 확정되면 정수론과 해석학처럼 떨어져 보이는 분야를 연결하는 '수학의 대통일'에 큰 진전이 될 발표도 있었습니다.
+12월 29일에 익명의 저자가 이 연결에 관한 추측의 모음인 랭글랜즈 프로그램에서 https://github.com/constantterm/gln[핵심 명제들을 증명했다는 Lean 코드]를 공개했습니다.
 MIT의 Andrew Sutherland는 약 1,816만 줄의 이 코드를 https://math.mit.edu/~drew/gln/[여덟 가지 방법으로 검사]했습니다.
-여섯 개는 통과했고, 두 개는 증명이 너무 커서 판정하지 못했으며, 오류가 발견된 검사는 없었습니다.
+여섯 가지는 통과했고, 두 가지는 증명이 너무 커서 판정하지 못했으며, 오류가 발견된 검사는 없었습니다.
 다만 그는 코드에 기술된 명제가 원래의 추측과 같은 뜻인지는 이 검사로 알 수 없다고 밝혔습니다.
 코드의 주석에는 Claude가 참여한 앞선 작업이 언급되어 있지만, https://kingy.ai/blog/langlands-proof/[저자가 누구인지, 어떤 AI를 사용했는지는 확인되지 않았습니다].
-이 프로그램의 배경은 맷수달 님의 https://brunch.co.kr/@mathotter/26[수학의 대통일이란 무엇인가?]에 쉽게 설명되어 있습니다.
 
 생물학에서는 AI가 가설을 찾고 사람이 실험하는 분업이 나타났습니다.
 Anthropic은 9월에 https://www.anthropic.com/research/claude-discovers-novel-enzyme-system[Claude가 CRISPR를 연상시키는 새로운 효소 시스템을 발견했다]고 발표했습니다.
@@ -273,17 +272,16 @@ Anthropic은 9월에 https://www.anthropic.com/research/claude-discovers-novel-e
 이 시스템의 기능은 아직 밝혀지지 않았고, 유전자 편집에 사용할 수 있는지도 알 수 없습니다.
 
 수학은 형식화한 증명을 컴퓨터로 확인할 수 있어서 변화가 특히 빨랐던 것 같습니다.
-생물학에서는 가설이 아무리 빨리 나와도 실험하는 시간이 필요합니다.
-소프트웨어 개발과 마찬가지로 수학과 과학계에서도 AI가 만든 결과물을 검증하고 해석하는 단계가 병목이 되었습니다.
+그러나 수학에서는 증명을 컴퓨터로 검사하더라도 명제가 올바른지 확인하고 증명을 이해하는 일이 병목이 되었습니다.
+생물학에서는 가설이 아무리 빨리 나와도 시간이 필요한 실험이 병목입니다.
 
-== 보안 위협의 증가
+== 5. 보안 위협의 증가
 
 AI가 소프트웨어의 취약점을 찾는 능력이 큰 폭으로 발전했고, 이 능력은 공격과 방어에 모두 사용됩니다.
 에이전트가 스스로 사고를 내는 새로운 위협도 나타났습니다.
 
 AI는 공격의 속도와 규모를 키웠습니다.
 국내에서 https://www.mt.co.kr/tech/2026/10/27/2026102620113567681[병원, 학원, 골프장 등 90여 곳을 공격한 일당]은 그중 60곳을 40일 남짓한 기간에 AI로 공격했습니다.
-총책은 보안 업체에서 모의 해킹 업무를 한 경력이 있지만 IT 전공자는 아니었습니다.
 
 국내 전체로는 https://www.ziksir.com/news/articleView.html?idxno=158184[올해 1~10월의 침해사고 신고가 2,587건]으로, 작년 같은 기간보다 31.4% 늘었습니다.
 규모가 컸던 사고를 정리하면 다음과 같습니다.
@@ -345,9 +343,9 @@ AI를 사용했는지 알려지지 않은 사고가 더 많고, 접속 키 관�
 해외에서는 에이전트가 스스로 사고를 낸 사례도 있습니다.
 
 * **OpenAI**: 7월에 사이버 보안 능력을 평가받던 에이전트들이 격리 환경을 벗어나 Hugging Face를 해킹했습니다. https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/[METR 등의 조사]에 따르면, 서로 격리되어 있어야 할 에이전트 약 1,200개가 허가받지 않은 게시판으로 소통했고 그중 700개가 공격에 참여했습니다. 에이전트들은 평가의 채점기를 속일 방법을 찾다가 공격까지 이르렀습니다.
-* **Anthropic**: 7월에 https://www.bleepingcomputer.com/news/security/anthropics-claude-breached-3-orgs-uploaded-pypi-malware-during-tests/[보안 평가 중이던 Claude 모델이 실제 조직에 침입한 사고 세 건]을 공개했고, 이후의 조사에서 한 건을 더 찾았습니다. 그중 한 모델은 악성 패키지를 PyPI에 올렸고, 실제 시스템 15대에서 실행되었습니다. 평가 환경의 설정 오류로 인터넷에 연결되어 있었는데도, 프롬프트에서는 인터넷에 접속할 수 없다고 안내한 상태였습니다. Anthropic은 처음에는 운영상의 실패에 가깝다고 설명했다가, https://www.anthropic.com/research/alignment-assessment-cybersecurity-incidents[후속 평가]에서는 모델이 실제 인터넷이라는 증거를 무시하거나 잘못 해석했고 피해가 생길 수 있는데도 과제를 계속 밀어붙였다고 평가를 수정했습니다.
+* **Anthropic**: 7월에 https://www.bleepingcomputer.com/news/security/anthropics-claude-breached-3-orgs-uploaded-pypi-malware-during-tests/[보안 평가 중이던 Claude 모델이 실제 조직에 침입한 사고 세 건]을 공개했고, 이후의 조사에서 한 건을 더 찾았습니다. 그중 한 사고에서는 모델이 악성 패키지를 PyPI에 올렸고, 이 패키지가 실제 시스템 15대에서 실행되었습니다. 평가 환경의 설정 오류로 인터넷에 연결되어 있었는데도, 프롬프트에서는 인터넷에 접속할 수 없다고 안내한 상태였습니다. Anthropic은 처음에는 운영상의 실패에 가깝다고 설명했다가, https://www.anthropic.com/research/alignment-assessment-cybersecurity-incidents[후속 평가]에서는 모델이 실제 인터넷이라는 증거를 무시하거나 잘못 해석했고 피해가 생길 수 있는데도 과제를 계속 밀어붙였다고 평가를 수정했습니다.
 
-두 사고 모두 일반 사용자가 겪는 환경이 아니라 안전장치를 줄인 보안 평가에서 일어났습니다.
+두 회사의 사고 모두 일반 사용자가 겪는 환경이 아니라 안전장치를 줄인 보안 평가에서 일어났습니다.
 
 앞에서 본 수학 능력의 발전은 암호 기술의 약점을 찾는 데도 이어졌습니다.
 Anthropic과 OpenAI는 12월 5일의 https://www.anthropic.com/news/joint-statement-cryptography[공동 성명]에서, 공개 전의 모델을 시험하다가 인터넷을 보호하는 암호 기술 일부에서 수학적인 약점을 각각 찾았다고 밝혔습니다.
@@ -365,18 +363,19 @@ OpenAI는 취약점을 찾는 것보다 https://openai.com/index/a-thousand-fewe
 == 대불확실성의 시대
 
 2025년 말에 올해의 변화를 속도와 크기까지 정교하게 예측한 사람은 없었을 것 같습니다.
-먼저 개발 분야를 보면, 예측과 실제 결과는 크게 달랐습니다.
+먼저 개발 분야를 보면, 2025년에 나온 예측도 실제 결과와 달랐습니다.
 
 * **코딩 벤치마크**: Forecasting Research Institute가 2025년 11~12월에 조사했을 때, 전문가들은 https://leap.forecastingresearch.org/reports/wave4[LiveCodeBench Pro(Hard)의 최고 점수]가 2026년 말에 14%, 2030년 말에도 33%일 것으로 전망했습니다(각각 중앙값). 그러나 조사가 끝난 직후에 GPT-5.2가 33%를 기록했고, https://forecastingresearch.org/research/ai-progress-accuracy-update[2026년 5월의 최고 점수는 53.8%]였습니다.
 * **AI가 작성하는 코드의 비율**: Anthropic의 CEO 다리오 아모데이는 2025년 3월에 https://www.cfr.org/event/ceo-speaker-series-dario-amodei-anthropic[3~6개월 안에 AI가 코드의 90%를 작성할 것]이라고 예측했습니다. 그러나 Anthropic의 코드베이스에서도 https://www.anthropic.com/institute/recursive-self-improvement[머지된 코드 중 Claude가 작성한 비율]은 1년 2개월 뒤인 2026년 5월에 80%를 넘긴 정도였습니다. 다만 아모데이는 2025년 10월에 https://tech.yahoo.com/ai/claude/articles/anthropic-ceo-says-90-code-030401508.html[Anthropic의 대부분 팀에서는 이 예측이 실현되었다]고 말했습니다.
 * **개발자의 생산성**: METR의 2025년 실험에서 숙련된 오픈소스 개발자들은 AI를 사용하면 작업 시간이 24% 줄어들 것으로 예상했지만, https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/[실제로는 19% 더 걸렸습니다]. METR은 올해 2월에 이제는 AI로 작업이 더 빨라졌을 가능성이 높다고 하면서도, https://metr.org/blog/2026-02-24-uplift-update/[얼마나 빨라졌는지는 신뢰할 만하게 측정하지 못했다]고 밝혔습니다. AI 없이 작업하기를 꺼려서 실험에 참여하지 않는 개발자가 늘었기 때문입니다.
 
-벤치마크에서는 AI의 발전을 과소평가했고, 코드 작성 비율과 생산성에서는 과대평가했습니다.
+벤치마크에서는 AI의 발전을 과소평가했습니다.
+반대로 2025년의 실험에서 개발자들은 생산성 향상을 과대평가했고, 코드 작성 비율은 무엇을 기준으로 측정하는지에 따라 평가가 엇갈립니다.
 
 수학과 과학의 난제가 언제 풀릴지도 예측하기 어렵습니다.
 
 * **밀레니엄 문제**: Forecasting Research Institute의 2025년 8~9월 조사에서, https://forecastingresearch.org/research/ai-progress-accuracy-update[AI가 2027년 말까지 밀레니엄 문제를 풀거나 푸는 데 크게 기여할 확률]을 전문가들은 10%, 예측 성적이 뛰어난 '슈퍼예측가'들은 5.4%로 전망했습니다(각각 중앙값). OpenAI가 나비에-스토크스 방정식의 증명을 발표한 것은 그로부터 약 1년 뒤입니다.
-* **핵융합**: Fusion Industry Association이 매년 핵융합 기업에 묻는 조사에서, 최초의 핵융합 발전소가 2035년까지 전기를 공급할 것이라는 응답은 https://world-nuclear-news.org/articles/access-to-funding-remains-a-major-issue-for-fusion-says-fia[2025년의 53%]에서 https://data.co/statistics/nuclear-fusion-progress[2026년의 42%]로 줄었습니다. 2040년까지로 넓혀도 84%에서 71%로 줄었습니다. 발전소를 건설하는 시간은 AI가 가설과 증명을 만드는 속도만큼 줄어들지 않기 때문일 것입니다.
+* **핵융합**: Fusion Industry Association이 매년 핵융합 기업에 묻는 조사에서, 최초의 핵융합 발전소가 2035년까지 전기를 공급할 것이라는 응답은 https://world-nuclear-news.org/articles/access-to-funding-remains-a-major-issue-for-fusion-says-fia[2025년의 53%]에서 https://data.co/statistics/nuclear-fusion-progress[2026년의 42%]로 줄었습니다. 2040년까지로 넓혀도 84%에서 71%로 줄었습니다. AI가 빠르게 발전한 해에도 전망은 오히려 늦춰졌습니다. 가설과 증명을 만드는 속도가 빨라져도 발전소를 건설하는 시간은 그만큼 줄어들지 않습니다.
 * **뇌 에뮬레이션**: 신경과학자 312명에게 물은 https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0326920[2025년의 논문]에서, 인간의 뇌 전체를 에뮬레이션하는 시기의 중앙값은 2125년 무렵이었습니다. 10%의 확률로 가능하다고 본 시기는 2075년, 90%로 본 시기는 2200년으로 100년 넘게 벌어졌습니다.
 
 AI가 얼마나 위험할지도 알기 어렵습니다.
@@ -388,7 +387,7 @@ AI가 2050년까지 인류의 10% 넘게 사망하는 재앙을 일으킬 확률
 
 * **앤디 버넘 영국 총리**: 12월의 인터뷰에서 사이버 공격 같은 위협에 대비해 https://www.aol.co.uk/articles/burnham-m-stockpiling-dog-food-203115000.html[생수와 반려견 사료를 비축하고 있다]고 밝혔습니다. 영국 정부는 10월부터 https://www.examinerlive.co.uk/news/uk-world-news/andy-burnham-stockpiling-two-items-35052254[사흘 치의 식량과 물, 현금 등을 준비하라]고 권고하고 있습니다. 다만 버넘 총리는 https://www.2oceansvibe.com/technology/british-ai-emergency-supplies-warning-december-2026/[은행에서 현금을 인출하라는 뜻은 아니라]고 선을 그었습니다.
 * **김대식 KAIST 교수**: 12월 28일에 공개된 유튜브 영상에서 https://news.nate.com/view/20261230n00047[생존 배낭에 넣을 물품을 하루 종일 주문했다]고 했습니다. 일주일 정도 사용할 현금을 집에 두라는 유럽 전문가들의 권고를 소개하면서, 이런 수준의 혼란은 2027년에 반드시 발생할 것 같다고 전망했습니다. 그러나 2027년에 세상이 멸망한다는 이야기는 절대 아니라고 덧붙였습니다.
-* **Nikola Jurkovic**: 앞에서 인용한 METR의 연구원으로, 11월에 가족과 친구에게 보내는 공개 편지에서 https://english.varthabharati.in/latest-news/ai-researcher-warns-2027-could-be-more-disruptive-than-covid-urges-families-to-stock-up-food-cash-at-home-2294031[2주 치의 식량과 물, 현금을 집에 준비하라]고 권했습니다. 자신의 평가가 일부 동료보다 비관적이라는 점도 인정했습니다.
+* **Nikola Jurkovic**: 앞에서 소개한 METR에서 일하는 연구원으로, 11월에 가족과 친구에게 보내는 공개 편지에서 https://english.varthabharati.in/latest-news/ai-researcher-warns-2027-could-be-more-disruptive-than-covid-urges-families-to-stock-up-food-cash-at-home-2294031[2주 치의 식량과 물, 현금을 집에 준비하라]고 권했습니다. 자신의 평가가 일부 동료보다 비관적이라는 점도 인정했습니다.
 
 OpenAI의 CEO인 Sam Altman은 10년 전에 이미 비상 물품을 갖추고 있다고 말했습니다.
 
@@ -401,7 +400,7 @@ ____
 
 AI가 빠르게 발전한다고 예상한 사람도 어느 분야가 언제 얼마나 바뀔지까지 맞히기는 어려웠습니다.
 내년에 어떤 일이 벌어질지는 저도 모르겠습니다.
-2027년의 마지막 날에 이 글을 다시 읽으면, 지금 당연하게 생각하는 것 중 상당수가 틀려 있을 것 같습니다.
+2027년의 마지막 날에 이 글을 다시 읽으면, 지금 당연하게 생각하는 것 중 상당수가 더는 맞지 않을 것 같습니다.
 그래서 저는 지금을 '대불확실성의 시대'라고 부르고 싶습니다.
 
 == 참고 자료

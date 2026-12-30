@@ -1,0 +1,31 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="og-ai-2026" name="og-ai-2026">
+    <mxGraphModel dx="1200" dy="700" grid="1" gridSize="10" page="1" pageWidth="600" pageHeight="315" background="#ffffff">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+<mxCell id="bg" value="" style="rounded=0;html=1;fillColor=#ffffff;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="0" y="0" width="600" height="315" as="geometry"/></mxCell>
+<mxCell id="band" value="" style="rounded=0;html=1;fillColor=#f5f7fa;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="0" y="0" width="600" height="96" as="geometry"/></mxCell>
+<mxCell id="sub" value="2026년 AI 회고" style="text;html=1;verticalAlign=middle;fontSize=15;align=left;fontColor=#666666;" vertex="1" parent="1"><mxGeometry x="30" y="12" width="540" height="24" as="geometry"/></mxCell>
+<mxCell id="title" value="대불확실성의 시대" style="text;html=1;verticalAlign=middle;fontSize=32;fontStyle=1;align=left;fontColor=#222222;" vertex="1" parent="1"><mxGeometry x="30" y="38" width="540" height="46" as="geometry"/></mxCell>
+<mxCell id="b0" value="1. 모델의 빠른 발전" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fontSize=14;align=left;spacingLeft=10;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="30" y="110" width="196" height="32" as="geometry"/></mxCell>
+<mxCell id="l0" value="" style="endArrow=none;html=1;strokeColor=#6c8ebf;strokeWidth=1.5;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="226" y="126" as="sourcePoint"/><mxPoint x="282" y="202" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="b1" value="2. 토큰 가성비 판단" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fontSize=14;align=left;spacingLeft=10;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="30" y="148" width="196" height="32" as="geometry"/></mxCell>
+<mxCell id="l1" value="" style="endArrow=none;html=1;strokeColor=#6c8ebf;strokeWidth=1.5;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="226" y="164" as="sourcePoint"/><mxPoint x="282" y="202" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="b2" value="3. 에이전틱 개발 방법론" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fontSize=14;align=left;spacingLeft=10;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="30" y="186" width="196" height="32" as="geometry"/></mxCell>
+<mxCell id="l2" value="" style="endArrow=none;html=1;strokeColor=#6c8ebf;strokeWidth=1.5;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="226" y="202" as="sourcePoint"/><mxPoint x="282" y="202" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="b3" value="4. 수학 난제의 증명" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fontSize=14;align=left;spacingLeft=10;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="30" y="224" width="196" height="32" as="geometry"/></mxCell>
+<mxCell id="l3" value="" style="endArrow=none;html=1;strokeColor=#6c8ebf;strokeWidth=1.5;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="226" y="240" as="sourcePoint"/><mxPoint x="282" y="202" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="b4" value="5. 보안 위협의 증가" style="rounded=1;arcSize=20;whiteSpace=wrap;html=1;fontSize=14;align=left;spacingLeft=10;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="30" y="262" width="196" height="32" as="geometry"/></mxCell>
+<mxCell id="l4" value="" style="endArrow=none;html=1;strokeColor=#6c8ebf;strokeWidth=1.5;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="226" y="278" as="sourcePoint"/><mxPoint x="282" y="202" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="cone" value="" style="shape=triangle;direction=west;html=1;fillColor=#ffe6cc;strokeColor=none;" vertex="1" parent="1"><mxGeometry x="282" y="110" width="288" height="184" as="geometry"/></mxCell>
+<mxCell id="a0" value="" style="endArrow=classic;html=1;dashed=1;strokeColor=#d79b00;strokeWidth=1.5;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="282" y="202" as="sourcePoint"/><mxPoint x="564" y="114" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="a1" value="" style="endArrow=classic;html=1;dashed=1;strokeColor=#d79b00;strokeWidth=1.5;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="282" y="202" as="sourcePoint"/><mxPoint x="564" y="158" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="a2" value="" style="endArrow=classic;html=1;dashed=1;strokeColor=#d79b00;strokeWidth=1.5;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="282" y="202" as="sourcePoint"/><mxPoint x="564" y="246" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="a3" value="" style="endArrow=classic;html=1;dashed=1;strokeColor=#d79b00;strokeWidth=1.5;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="282" y="202" as="sourcePoint"/><mxPoint x="564" y="290" as="targetPoint"/></mxGeometry></mxCell>
+<mxCell id="now" value="" style="ellipse;html=1;fillColor=#6c8ebf;strokeColor=#ffffff;strokeWidth=2;" vertex="1" parent="1"><mxGeometry x="274" y="194" width="16" height="16" as="geometry"/></mxCell>
+<mxCell id="q" value="2027년?" style="text;html=1;verticalAlign=middle;fontSize=28;fontStyle=1;align=center;fontColor=#b46504;" vertex="1" parent="1"><mxGeometry x="420" y="180" width="150" height="44" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
