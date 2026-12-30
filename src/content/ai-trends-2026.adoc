@@ -79,7 +79,7 @@ Anthropic, OpenAI, Google의 모델 출시 일정을 모아서 보면 2월부터
 
 ( https://developers.openai.com/api/docs/changelog[OpenAI], https://platform.claude.com/docs/en/release-notes/overview[Anthropic], https://ai.google.dev/gemini-api/docs/changelog[Google]의 API 변경 이력을 기준으로 정리했고, 코딩·음성·이미지 전용 모델과 mini 같은 소형 파생 모델은 제외했습니다. )
 
-모델의 성능도 비약적으로 발전해서, 다음 다섯 가지의 평가 지표도 크게 상승했습ㄴ다.
+모델의 성능도 비약적으로 발전해서, 다음 다섯 가지의 평가 지표도 크게 상승했습니다.
 
 .2025년과 2026년에 공개된 모델의 최고 기록
 [cols="3,2,2", options="header"]
