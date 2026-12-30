@@ -79,8 +79,7 @@ Anthropic, OpenAI, Google의 모델 출시 일정을 모아서 보면 2월부터
 
 ( https://developers.openai.com/api/docs/changelog[OpenAI], https://platform.claude.com/docs/en/release-notes/overview[Anthropic], https://ai.google.dev/gemini-api/docs/changelog[Google]의 API 변경 이력을 기준으로 정리했고, 코딩·음성·이미지 전용 모델과 mini 같은 소형 파생 모델은 제외했습니다. )
 
-작년 모델과 올해 모델의 성능을 같은 평가로 비교하면 차이가 큽니다.
-아래는 각 연도에 공개된 모델이 기록한 최고 점수입니다.
+모델의 성능도 비약적으로 발전해서, 다음 다섯 가지 평가에서 모두 올해 모델의 최고 기록이 작년 모델보다 크게 높았습니다.
 
 .2025년과 2026년에 공개된 모델의 최고 기록
 [cols="3,2,2", options="header"]
@@ -108,17 +107,17 @@ Anthropic, OpenAI, Google의 모델 출시 일정을 모아서 보면 2월부터
 |95.8% (GPT-6.2 Astra 등)
 |===
 
-작업 길이는 AI 평가 기관인 METR이 11월에 같은 과제로 측정한 모델 중에서 최고 기록을 골랐고, 나머지 평가의 작년 점수는 https://epoch.ai/benchmarks[Epoch AI가 공개한 데이터]를 기준으로 했습니다.
+* 작업 길이는 AI 평가 기관인 METR이 11월에 같은 과제로 측정한 모델 중에서 최고 기록입니다.
+* 나머지 평가의 작년 점수는 https://epoch.ai/benchmarks[Epoch AI가 공개한 데이터]를 기준으로 했습니다.
 
 METR은 작업 길이가 두 배가 되는 데 약 3.6개월이 걸린다고 추정했습니다.
 다만 GPT-6 Astra의 95% 신뢰 구간은 13시간에서 2,645시간까지로 매우 넓어서, 40시간이라는 값보다는 늘어나는 추세를 참고하는 편이 좋습니다.
-METR은 명확한 피드백 없이 판단해야 하는 과제에서는 AI의 판단력이 아직 전문가보다 떨어져 보인다고도 했습니다.
 
+이 결과를 해석할 때는 벤치마크의 한계를 두 가지 고려해야 합니다.
 1년 만에 만점에 가까워진 벤치마크가 많아서, 이제는 모델 사이의 차이를 측정할 더 어려운 문제가 필요해졌습니다.
-다만 벤치마크의 점수만큼 실제 업무의 성과가 좋아졌다고 볼 수는 없습니다.
-METR도 자동으로 채점하기 쉬운 평가는 모델의 학습 환경과 비슷해서 실제 능력을 과대평가할 수 있다고 우려했습니다.
+또한 METR은 자동으로 채점하기 쉬운 평가는 모델의 학습 환경과 비슷해서 실제 능력을 과대평가할 수 있다고 우려했습니다.
 
-이 속도를 두고 연말에 화제가 된 말이 '대수면 이론'(Big Sleep Theory)입니다.
+이런 발전 속도를 배경으로 '대수면 이론'(Big Sleep Theory)이 화제가 되고 있습니다.
 AI가 이렇게 빨리 발전하니 지금 애쓰지 말고 푹 자고 일어나서 다음 모델에 일을 맡기는 편이 낫다는 이야기입니다.
 게임 '검은 신화: 오공'의 제작자 펑지가 GPT-6.3 Astra를 보고 https://tech.ifeng.com/c/8yoahUT6Vvj[12월 12일 웨이보에 올린 글]이 계기였습니다.
 그는 AI를 다루는 요령이 곧 쓸모없어질 것이라고 하면서, https://m.jiemian.com/article/15443194.html[잘 자고 잘 먹고 운동하며 사람들에게 친절한 사람이 완벽한 사람]이라고 했습니다.
@@ -143,14 +142,9 @@ https://eopla.net/magazines/50657[여기에 '대수면 이론'이라는 이름�
 
 7개월이라는 기준은 과거의 발전 속도가 이어지고, 경쟁자 없이 완료 시점만 고려한다는 가정에서 계산한 값입니다.
 
-저는 이 구분이 개발자에게도 유용하다고 생각합니다.
-특정 모델의 약점을 보강한 프롬프트는 다음 모델에서 필요 없어질 수 있습니다.
-반면 테스트 코드와 도메인 지식을 정리한 문서, 중복이 적은 코드베이스는 모델이 바뀌어도 대부분 다시 활용할 수 있습니다.
-푹 자더라도 이런 것은 만들어 놓고 자는 편이 좋겠습니다.
-
 == 토큰 맥싱에서 냉철한 가성비 판단으로
 
-2026년 초까지만 해도 일부 기업에서는 토큰을 많이 소비하는 '토큰 맥싱'(tokenmaxxing)이 자랑이고 장려되었습니다.
+2026년 초까지만 해도 일부 기업에서는 토큰을 많이 소비하는 '토큰 맥싱'(tokenmaxxing)이 자랑거리이고 장려되었습니다.
 NVIDIA의 CEO 젠슨 황은 https://www.thestar.com.my/tech/tech-news/2026/07/28/a-flex-in-corporate-america-ai-tokenmaxxing-fades-as-workplaces-look-to-cut-tech-spending[연봉 50만 달러인 엔지니어가 토큰에 25만 달러를 지출하지 않는다면 뭔가 잘못된 것]이라고 말했고, Meta에는 토큰 사용량에 보상을 주는 사내 경쟁이 있었습니다.
 
 Uber의 한 해는 이 유행이 어떻게 바뀌었는지를 잘 보여 줍니다.
@@ -167,20 +161,13 @@ Mozilla의 CTO인 Raffi Krikorian은 https://www.thestar.com.my/tech/tech-news/2
 업계 전체로 보면 토큰 맥싱이 어리석은 일이라는 것을 깨닫고 있는 것 같다고도 말했습니다.
 
 이제는 모든 작업에 가장 비싼 모델을 사용하는 대신, 작업의 난이도에 맞추어 모델을 배정하는 기업이 늘었습니다.
-여러 모델에 역할을 나누어 맡기는 모델 오케스트레이션(Model Orchestration)은 주요 코딩 도구가 지원하는 기능이 되었습니다.
-
-* **Cursor**: https://cursor.com/changelog/router[Cursor Router]가 요청을 분석해서 어려운 작업은 프런티어 모델에, 나머지는 저렴한 모델에 보냅니다. Teams 요금제에서는 기본으로 활성화되어 있습니다.
-* **GitHub Copilot**: https://docs.github.com/en/copilot/concepts/models/copilot-fusion[Copilot Fusion]은 작업에 따라 모델과 작업 방식을 함께 선택합니다. 예를 들어 효율적인 모델이 초안을 만들면 다른 모델이 검토하고, 부족하다고 판단하면 더 강력한 모델이 수정합니다.
-* **Devin**: https://cognition.com/blog/devin-fusion[Devin Fusion]에서는 프런티어 모델이 계획과 최종 리뷰를 담당하고, 나머지 작업은 되도록 저렴한 보조 모델에 위임합니다. 개발사인 Cognition은 자사의 벤치마크에서 Fable 5 수준의 성능을 최대 60% 낮은 비용으로 달성했다고 발표했습니다.
-* **Claude API**: https://platform.claude.com/docs/en/agents-and-tools/tool-use/advisor-tool[advisor 도구]를 사용하면 반대로 저렴한 모델이 작업을 진행하다가, 필요할 때 상위 모델에 조언을 요청합니다.
-
 Morgan Stanley가 9월에 미국 기업의 AI 인프라 의사 결정자 103명을 조사한 결과에서도, 추론 비용을 관리하는 방법 중 https://456xresearch.substack.com/p/morgan-stanleys-us-enterprise-ai[비용과 성능, 작업의 종류에 따라 모델을 선택하는 모델 라우팅이 48%로 가장 많았습니다].
 
 == 에이전틱 개발 방법론과 증명을 이용한 검증
 
 === 하네스, 루프, 그래프 엔지니어링과 SDD
 
-올해는 에이전트로 개발하는 방법에 새 이름이 연달아 붙었습니다.
+올해는 에이전트로 개발하는 방법론에 대한 새로운 용어가 잇달아 유행했습니다.
 
 [cols="1,2,2", options="header"]
 |===
@@ -206,41 +193,45 @@ Morgan Stanley가 9월에 미국 기업의 AI 인프라 의사 결정자 103명�
 이들은 서로를 대체하는 관계가 아닙니다.
 Osmani는 루프 엔지니어링이 하네스보다 한 층 위에 있다고 설명했습니다.
 그래프의 노드 하나가 루프로 동작할 수도 있고, SDD의 스펙은 루프가 끝났는지 판정하는 기준이 될 수 있습니다.
+루프는 작업과 확인을 반복하는 구조에, 그래프는 여러 단계의 분기와 합류를 명시하는 데 초점을 둡니다.
+https://www.langchain.com/blog/3-years-of-graph-engineering-with-langgraph[루프도 단순한 형태의 그래프]이고, 그래프에서도 다음 단계를 모델이 선택하게 할 수 있습니다.
 
 하네스 엔지니어링의 대표 사례는 OpenAI의 실험입니다.
 사람이 코드를 직접 작성하지 않는다는 원칙으로 5개월 동안 문서와 도구까지 포함해 약 100만 줄을 만들었고, 엔지니어 세 명으로 시작해서 약 1,500개의 PR을 머지했습니다.
-작업이 실패하면 더 열심히 해 보라고 시키는 대신, 에이전트에게 어떤 능력이 부족한지를 찾아서 환경에 추가했다고 합니다.
 
-루프는 작업과 확인을 반복하는 구조에, 그래프는 여러 단계의 분기와 합류를 명시하는 데 초점을 둡니다.
-https://www.langchain.com/blog/3-years-of-graph-engineering-with-langgraph[루프도 단순한 형태의 그래프]이고, 그래프에서도 다음 단계를 모델이 선택하게 할 수 있습니다.
-순서가 확실하고 빠뜨리면 안 되는 승인 단계가 있는 업무에는 그래프가, 시작할 때 해결 방법을 알 수 없는 업무에는 루프가 더 어울립니다.
+SpaceXSI에서 Grok Bot을 개발하는 Lauren Tan도 에이전트가 일하는 환경을 개선해서 많은 PR을 반영했습니다.
+11월의 발표 https://www.youtube.com/watch?v=O_zcc6Xl12g[All Code Is Slop (Except Mine)]에서 혼자 한 달에 PR 3,000개를 반영했다고 소개하면서, 에이전트를 신뢰할 수 있는 환경을 만드는 데 6개월이 걸렸다고 했습니다.
+
+* **지적을 lint 규칙으로 변환**: 에이전트의 잘못을 바로잡을 때마다 지침 파일에 한 줄을 추가하는 대신, lint 규칙이나 API 설계로 같은 실수를 막습니다. 예를 들어 에이전트가 자주 잘못 사용하는 React의 ``useEffect``는 제품 코드에서 금지했습니다.
+* **실행 결과로 검증**: 에이전트가 앱을 직접 실행해서 확인하게 하고, 사람은 코드보다 동영상이나 스크린샷 같은 검증 결과를 주로 리뷰합니다. TLA+와 Lean을 이용한 형식 검증도 시험하고 있습니다.
+* **그다음에 자동화**: 에이전트가 코드를 작성하고 확인하는 루프에서 품질이 낮은 코드가 나온다면, 그 루프를 자동화해도 품질이 낮은 코드만 더 늘어난다고 했습니다.
 
 SDD에는 기대와 우려가 함께 있었습니다.
 Thoughtworks는 2025년 11월의 Technology Radar에서 https://www.thoughtworks.com/radar/techniques/spec-driven-development[일부 도구가 만드는 긴 스펙 파일은 리뷰하기 어렵다]고 지적했습니다.
 2026년 4월에는 https://www.thoughtworks.com/en-ca/radar/languages-and-frameworks/github-spec-kit[개발 팀이 두 진영으로 나뉘고 있다]고 했습니다.
-코딩 에이전트의 성능 향상을 믿고 구조를 최소로 두는 쪽과, 정의된 절차와 상세한 스펙을 선호하는 쪽입니다.
+코딩 에이전트의 성능이 계속 향상될 것으로 보고 절차와 문서를 최소한으로 유지하는 팀과, 명확히 정의한 작업 절차와 상세한 스펙을 선호하는 팀입니다.
 
-모델이 발전하면서 필요 없어지는 장치도 생겼습니다.
+모델이 발전하면서 필요 없어지는 지침도 생겼습니다.
 Anthropic은 Opus 5와 Fable 5 같은 모델에서 Claude Code의 https://claude.dev/blog/unhobbling-agent-harnesses/[시스템 프롬프트를 80% 넘게 줄였는데도 코딩 평가의 점수가 측정될 만큼 떨어지지 않았다]고 밝혔습니다.
 모델의 약점을 보완하려고 추가한 규칙은 모델이 바뀔 때마다 아직 필요한지 확인할 만합니다.
 
-몇 달마다 새 이름이 나왔지만, 공통으로 요구하는 것은 비슷하다고 생각합니다.
-목표를 명확히 설명하고, 결과를 자동으로 확인할 수단을 갖추고, 만드는 쪽과 검사하는 쪽을 분리하는 것입니다.
+몇 달마다 새 이름이 나왔지만, 이 방법론들이 공통으로 요구하는 것은 세 가지라고 생각합니다.
+목표를 명확히 설명하고, 결과를 자동으로 확인할 수단을 갖추고, 결과물을 만드는 에이전트와 그것을 검사하는 에이전트나 도구를 분리하는 것입니다.
 새 용어를 모두 따라가지 못했더라도 이 세 가지를 갖추었다면 크게 뒤처지지 않았을 것입니다.
 
 === 형식 증명을 이용한 코드 검증
 
 결과를 자동으로 확인하는 수단 가운데 가장 엄격한 것은 수학적 증명입니다.
 올해는 소프트웨어가 올바른지를 증명하는 형식 검증도 다시 주목받았습니다.
-아직 하네스나 루프처럼 현업에서 널리 사용하는 단계는 아니지만, 새로운 검증 수단으로 지켜볼 만합니다.
+아직 하네스나 루프처럼 현업에서 널리 사용하는 단계는 아 니지만, 새로운 검증 수단으로 지켜볼 만합니다.
 Anthropic은 12월 17일에 https://github.com/anthropics/rattle[Rattle]을 공개했습니다.
 Rust와 비슷한 문법으로 코드와 계약을 작성하면, 구현이 계약을 지키는지를 빌드할 때 증명하는 언어입니다.
 Rattle의 README는 LLM이 대부분의 코드를 작성하는 시대에는 형식 검증이 올바르고 안전한 소프트웨어를 만드는 핵심 기술이라고 설명합니다.
 아직 연구용 프리뷰이고 보안 감사를 받지 않아서 운영 환경에 사용할 단계는 아닙니다.
 
-형식 검증은 https://sel4.systems/About/history.html[2009년에 운영체제 커널인 seL4를 증명]했을 만큼 오래된 기술이지만, 사람이 증명을 작성하는 비용이 너무 컸습니다.
+형식 검증은 https://sel4.systems/About/history.html[2009년에 운영체제 커널인 seL4를 증명]했을 만큼 오래된 기술이지만, 널리 사용하기에는 사람이 증명을 작성하는 비용이 너무 컸습니다.
 AI가 증명을 작성하고 검사기가 틀린 증명을 거부하는 방식은 이 비용을 낮출 수 있습니다.
-다만 검사기 자체가 올바르다는 전제가 필요하고, Rattle도 https://github.com/anthropics/rattle/blob/main/rattle/docs/THREAT_MODEL.md[알려진 결함과 신뢰해야 하는 부분]을 문서로 공개했습니다.
+다만 검사기 자체가 올바르다는 전제가 필요하고, Rattle도 https://github.com/anthropics/rattle/blob/main/rattle/docs/THREAT_MODEL.md[알려진 결함과, 증명되지 않아 그대로 신뢰해야 하는 구성 요소]을 문서로 공개했습니다.
 
 증명이 모든 것을 해결하지는 않습니다.
 
@@ -249,8 +240,8 @@ AI가 증명을 작성하고 검사기가 틀린 증명을 거부하는 방식�
 
 그래서 사람이 할 일은 증명을 한 줄씩 리뷰하는 것에서, 무엇을 증명해야 하는지를 결정하고 확인하는 것으로 옮겨 갈 것이라고 생각합니다.
 
-수학에서는 같은 방식이 이미 큰 성과를 냈습니다.
-증명을 코드로 작성하고 컴퓨터로 검사하는 언어인 Lean이 그 중심에 있습니다.
+수학에서는 AI가 작성한 증명을 검사기로 확인하는 방식이 이미 큰 성과를 냈습니다.
+이때 주로 사용하는 도구가 증명을 코드로 작성하고 컴퓨터로 검사하는 언어인 Lean입니다.
 
 == 수학과 과학 분야의 혁명
 
@@ -262,7 +253,7 @@ AI가 증명을 작성하고 검사기가 틀린 증명을 거부하는 방식�
 * **버치-스위너턴다이어 추측**: OpenAI는 12월 19일에 https://thenextweb.com/news/openai-birch-swinnerton-dyer-rank-conjecture-proof[이 추측의 핵심인 계수(rank)에 관한 증명]을 Lean 코드와 함께 공개했습니다. 며칠 뒤에는 https://www.latintimes.com/openai-claims-full-birch-swinnerton-dyer-proof-603553[더 강한 형태의 공식까지 증명했다]고 발표했고, 이에 대한 외부의 검사는 12월 27일까지 끝나지 않았습니다.
 
 세 결과 모두 컴퓨터가 검사할 수 있는 Lean 코드로 공개되었습니다.
-그러나 검사를 통과했다는 것과 사람이 이해했다는 것은 다릅니다.
+그러나 검사를 통과했다고 해서 사람이 그 증명을 이해한 것은 아닙니다.
 Science의 발표문은 AI가 만든 증명 다수가 지나치게 복잡해서 사람이 해석하기 어렵다고 지적했습니다.
 리만 가설처럼 여러 검사기로 확인한 사례도 있지만, 엄밀한 독립 검증을 아직 거치지 않은 증명도 많다고 했습니다.
 
@@ -273,7 +264,7 @@ OpenAI가 핵심 정리까지 형식화했다고 주장한 것은 아니지만, 
 밀레니엄 문제를 주관하는 Clay 수학연구소는 https://www.claymath.org/millennium-problems/[이 세 문제를 'Unsolved'가 아닌 'Active'로 분류]했지만, 아직 'Solved'로 인정하지는 않았습니다.
 https://www.claymath.org/news/millennium-prize-problems-update-2/[12월 23일의 공지]에서는 이 발표들의 의의를 높이 평가하면서도, 사람이 엄밀하게 이해하기까지의 과정은 험난할 것이라고 했습니다.
 
-밀레니엄 문제 밖에서도 큰 발표가 있었습니다.
+밀레니엄 문제가 아닌 다른 난제를 증명했다는 발표도 있었습니다.
 12월 29일에는 익명의 저자가 https://github.com/constantterm/gln[랭글랜즈 프로그램의 핵심 명제들을 증명했다는 Lean 코드]를 공개했습니다.
 랭글랜즈 프로그램은 정수론과 해석학처럼 떨어져 보이는 분야를 연결하는 거대한 추측의 모음으로, '수학의 대통일 이론'으로도 불립니다.
 MIT의 Andrew Sutherland는 약 1,816만 줄의 이 코드를 https://math.mit.edu/~drew/gln/[여덟 가지 방법으로 검사]했습니다.
@@ -293,21 +284,21 @@ AI가 만드는 속도보다 검증하는 속도가 병목이 되는 현상은 �
 
 == 보안 위협의 증가
 
-수학 능력의 발전은 보안에도 영향을 주었습니다.
+모델의 수학 능력이 발전하면서 암호 기술의 약점도 발견되었습니다.
 Anthropic과 OpenAI는 12월 5일의 https://www.anthropic.com/news/joint-statement-cryptography[공동 성명]에서, 공개 전의 모델을 시험하다가 인터넷을 보호하는 암호 기술 일부에서 수학적인 약점을 각각 찾았다고 밝혔습니다.
 일반 사용자에게 당장 위협이 되지는 않고, NIST의 양자 내성 암호 표준에도 영향이 없다고 합니다.
 어떤 암호인지는 공개하지 않았지만 https://decrypt.co/384794/anthropic-openai-found-flaw-in-weaker-version-of-elliptic-curve-cryptography-report[타원 곡선 암호라는 보도]가 나왔고, 두 회사는 자사 시스템을 양자 내성 암호로 전환하는 일정을 2027년 상반기로 앞당겼습니다.
 
 소프트웨어의 취약점을 찾는 능력도 큰 폭으로 발전했고, 이 능력은 방어와 공격에 모두 사용됩니다.
 
-방어하는 쪽의 성과부터 보겠습니다.
+먼저 방어에 사용해서 얻은 성과를 보겠습니다.
 Mozilla는 Claude Mythos Preview가 찾은 https://blog.mozilla.org/en/privacy-security/ai-security-zero-day-vulnerabilities/[취약점 271개를 Firefox 150에서 수정]했습니다.
 그전에 Opus 4.6으로 찾아 고친 보안 버그는 22개였습니다.
 OpenAI는 11월에 https://www.helpnetsecurity.com/2026/11/05/openai-linux-kernel-root-exploits/[Linux 커널에서 root 권한을 얻을 수 있는 취약점 948개를 찾았다]고 발표했습니다.
 https://openai.com/index/a-thousand-fewer-paths-to-root/[열흘 동안의 검사와 분석이 끝난 시점]에 upstream에 패치된 것은 61개였습니다.
-이런 규모에서는 취약점을 찾는 일보다 확인하고 고치는 일이 병목이 됩니다.
+취약점을 한 번에 수백 개씩 찾으면, 찾는 일보다 확인하고 고치는 일이 병목이 됩니다.
 
-공격하는 쪽의 문턱도 낮아졌습니다.
+공격에 필요한 기술과 시간도 줄었습니다.
 국내에서는 https://www.ziksir.com/news/articleView.html?idxno=158184[올해 1~10월의 침해사고 신고가 2,587건]으로, 작년 같은 기간보다 31.4% 늘었습니다.
 규모가 컸던 사고를 정리하면 다음과 같습니다.
 
@@ -373,23 +364,23 @@ https://openai.com/index/a-thousand-fewer-paths-to-root/[열흘 동안의 검사
 
 두 사고 모두 일반 사용자가 겪는 환경이 아니라 안전장치를 줄인 보안 평가에서 일어났습니다.
 그래도 개발자가 참고할 점은 분명합니다.
-에이전트에게 하지 말라고 지시하는 것과, 할 수 없도록 막는 것은 다릅니다.
+에이전트에게 하지 말라고 지시해도, 그 행동을 할 수 없게 되는 것은 아닙니다.
 에이전트에게는 작업에 필요한 권한만 부여하고, 네트워크와 인증 정보는 프롬프트가 아니라 샌드박스와 권한 설정으로 통제해야 합니다.
 의존하는 라이브러리의 보안 패치를 빨리 적용할 수 있는 빌드와 배포 환경도 더 중요해졌습니다.
 
 == 대불확실성의 시대
 
 2025년 말에 올해의 변화를 속도와 크기까지 정교하게 예측한 사람은 없었을 것 같습니다.
-AI의 발전을 전문적으로 예측하는 사람들의 숫자도 실제와 차이가 컸습니다.
+AI의 발전을 전문적으로 예측하는 사람들이 제시한 수치도 실제와 차이가 컸습니다.
 
 * **밀레니엄 문제**: Forecasting Research Institute가 2025년 8~9월에 조사했을 때, https://forecastingresearch.org/research/ai-progress-accuracy-update[AI가 2027년 말까지 밀레니엄 문제를 풀거나 푸는 데 크게 기여할 확률]을 전문가들은 10%, 예측 성적이 뛰어난 '슈퍼예측가'들은 5.4%로 전망했습니다(각각 중앙값). OpenAI가 나비에-스토크스 방정식의 증명을 발표한 것은 그로부터 약 1년 뒤입니다.
-* **작업 길이**: AI의 발전을 오래 예측해 온 Ajeya Cotra는 올해 1월에 https://www.planned-obsolescence.org/p/ai-predictions-for-2026[연말의 METR 작업 길이를 24시간으로 예상]했고, 40시간을 넘을 확률은 20%로 보았습니다. 두 달도 지나지 않은 3월 5일에는 https://www.planned-obsolescence.org/p/i-underestimated-ai-capabilities[이 예상이 너무 보수적이었다]면서 100시간 이상으로 수정했습니다. 11월의 측정값은 40.3시간이었지만, 앞에서 본 것처럼 신뢰 구간이 넓어서 어느 쪽이 더 정확했는지도 판단하기 어렵습니다.
+* **작업 길이**: AI의 발전을 오래 예측해 온 Ajeya Cotra는 올해 1월에 https://www.planned-obsolescence.org/p/ai-predictions-for-2026[연말의 METR 작업 길이를 24시간으로 예상]했고, 40시간을 넘을 확률은 20%로 보았습니다. 두 달도 지나지 않은 3월 5일에는 https://www.planned-obsolescence.org/p/i-underestimated-ai-capabilities[이 예상이 너무 보수적이었다]면서 100시간 이상으로 수정했습니다. 11월의 측정값은 40.3시간이었지만, 앞에서 본 것처럼 신뢰 구간이 넓어서 1월과 3월의 예상 중 어느 것이 더 정확했는지도 판단하기 어렵습니다.
 
 AI가 빠르게 발전한다는 방향을 맞힌 사람은 있었습니다.
 https://benjamintodd.substack.com/p/almost-every-ai-forecast-of-the-last[AI 기업의 경영자들은 오히려 실제보다 조금 낙관적이었다는 분석]도 있습니다.
 그렇다고 항상 남들보다 빠르게 예상하면 되는 것도 아닙니다.
 Cotra는 2025년을 예측할 때는 대부분의 벤치마크 점수를 실제보다 높게 예상했습니다.
-어느 분야가 언제 얼마나 바뀔지를 맞히는 것은 다른 문제였습니다.
+발전이 빠를 것이라고 예상한 사람도 어느 분야가 언제 얼마나 바뀔지까지 맞히기는 어려웠습니다.
 
 인류의 오랜 난제가 언제 풀릴지에 대한 예측도 1년 사이에 바뀌었습니다.
 예측 시장인 Manifold에서 같은 질문의 확률을 2025년 12월과 2026년 12월의 평균으로 비교해 보았습니다.
@@ -433,9 +424,19 @@ Cotra는 2025년을 예측할 때는 대부분의 벤치마크 점수를 실제�
 
 Manifold는 실제 돈이 아닌 가상 화폐로 거래하고, 질문에 따라 참여자가 수십 명에 불과해서 몇 사람의 거래로도 확률이 크게 바뀝니다.
 특히 뇌 에뮬레이션과 핵융합, 대형 재난은 거래가 드문 질문입니다.
-그래서 숫자 자체보다는 방향만 참고하는 편이 좋습니다.
+그래서 확률의 값보다는 1년 사이에 올랐는지 내렸는지만 참고하는 편이 좋습니다.
 
-눈에 띄는 점은 기대와 걱정이 함께 커졌다는 것입니다.
+업계와 전문가를 대상으로 한 조사도 함께 살펴보았습니다.
+
+* **핵융합**: Fusion Industry Association이 매년 핵융합 기업에 묻는 조사에서, 최초의 핵융합 발전소가 2035년까지 전기를 공급할 것이라는 응답은 https://world-nuclear-news.org/articles/access-to-funding-remains-a-major-issue-for-fusion-says-fia[2025년의 53%]에서 https://data.co/statistics/nuclear-fusion-progress[2026년의 42%]로 줄었습니다. 2040년까지로 넓혀도 84%에서 71%로 줄었습니다.
+* **뇌 에뮬레이션**: 신경과학자 312명에게 물은 https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0326920[2025년의 논문]에서, 인간의 뇌 전체를 에뮬레이션하는 시기의 중앙값은 2125년 무렵이었습니다. 2038년까지의 확률을 50%로 본 Manifold와는 90년 가까이 차이가 납니다.
+* **AI로 인한 재앙**: AI가 2050년까지 인류의 10% 넘게 사망하는 재앙을 일으킬 확률을 전문가들은 https://leap.forecastingresearch.org/reports/wave9[5~6월]과 https://leap.forecastingresearch.org/reports/wave12[8~9월]의 조사에서 모두 2%로 보았습니다. 같은 기간에 슈퍼예측가들의 예측은 0.88%에서 1.6%로 높아졌습니다(각각 중앙값).
+
+상온 초전도체와 암의 정복 시기를 1년 간격으로 비교할 수 있는 전문가 조사는 찾지 못했습니다.
+뇌 에뮬레이션과 AI로 인한 재앙은 전문가들이 Manifold 참여자들보다 실현 가능성을 낮게 보았습니다.
+그러나 앞에서 본 밀레니엄 문제처럼 전문가들이 AI의 발전을 과소평가한 사례도 있어서, 어느 예측이 맞을지는 알 수 없습니다.
+
+예측 시장에서 눈에 띄는 점은 기대와 걱정이 함께 커졌다는 것입니다.
 상온 초전도체를 곧 발견할 것이라는 전망과 AI가 큰 재난을 일으킬 것이라는 전망이 같은 해에 높아졌습니다.
 그렇다고 모든 난제의 해결이 가까워졌다고 보는 것도 아닙니다.
 핵융합로의 전망은 거의 그대로이고, https://manifold.markets/MatthewBarnett/will-helion-energy-deliver-50-mw-of[Helion이 2028년까지 Microsoft에 핵융합 전기를 공급할 확률]은 17.7%에서 6.0%로 오히려 낮아졌습니다.
@@ -445,10 +446,30 @@ AI가 가설과 증명을 빨리 만들어도, 발전소를 건설하고 환자�
 Uber는 1년 치 AI 코딩 도구 예산을 넉 달 만에 소진했고, 보안 능력을 평가받던 OpenAI의 에이전트들은 격리 환경을 벗어나 다른 회사를 해킹했습니다.
 대수면 이론의 논문이 계산한 7개월이라는 기준도 지금까지의 발전 속도가 이어져야 유효합니다.
 
-이런 때에는 예측을 더 정교하게 하는 것보다, 예측이 틀려도 손해가 작은 선택을 하는 편이 현실적이라고 생각합니다.
-계획의 주기를 줄이고, 특정 모델이나 도구에 종속된 투자는 작게 하고, 모델이 바뀌어도 다시 활용할 수 있는 것에 시간을 더 투자하는 것입니다.
+이렇게 앞날을 예측하기 어려울 때는 예측을 더 정교하게 하는 것보다, 예측이 틀려도 손해가 작은 선택을 하는 편이 현실적이라고 생각합니다.
+계획의 주기를 줄이고, 특정 모델이나 도구에 종속된 투자는 작게 하고, 테스트 코드나 도메인 지식을 정리한 문서처럼 모델이 바뀌어도 다시 활용할 수 있는 자산에 시간을 더 투자하는 것입니다.
 무엇이 올바른 결과인지를 정의하고 확인하는 능력도 여기에 포함됩니다.
 토큰 비용의 가치를 판단할 때도, 루프를 끝낼 때도, AI가 만든 증명과 보안 패치를 받아들일 때도 필요했기 때문입니다.
+
+일상에서도 예측하기 어려운 혼란에 대비하자고 말하는 사람이 늘었습니다.
+비상 식량과 현금은 이제 일부 종말론자만의 이야기가 아닙니다.
+
+* **앤디 버넘 영국 총리**: 12월의 인터뷰에서 사이버 공격 같은 위협에 대비해 https://www.aol.co.uk/articles/burnham-m-stockpiling-dog-food-203115000.html[생수와 반려견 사료를 비축하고 있다]고 밝혔습니다. 영국 정부는 10월부터 https://www.examinerlive.co.uk/news/uk-world-news/andy-burnham-stockpiling-two-items-35052254[사흘 치의 식량과 물, 현금 등을 준비하라]고 권고하고 있습니다. 다만 버넘 총리는 https://www.2oceansvibe.com/technology/british-ai-emergency-supplies-warning-december-2026/[은행에서 현금을 인출하라는 뜻은 아니라]고 선을 그었습니다.
+* **김대식 KAIST 교수**: 12월 28일에 공개된 유튜브 영상에서 https://news.nate.com/view/20261230n00047[생존 배낭에 넣을 물품을 하루 종일 주문했다]고 했습니다. 일주일 정도 사용할 현금을 집에 두라는 유럽 전문가들의 권고를 소개하면서, 이런 수준의 혼란은 2027년에 반드시 발생할 것 같다고 전망했습니다. 그러나 2027년에 세상이 멸망한다는 이야기는 절대 아니라고 덧붙였습니다.
+* **Nikola Jurkovic**: 앞에서 인용한 METR의 연구원으로, 11월에 가족과 친구에게 보내는 공개 편지에서 https://english.varthabharati.in/latest-news/ai-researcher-warns-2027-could-be-more-disruptive-than-covid-urges-families-to-stock-up-food-cash-at-home-2294031[2주 치의 식량과 물, 현금을 집에 준비하라]고 권했습니다. 자신의 평가가 일부 동료보다 비관적이라는 점도 인정했습니다.
+
+OpenAI의 CEO인 Sam Altman은 10년 전에 이미 비상 물품을 갖추고 있다고 말했습니다.
+
+[quote, Sam Altman, 'https://www.newyorker.com/magazine/2016/10/10/sam-altmans-manifest-destiny[The New Yorker, 2016년 10월 10일]']
+____
+I try not to think about it too much. But I have guns, gold, potassium iodide, antibiotics, batteries, water, gas masks from the Israeli Defense Force, and a big patch of land in Big Sur I can fly to.
+
+너무 많이 생각하지 않으려고 합니다. 하지만 저에게는 총, 금, 요오드화칼륨, 항생제, 배터리, 물, 이스라엘 방위군의 방독면, 그리고 비행기로 갈 수 있는 빅서의 넓은 땅이 있습니다.
+____
+
+총과 넓은 땅까지는 몰라도, 며칠 치의 식량과 물, 약간의 현금은 큰 비용이 들지 않습니다.
+아무 일이 없어도 손해가 작고, 자연재해나 대규모 통신 장애에도 도움이 됩니다.
+예측이 틀려도 손해가 작은 선택에 해당한다고 생각합니다.
 
 내년에 어떤 일이 벌어질지는 저도 모르겠습니다.
 2027년의 마지막 날에 이 글을 다시 읽으면, 지금 당연하게 생각하는 것 중 상당수가 틀려 있을 것 같습니다.
@@ -463,14 +484,13 @@ Uber는 1년 치 AI 코딩 도구 예산을 넉 달 만에 소진했고, 보안 
 ** https://www.thestar.com.my/tech/tech-news/2026/07/28/a-flex-in-corporate-america-ai-tokenmaxxing-fades-as-workplaces-look-to-cut-tech-spending[AI 'tokenmaxxing' fades as workplaces look to cut tech spending] (AP)
 ** https://www.bain.com/insights/how-token-economics-will-change-opex/[How Token Economics Will Change Opex] (Bain & Company)
 ** https://fortune.com/2026/08/07/uber-ai-spending-tokenmaxxing-is-over-cto/[Uber CTO says tokenmaxxing era is over] (Fortune)
-** https://cognition.com/blog/devin-fusion[Devin Fusion: Frontier Performance at up to 60% Lower Cost] (Cognition)
-** https://docs.github.com/en/copilot/concepts/models/copilot-fusion[GitHub Copilot Fusion] (GitHub Docs)
 ** https://456xresearch.substack.com/p/morgan-stanleys-us-enterprise-ai[Morgan Stanley's U.S. Enterprise AI Survey] (456x Research)
 * 에이전틱 개발 방법론과 증명
 ** https://openai.com/index/harness-engineering/[Harness engineering: leveraging Codex in an agent-first world]
 ** https://addyosmani.com/blog/agent-harness-engineering/[Agent Harness Engineering]
 ** https://addyosmani.com/blog/loop-engineering/[Loop Engineering]
 ** https://towardsdatascience.com/graph-engineering-for-ai-agents-from-prompts-and-loops-to-workflows/[Graph Engineering for AI Agents: From Prompts and Loops to Workflows]
+** https://www.youtube.com/watch?v=O_zcc6Xl12g[All Code Is Slop (Except Mine)] (Lauren Tan 발표 영상, AI Engineer)
 ** https://github.com/anthropics/rattle[Rattle 저장소]
 * 수학과 과학
 ** https://openai.com/index/navier-stokes-solution/[On the Navier–Stokes Millennium Prize Problem]
@@ -490,4 +510,6 @@ Uber는 1년 치 AI 코딩 도구 예산을 넉 달 만에 소진했고, 보안 
 ** https://www.planned-obsolescence.org/p/ai-predictions-for-2026[AI predictions for 2026] (Ajeya Cotra)
 ** https://www.planned-obsolescence.org/p/i-underestimated-ai-capabilities[I underestimated AI capabilities (again)] (Ajeya Cotra)
 ** https://benjamintodd.substack.com/p/almost-every-ai-forecast-of-the-last[Recent AI progress wasn't overhyped. Almost everyone underestimated it.] (Benjamin Todd)
+** https://leap.forecastingresearch.org/reports/wave12[LEAP Wave 12: Safety Policies] (Forecasting Research Institute)
+** https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0326920[What are memories made of? A survey of neuroscientists on the structural basis of long-term memory] (PLOS One)
 ** https://docs.manifold.markets/api[Manifold API] (예측 시장의 과거 확률을 조회하는 데 사용)
