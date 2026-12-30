@@ -365,85 +365,23 @@ OpenAI는 취약점을 찾는 것보다 https://openai.com/index/a-thousand-fewe
 == 대불확실성의 시대
 
 2025년 말에 올해의 변화를 속도와 크기까지 정교하게 예측한 사람은 없었을 것 같습니다.
-AI의 발전을 전문적으로 예측하는 사람들이 제시한 수치도 실제와 차이가 컸습니다.
+먼저 개발 분야를 보면, 예측과 실제 결과는 크게 달랐습니다.
 
-* **밀레니엄 문제**: Forecasting Research Institute가 2025년 8~9월에 조사했을 때, https://forecastingresearch.org/research/ai-progress-accuracy-update[AI가 2027년 말까지 밀레니엄 문제를 풀거나 푸는 데 크게 기여할 확률]을 전문가들은 10%, 예측 성적이 뛰어난 '슈퍼예측가'들은 5.4%로 전망했습니다(각각 중앙값). OpenAI가 나비에-스토크스 방정식의 증명을 발표한 것은 그로부터 약 1년 뒤입니다.
-* **작업 길이**: AI의 발전을 오래 예측해 온 Ajeya Cotra는 올해 1월에 https://www.planned-obsolescence.org/p/ai-predictions-for-2026[연말의 METR 작업 길이를 24시간으로 예상]했고, 40시간을 넘을 확률은 20%로 보았습니다. 두 달도 지나지 않은 3월 5일에는 https://www.planned-obsolescence.org/p/i-underestimated-ai-capabilities[이 예상이 너무 보수적이었다]면서 100시간 이상으로 수정했습니다. 11월의 측정값은 40.3시간이었지만, 앞에서 본 것처럼 신뢰 구간이 넓어서 1월과 3월의 예상 중 어느 것이 더 정확했는지도 판단하기 어렵습니다.
+* **코딩 벤치마크**: Forecasting Research Institute가 2025년 11~12월에 조사했을 때, 전문가들은 https://leap.forecastingresearch.org/reports/wave4[LiveCodeBench Pro(Hard)의 최고 점수]가 2026년 말에 14%, 2030년 말에도 33%일 것으로 전망했습니다(각각 중앙값). 그러나 조사가 끝난 직후에 GPT-5.2가 33%를 기록했고, https://forecastingresearch.org/research/ai-progress-accuracy-update[2026년 5월의 최고 점수는 53.8%]였습니다.
+* **AI가 작성하는 코드의 비율**: Anthropic의 CEO 다리오 아모데이는 2025년 3월에 https://www.cfr.org/event/ceo-speaker-series-dario-amodei-anthropic[3~6개월 안에 AI가 코드의 90%를 작성할 것]이라고 예측했습니다. 그러나 Anthropic의 코드베이스에서도 https://www.anthropic.com/institute/recursive-self-improvement[머지된 코드 중 Claude가 작성한 비율]은 1년 2개월 뒤인 2026년 5월에 80%를 넘긴 정도였습니다.
+* **개발자의 생산성**: METR의 2025년 실험에서 숙련된 오픈소스 개발자들은 AI를 사용하면 작업 시간이 24% 줄어들 것으로 예상했지만, https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/[실제로는 19% 더 걸렸습니다]. METR은 올해 2월에 이제는 AI로 작업이 더 빨라졌을 가능성이 높다고 하면서도, https://metr.org/blog/2026-02-24-uplift-update/[얼마나 빨라졌는지는 신뢰할 만하게 측정하지 못했다]고 밝혔습니다. AI 없이 작업하기를 꺼려서 실험에 참여하지 않는 개발자가 늘었기 때문입니다.
 
-AI가 빠르게 발전한다는 방향을 맞힌 사람은 있었습니다.
-https://benjamintodd.substack.com/p/almost-every-ai-forecast-of-the-last[AI 기업의 경영자들은 오히려 실제보다 조금 낙관적이었다는 분석]도 있습니다.
-그렇다고 항상 남들보다 빠르게 예상하면 되는 것도 아닙니다.
-Cotra는 2025년을 예측할 때는 대부분의 벤치마크 점수를 실제보다 높게 예상했습니다.
-발전이 빠를 것이라고 예상한 사람도 어느 분야가 언제 얼마나 바뀔지까지 맞히기는 어려웠습니다.
+벤치마크에서는 AI의 발전을 과소평가했고, 코드 작성 비율과 생산성에서는 과대평가했습니다.
 
-인류의 오랜 난제가 언제 풀릴지에 대한 예측도 1년 사이에 바뀌었습니다.
-예측 시장인 Manifold에서 같은 질문의 확률을 2025년 12월과 2026년 12월의 평균으로 비교해 보았습니다.
-기대하는 일과 걱정하는 일을 함께 놓으면 다음과 같습니다.
+수학과 과학의 난제가 언제 풀릴지도 예측하기 어렵습니다.
 
-.Manifold 참여자들이 예측한 확률의 변화
-[cols="1,5,2,2", options="header"]
-|===
-|구분 |예측 대상 |2025년 12월 |2026년 12월
+* **밀레니엄 문제**: Forecasting Research Institute의 2025년 8~9월 조사에서, https://forecastingresearch.org/research/ai-progress-accuracy-update[AI가 2027년 말까지 밀레니엄 문제를 풀거나 푸는 데 크게 기여할 확률]을 전문가들은 10%, 예측 성적이 뛰어난 '슈퍼예측가'들은 5.4%로 전망했습니다(각각 중앙값). OpenAI가 나비에-스토크스 방정식의 증명을 발표한 것은 그로부터 약 1년 뒤입니다.
+* **핵융합**: Fusion Industry Association이 매년 핵융합 기업에 묻는 조사에서, 최초의 핵융합 발전소가 2035년까지 전기를 공급할 것이라는 응답은 https://world-nuclear-news.org/articles/access-to-funding-remains-a-major-issue-for-fusion-says-fia[2025년의 53%]에서 https://data.co/statistics/nuclear-fusion-progress[2026년의 42%]로 줄었습니다. 2040년까지로 넓혀도 84%에서 71%로 줄었습니다. 발전소를 건설하는 시간은 AI가 가설과 증명을 만드는 속도만큼 줄어들지 않기 때문일 것입니다.
+* **뇌 에뮬레이션**: 신경과학자 312명에게 물은 https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0326920[2025년의 논문]에서, 인간의 뇌 전체를 에뮬레이션하는 시기의 중앙값은 2125년 무렵이었습니다. 10%의 확률로 가능하다고 본 시기는 2075년, 90%로 본 시기는 2200년으로 100년 넘게 벌어졌습니다.
 
-.4+|기대
-|https://manifold.markets/AaronLehmann/will-a-roomtemperature-atmospheric[상온·상압 초전도체]가 2030년 전에 발견된다
-|5.9%
-|18.4%
-
-|https://manifold.markets/dpm2222/will-we-have-a-functioning-energypr[에너지를 생산하는 핵융합로]가 2033년까지 가동된다
-|28.5%
-|28.4%
-
-|https://manifold.markets/NathanHelmBurger/realtime-whole-human-brain-emulatio[인간의 뇌 전체를 실시간으로 에뮬레이션]하는 데 2038년까지 성공한다 (마인드 업로딩의 전제가 되는 기술)
-|29.0%
-|50.0%
-
-|https://manifold.markets/RemNi/will-we-get-a-cure-for-cancer-befor[암이 2030년 전에 정복]된다 (4개국 이상에서 환자의 95%가 진단 18개월 뒤에 완전 관해)
-|8.1%
-|11.8%
-
-.3+|걱정
-|https://manifold.markets/ersatz/will-there-be-a-massive-catastrophe[AI가 일으킨 대형 재난]이 2030년 전에 발생한다 (한 사건으로 100만 명 이상 사망 또는 1,000억 달러 이상 피해)
-|24.3%
-|39.1%
-
-|https://manifold.markets/ahalekelly/will-ai-cause-the-us-unemployment-r[AI 때문에 미국의 실업률이 10%를 넘는 일]이 2030년 전에 발생한다
-|17.8%
-|26.6%
-
-|https://manifold.markets/MartinRandall/will-ai-wipe-out-humanity-before-th-d8733b2114a8[AI가 2030년 전에 인류를 멸종]시킨다
-|4.5%
-|6.4%
-|===
-
-Manifold는 실제 돈이 아닌 가상 화폐로 거래하고, 질문에 따라 참여자가 수십 명에 불과해서 몇 사람의 거래로도 확률이 크게 바뀝니다.
-특히 뇌 에뮬레이션과 핵융합, 대형 재난은 거래가 드문 질문입니다.
-그래서 확률의 값보다는 1년 사이에 올랐는지 내렸는지만 참고하는 편이 좋습니다.
-
-업계와 전문가를 대상으로 한 조사도 함께 살펴보았습니다.
-
-* **핵융합**: Fusion Industry Association이 매년 핵융합 기업에 묻는 조사에서, 최초의 핵융합 발전소가 2035년까지 전기를 공급할 것이라는 응답은 https://world-nuclear-news.org/articles/access-to-funding-remains-a-major-issue-for-fusion-says-fia[2025년의 53%]에서 https://data.co/statistics/nuclear-fusion-progress[2026년의 42%]로 줄었습니다. 2040년까지로 넓혀도 84%에서 71%로 줄었습니다.
-* **뇌 에뮬레이션**: 신경과학자 312명에게 물은 https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0326920[2025년의 논문]에서, 인간의 뇌 전체를 에뮬레이션하는 시기의 중앙값은 2125년 무렵이었습니다. 2038년까지의 확률을 50%로 본 Manifold와는 90년 가까이 차이가 납니다.
-* **AI로 인한 재앙**: AI가 2050년까지 인류의 10% 넘게 사망하는 재앙을 일으킬 확률을 전문가들은 https://leap.forecastingresearch.org/reports/wave9[5~6월]과 https://leap.forecastingresearch.org/reports/wave12[8~9월]의 조사에서 모두 2%로 보았습니다. 같은 기간에 슈퍼예측가들의 예측은 0.88%에서 1.6%로 높아졌습니다(각각 중앙값).
-
-상온 초전도체와 암의 정복 시기를 1년 간격으로 비교할 수 있는 전문가 조사는 찾지 못했습니다.
-뇌 에뮬레이션과 AI로 인한 재앙은 전문가들이 Manifold 참여자들보다 실현 가능성을 낮게 보았습니다.
-그러나 앞에서 본 밀레니엄 문제처럼 전문가들이 AI의 발전을 과소평가한 사례도 있어서, 어느 예측이 맞을지는 알 수 없습니다.
-
-예측 시장에서 눈에 띄는 점은 기대와 걱정이 함께 커졌다는 것입니다.
-상온 초전도체를 곧 발견할 것이라는 전망과 AI가 큰 재난을 일으킬 것이라는 전망이 같은 해에 높아졌습니다.
-그렇다고 모든 난제의 해결이 가까워졌다고 보는 것도 아닙니다.
-핵융합로의 전망은 거의 그대로이고, https://manifold.markets/MatthewBarnett/will-helion-energy-deliver-50-mw-of[Helion이 2028년까지 Microsoft에 핵융합 전기를 공급할 확률]은 17.7%에서 6.0%로 오히려 낮아졌습니다.
-AI가 가설과 증명을 빨리 만들어도, 발전소를 건설하고 환자를 추적 관찰하는 시간까지 같은 속도로 줄어들지는 않기 때문일 것입니다.
-
-그래서 저는 지금을 '대불확실성의 시대'라고 부르고 싶습니다.
-Uber는 1년 치 AI 코딩 도구 예산을 넉 달 만에 소진했고, 보안 능력을 평가받던 OpenAI의 에이전트들은 격리 환경을 벗어나 다른 회사를 해킹했습니다.
-대수면 이론의 논문이 계산한 7개월이라는 기준도 지금까지의 발전 속도가 이어져야 유효합니다.
-
-이렇게 앞날을 예측하기 어려울 때는 예측을 더 정교하게 하는 것보다, 예측이 틀려도 손해가 작은 선택을 하는 편이 현실적이라고 생각합니다.
-계획의 주기를 줄이고, 특정 모델이나 도구에 종속된 투자는 작게 하고, 테스트 코드나 도메인 지식을 정리한 문서처럼 모델이 바뀌어도 다시 활용할 수 있는 자산에 시간을 더 투자하는 것입니다.
-무엇이 올바른 결과인지를 정의하고 확인하는 능력도 여기에 포함됩니다.
-토큰 비용의 가치를 판단할 때도, 루프를 끝낼 때도, AI가 만든 증명과 보안 패치를 받아들일 때도 필요했기 때문입니다.
+AI가 얼마나 위험할지도 알기 어렵습니다.
+AI가 2050년까지 인류의 10% 넘게 사망하는 재앙을 일으킬 확률을 전문가들은 https://leap.forecastingresearch.org/reports/wave9[5~6월]과 https://leap.forecastingresearch.org/reports/wave12[8~9월]의 조사에서 모두 2%로 보았습니다.
+같은 기간에 슈퍼예측가들의 예측은 0.88%에서 1.6%로 높아졌습니다(각각 중앙값).
 
 일상에서도 예측하기 어려운 혼란에 대비하자고 말하는 사람이 늘었습니다.
 비상 식량과 현금은 이제 일부 종말론자만의 이야기가 아닙니다.
@@ -461,12 +399,10 @@ I try not to think about it too much. But I have guns, gold, potassium iodide, a
 너무 많이 생각하지 않으려고 합니다. 하지만 저에게는 총, 금, 요오드화칼륨, 항생제, 배터리, 물, 이스라엘 방위군의 방독면, 그리고 비행기로 갈 수 있는 빅서의 넓은 땅이 있습니다.
 ____
 
-총과 넓은 땅까지는 몰라도, 며칠 치의 식량과 물, 약간의 현금은 큰 비용이 들지 않습니다.
-아무 일이 없어도 손해가 작고, 자연재해나 대규모 통신 장애에도 도움이 됩니다.
-예측이 틀려도 손해가 작은 선택에 해당한다고 생각합니다.
-
+AI가 빠르게 발전한다고 예상한 사람도 어느 분야가 언제 얼마나 바뀔지까지 맞히기는 어려웠습니다.
 내년에 어떤 일이 벌어질지는 저도 모르겠습니다.
 2027년의 마지막 날에 이 글을 다시 읽으면, 지금 당연하게 생각하는 것 중 상당수가 틀려 있을 것 같습니다.
+그래서 저는 지금을 '대불확실성의 시대'라고 부르고 싶습니다.
 
 == 참고 자료
 
@@ -500,9 +436,7 @@ ____
 ** https://decrypt.co/385399/year-ai-security-2026-machines-start-hacking[The Year in AI Security 2026] (Decrypt)
 * 예측과 불확실성
 ** https://forecastingresearch.org/research/ai-progress-accuracy-update[How Accurate Have AI Progress Forecasts Been So Far?] (Forecasting Research Institute)
-** https://www.planned-obsolescence.org/p/ai-predictions-for-2026[AI predictions for 2026] (Ajeya Cotra)
-** https://www.planned-obsolescence.org/p/i-underestimated-ai-capabilities[I underestimated AI capabilities (again)] (Ajeya Cotra)
-** https://benjamintodd.substack.com/p/almost-every-ai-forecast-of-the-last[Recent AI progress wasn't overhyped. Almost everyone underestimated it.] (Benjamin Todd)
+** https://leap.forecastingresearch.org/reports/wave4[LEAP Wave 4: AI R&D] (Forecasting Research Institute)
+** https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/[Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity] (METR)
 ** https://leap.forecastingresearch.org/reports/wave12[LEAP Wave 12: Safety Policies] (Forecasting Research Institute)
 ** https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0326920[What are memories made of? A survey of neuroscientists on the structural basis of long-term memory] (PLOS One)
-** https://docs.manifold.markets/api[Manifold API] (예측 시장의 과거 확률을 조회하는 데 사용)
