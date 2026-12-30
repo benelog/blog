@@ -79,7 +79,7 @@ Anthropic, OpenAI, Google의 모델 출시 일정을 모아서 보면 2월부터
 
 ( https://developers.openai.com/api/docs/changelog[OpenAI], https://platform.claude.com/docs/en/release-notes/overview[Anthropic], https://ai.google.dev/gemini-api/docs/changelog[Google]의 API 변경 이력을 기준으로 정리했고, 코딩·음성·이미지 전용 모델과 mini 같은 소형 파생 모델은 제외했습니다. )
 
-모델의 성능도 비약적으로 발전해서, 다음 다섯 가지 평가에서 모두 올해 모델의 최고 기록이 작년 모델보다 크게 높았습니다.
+모델의 성능도 비약적으로 발전해서, 다음 다섯 가지의 평가 지표도 크게 상승했습ㄴ다.
 
 .2025년과 2026년에 공개된 모델의 최고 기록
 [cols="3,2,2", options="header"]
@@ -107,10 +107,11 @@ Anthropic, OpenAI, Google의 모델 출시 일정을 모아서 보면 2월부터
 |95.8% (GPT-6.2 Astra 등)
 |===
 
-* 작업 길이는 AI 평가 기관인 METR이 11월에 같은 과제로 측정한 모델 중에서 최고 기록입니다.
+* 작업 길이는 METR이 11월에 같은 과제로 측정한 모델 중에서 최고 기록입니다.
 * 나머지 평가의 작년 점수는 https://epoch.ai/benchmarks[Epoch AI가 공개한 데이터]를 기준으로 했습니다.
 
-METR은 작업 길이가 두 배가 되는 데 약 3.6개월이 걸린다고 추정했습니다.
+https://metr.org/about[METR]은 첨단 AI의 능력과 위험을 측정해서 공개하는 비영리 연구 기관입니다.
+이 기관은 작업 길이가 두 배가 되는 데 약 3.6개월이 걸린다고 추정했습니다.
 다만 GPT-6 Astra의 95% 신뢰 구간은 13시간에서 2,645시간까지로 매우 넓어서, 40시간이라는 값보다는 늘어나는 추세를 참고하는 편이 좋습니다.
 
 이 결과를 해석할 때는 벤치마크의 한계를 두 가지 고려해야 합니다.
@@ -190,8 +191,9 @@ Morgan Stanley가 9월에 미국 기업의 AI 인프라 의사 결정자 103명�
 |2025년부터 https://github.com/github/spec-kit[spec-kit], Kiro 등의 도구로 확산
 |===
 
-이들은 서로를 대체하는 관계가 아닙니다.
-Osmani는 루프 엔지니어링이 하네스보다 한 층 위에 있다고 설명했습니다.
+이들은 서로를 대체하는 관계는 아닙니다.
+Anthropic에서 Claude Code를 개발하는 Addy Osmani는 루프 엔지니어링이 하네스보다 한 층 위에 있다고 설명했습니다.
+하네스가 에이전트 하나가 일하는 환경이라면, 루프는 그 에이전트에게 일을 나누어 주고 결과를 확인하는 바깥의 시스템입니다.
 그래프의 노드 하나가 루프로 동작할 수도 있고, SDD의 스펙은 루프가 끝났는지 판정하는 기준이 될 수 있습니다.
 루프는 작업과 확인을 반복하는 구조에, 그래프는 여러 단계의 분기와 합류를 명시하는 데 초점을 둡니다.
 https://www.langchain.com/blog/3-years-of-graph-engineering-with-langgraph[루프도 단순한 형태의 그래프]이고, 그래프에서도 다음 단계를 모델이 선택하게 할 수 있습니다.
@@ -206,7 +208,7 @@ SpaceXSI에서 Grok Bot을 개발하는 Lauren Tan도 에이전트가 일하는 
 * **실행 결과로 검증**: 에이전트가 앱을 직접 실행해서 확인하게 하고, 사람은 코드보다 동영상이나 스크린샷 같은 검증 결과를 주로 리뷰합니다. TLA+와 Lean을 이용한 형식 검증도 시험하고 있습니다.
 * **그다음에 자동화**: 에이전트가 코드를 작성하고 확인하는 루프에서 품질이 낮은 코드가 나온다면, 그 루프를 자동화해도 품질이 낮은 코드만 더 늘어난다고 했습니다.
 
-SDD에는 기대와 우려가 함께 있었습니다.
+SDD에는 기대와 우려가 공존합니다.
 Thoughtworks는 2025년 11월의 Technology Radar에서 https://www.thoughtworks.com/radar/techniques/spec-driven-development[일부 도구가 만드는 긴 스펙 파일은 리뷰하기 어렵다]고 지적했습니다.
 2026년 4월에는 https://www.thoughtworks.com/en-ca/radar/languages-and-frameworks/github-spec-kit[개발 팀이 두 진영으로 나뉘고 있다]고 했습니다.
 코딩 에이전트의 성능이 계속 향상될 것으로 보고 절차와 문서를 최소한으로 유지하는 팀과, 명확히 정의한 작업 절차와 상세한 스펙을 선호하는 팀입니다.
