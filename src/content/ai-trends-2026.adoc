@@ -274,7 +274,7 @@ Anthropic은 9월에 https://www.anthropic.com/research/claude-discovers-novel-e
 
 수학은 형식화한 증명을 컴퓨터로 확인할 수 있어서 변화가 특히 빨랐던 것 같습니다.
 생물학에서는 가설이 아무리 빨리 나와도 실험하는 시간이 필요합니다.
-소프트웨어 개발과 마찬가지로 수학과 과학계에서도 AI가 만든 결과물을 검증하고 해석하는 단계가 가장 어려운 과정이자 병목이 되었습니다.
+소프트웨어 개발과 마찬가지로 수학과 과학계에서도 AI가 만든 결과물을 검증하고 해석하는 단계가 병목이 되었습니다.
 
 == 보안 위협의 증가
 
@@ -358,13 +358,9 @@ Anthropic과 OpenAI는 12월 5일의 https://www.anthropic.com/news/joint-statem
 Mozilla는 Claude Mythos Preview가 찾은 https://blog.mozilla.org/en/privacy-security/ai-security-zero-day-vulnerabilities/[취약점 271개를 Firefox 150에서 수정]했습니다.
 그전에 Opus 4.6으로 찾아 고친 보안 버그는 22개였습니다.
 OpenAI는 11월에 https://www.helpnetsecurity.com/2026/11/05/openai-linux-kernel-root-exploits/[Linux 커널에서 root 권한을 얻을 수 있는 취약점 948개를 찾았다]고 발표했습니다.
-https://openai.com/index/a-thousand-fewer-paths-to-root/[열흘 동안의 검사와 분석이 끝난 시점]에 upstream에 패치된 것은 61개였습니다.
-취약점을 한 번에 수백 개씩 찾으면, 찾는 일보다 확인하고 고치는 일이 병목이 됩니다.
-
-이런 변화에서 개발자가 참고할 점은 두 가지입니다.
-
-* **에이전트의 권한 통제**: 에이전트에게 하지 말라고 지시해도, 그 행동을 할 수 없게 되는 것은 아닙니다. 에이전트에게는 작업에 필요한 권한만 부여하고, 네트워크와 인증 정보는 프롬프트가 아니라 샌드박스와 권한 설정으로 통제해야 합니다.
-* **보안 패치의 빠른 적용**: 취약점이 발견되는 속도가 빨라진 만큼, 의존하는 라이브러리의 보안 패치를 빨리 적용할 수 있는 빌드와 배포 환경도 더 중요해졌습니다.
+열흘 동안의 검사와 분석을 마쳤을 때, 그중 61개는 다른 기여자들이 이미 패치한 상태였습니다.
+AI가 취약점마다 패치까지 작성했지만, 커널 메인테이너에게 보내기 전에 보안 연구자가 공격 코드와 패치, 심각도를 검토해야 했습니다.
+OpenAI는 취약점을 찾는 것보다 https://openai.com/index/a-thousand-fewer-paths-to-root/[실제로 재현되는 취약점을 가려내고 무엇부터 보고할지 판단하는 것이 더 어려웠다]고 설명했습니다.
 
 == 대불확실성의 시대
 
