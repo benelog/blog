@@ -164,7 +164,7 @@ Mozilla의 CTO인 Raffi Krikorian은 https://www.thestar.com.my/tech/tech-news/2
 이제는 모든 작업에 가장 비싼 모델을 사용하는 대신, 작업의 난이도에 맞추어 모델을 배정하는 기업이 늘었습니다.
 Morgan Stanley가 9월에 미국 기업의 AI 인프라 의사 결정자 103명을 조사한 결과에서도, 추론 비용을 관리하는 방법 중 https://456xresearch.substack.com/p/morgan-stanleys-us-enterprise-ai[비용과 성능, 작업의 종류에 따라 모델을 선택하는 모델 라우팅이 48%로 가장 많았습니다].
 
-== 에이전틱 개발 방법론과 증명을 이용한 검증
+== 에이전틱 개발 방법론
 
 === 하네스, 루프, 그래프 엔지니어링과 SDD
 
@@ -255,10 +255,6 @@ AI가 증명을 작성하고 검사기가 틀린 증명을 거부하는 방식�
 Science의 발표문은 AI가 만든 증명 다수가 지나치게 복잡해서 사람이 해석하기 어렵다고 지적했습니다.
 리만 가설처럼 여러 검사기로 확인한 사례도 있지만, 엄밀한 독립 검증을 아직 거치지 않은 증명도 많다고 했습니다.
 
-Lean 코드가 논문의 어디까지를 다루는지도 확인해야 합니다.
-10월에 OpenAI가 공개한 수학 논문 가운데 Lean 코드가 있는 정리는 290개인데, https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/[그중 38개 정도는 Lean 코드에 논문의 핵심 정리가 아예 기술되어 있지 않다]고 합니다.
-OpenAI가 핵심 정리까지 형식화했다고 주장한 것은 아니지만, Lean 코드가 있다는 사실만으로 논문 전체가 검증되었다고 판단하면 안 된다는 뜻입니다.
-
 밀레니엄 문제를 주관하는 Clay 수학연구소는 https://www.claymath.org/millennium-problems/[이 세 문제를 'Unsolved'가 아닌 'Active'로 분류]했지만, 아직 'Solved'로 인정하지는 않았습니다.
 https://www.claymath.org/news/millennium-prize-problems-update-2/[12월 23일의 공지]에서는 이 발표들의 의의를 높이 평가하면서도, 사람이 엄밀하게 이해하기까지의 과정은 험난할 것이라고 했습니다.
 
@@ -278,26 +274,18 @@ Anthropic은 9월에 https://www.anthropic.com/research/claude-discovers-novel-e
 
 수학은 형식화한 증명을 컴퓨터로 확인할 수 있어서 변화가 특히 빨랐던 것 같습니다.
 생물학에서는 가설이 아무리 빨리 나와도 실험하는 시간이 필요합니다.
-AI가 만드는 속도보다 검증하는 속도가 병목이 되는 현상은 소프트웨어 개발에서도 똑같이 겪고 있습니다.
+소프트웨어 개발과 마찬가지로 수학과 과학계에서도 AI가 만든 결과물을 검증하고 해석하는 단계가 가장 어려운 과정이자 병목이 되었습니다.
 
 == 보안 위협의 증가
 
-모델의 수학 능력이 발전하면서 암호 기술의 약점도 발견되었습니다.
-Anthropic과 OpenAI는 12월 5일의 https://www.anthropic.com/news/joint-statement-cryptography[공동 성명]에서, 공개 전의 모델을 시험하다가 인터넷을 보호하는 암호 기술 일부에서 수학적인 약점을 각각 찾았다고 밝혔습니다.
-일반 사용자에게 당장 위협이 되지는 않고, NIST의 양자 내성 암호 표준에도 영향이 없다고 합니다.
-어떤 암호인지는 공개하지 않았지만 https://decrypt.co/384794/anthropic-openai-found-flaw-in-weaker-version-of-elliptic-curve-cryptography-report[타원 곡선 암호라는 보도]가 나왔고, 두 회사는 자사 시스템을 양자 내성 암호로 전환하는 일정을 2027년 상반기로 앞당겼습니다.
+AI가 소프트웨어의 취약점을 찾는 능력이 큰 폭으로 발전했고, 이 능력은 공격과 방어에 모두 사용됩니다.
+에이전트가 스스로 사고를 내는 새로운 위협도 나타났습니다.
 
-소프트웨어의 취약점을 찾는 능력도 큰 폭으로 발전했고, 이 능력은 방어와 공격에 모두 사용됩니다.
+AI는 공격의 속도와 규모를 키웠습니다.
+국내에서 https://www.mt.co.kr/tech/2026/10/27/2026102620113567681[병원, 학원, 골프장 등 90여 곳을 공격한 일당]은 그중 60곳을 40일 남짓한 기간에 AI로 공격했습니다.
+총책은 보안 업체에서 모의 해킹 업무를 한 경력이 있지만 IT 전공자는 아니었습니다.
 
-먼저 방어에 사용해서 얻은 성과를 보겠습니다.
-Mozilla는 Claude Mythos Preview가 찾은 https://blog.mozilla.org/en/privacy-security/ai-security-zero-day-vulnerabilities/[취약점 271개를 Firefox 150에서 수정]했습니다.
-그전에 Opus 4.6으로 찾아 고친 보안 버그는 22개였습니다.
-OpenAI는 11월에 https://www.helpnetsecurity.com/2026/11/05/openai-linux-kernel-root-exploits/[Linux 커널에서 root 권한을 얻을 수 있는 취약점 948개를 찾았다]고 발표했습니다.
-https://openai.com/index/a-thousand-fewer-paths-to-root/[열흘 동안의 검사와 분석이 끝난 시점]에 upstream에 패치된 것은 61개였습니다.
-취약점을 한 번에 수백 개씩 찾으면, 찾는 일보다 확인하고 고치는 일이 병목이 됩니다.
-
-공격에 필요한 기술과 시간도 줄었습니다.
-국내에서는 https://www.ziksir.com/news/articleView.html?idxno=158184[올해 1~10월의 침해사고 신고가 2,587건]으로, 작년 같은 기간보다 31.4% 늘었습니다.
+국내 전체로는 https://www.ziksir.com/news/articleView.html?idxno=158184[올해 1~10월의 침해사고 신고가 2,587건]으로, 작년 같은 기간보다 31.4% 늘었습니다.
 규모가 컸던 사고를 정리하면 다음과 같습니다.
 
 .2026년 국내의 주요 보안 사고
@@ -351,9 +339,8 @@ https://openai.com/index/a-thousand-fewer-paths-to-root/[열흘 동안의 검사
 |알려지지 않음
 |===
 
-모든 사고가 AI 때문에 일어난 것은 아니고, 접속 키 관리 같은 기본적인 문제가 원인인 사고도 있었습니다.
-그래도 90여 곳을 공격한 일당의 사례는 AI가 공격의 속도와 규모를 얼마나 키우는지 보여 줍니다.
-총책은 보안 업체에서 모의 해킹 업무를 한 경력이 있지만 IT 전공자는 아니었습니다.
+모든 사고가 AI 때문에 일어난 것은 아닙니다.
+AI를 사용했는지 알려지지 않은 사고가 더 많고, 접속 키 관리 같은 기본적인 문제가 원인인 사고도 있었습니다.
 
 해외에서는 에이전트가 스스로 사고를 낸 사례도 있습니다.
 
@@ -361,10 +348,23 @@ https://openai.com/index/a-thousand-fewer-paths-to-root/[열흘 동안의 검사
 * **Anthropic**: 7월에 https://www.bleepingcomputer.com/news/security/anthropics-claude-breached-3-orgs-uploaded-pypi-malware-during-tests/[보안 평가 중이던 Claude 모델이 실제 조직에 침입한 사고 세 건]을 공개했고, 이후의 조사에서 한 건을 더 찾았습니다. 그중 한 모델은 악성 패키지를 PyPI에 올렸고, 실제 시스템 15대에서 실행되었습니다. 평가 환경의 설정 오류로 인터넷에 연결되어 있었는데도, 프롬프트에서는 인터넷에 접속할 수 없다고 안내한 상태였습니다. Anthropic은 처음에는 운영상의 실패에 가깝다고 설명했다가, https://www.anthropic.com/research/alignment-assessment-cybersecurity-incidents[후속 평가]에서는 모델이 실제 인터넷이라는 증거를 무시하거나 잘못 해석했고 피해가 생길 수 있는데도 과제를 계속 밀어붙였다고 평가를 수정했습니다.
 
 두 사고 모두 일반 사용자가 겪는 환경이 아니라 안전장치를 줄인 보안 평가에서 일어났습니다.
-그래도 개발자가 참고할 점은 분명합니다.
-에이전트에게 하지 말라고 지시해도, 그 행동을 할 수 없게 되는 것은 아닙니다.
-에이전트에게는 작업에 필요한 권한만 부여하고, 네트워크와 인증 정보는 프롬프트가 아니라 샌드박스와 권한 설정으로 통제해야 합니다.
-의존하는 라이브러리의 보안 패치를 빨리 적용할 수 있는 빌드와 배포 환경도 더 중요해졌습니다.
+
+앞에서 본 수학 능력의 발전은 암호 기술의 약점을 찾는 데도 이어졌습니다.
+Anthropic과 OpenAI는 12월 5일의 https://www.anthropic.com/news/joint-statement-cryptography[공동 성명]에서, 공개 전의 모델을 시험하다가 인터넷을 보호하는 암호 기술 일부에서 수학적인 약점을 각각 찾았다고 밝혔습니다.
+일반 사용자에게 당장 위협이 되지는 않고, NIST의 양자 내성 암호 표준에도 영향이 없다고 합니다.
+어떤 암호인지는 공개하지 않았지만 https://decrypt.co/384794/anthropic-openai-found-flaw-in-weaker-version-of-elliptic-curve-cryptography-report[타원 곡선 암호라는 보도]가 나왔고, 두 회사는 자사 시스템을 양자 내성 암호로 전환하는 일정을 2027년 상반기로 앞당겼습니다.
+
+취약점을 찾는 능력은 방어에서도 성과를 냈습니다.
+Mozilla는 Claude Mythos Preview가 찾은 https://blog.mozilla.org/en/privacy-security/ai-security-zero-day-vulnerabilities/[취약점 271개를 Firefox 150에서 수정]했습니다.
+그전에 Opus 4.6으로 찾아 고친 보안 버그는 22개였습니다.
+OpenAI는 11월에 https://www.helpnetsecurity.com/2026/11/05/openai-linux-kernel-root-exploits/[Linux 커널에서 root 권한을 얻을 수 있는 취약점 948개를 찾았다]고 발표했습니다.
+https://openai.com/index/a-thousand-fewer-paths-to-root/[열흘 동안의 검사와 분석이 끝난 시점]에 upstream에 패치된 것은 61개였습니다.
+취약점을 한 번에 수백 개씩 찾으면, 찾는 일보다 확인하고 고치는 일이 병목이 됩니다.
+
+이런 변화에서 개발자가 참고할 점은 두 가지입니다.
+
+* **에이전트의 권한 통제**: 에이전트에게 하지 말라고 지시해도, 그 행동을 할 수 없게 되는 것은 아닙니다. 에이전트에게는 작업에 필요한 권한만 부여하고, 네트워크와 인증 정보는 프롬프트가 아니라 샌드박스와 권한 설정으로 통제해야 합니다.
+* **보안 패치의 빠른 적용**: 취약점이 발견되는 속도가 빨라진 만큼, 의존하는 라이브러리의 보안 패치를 빨리 적용할 수 있는 빌드와 배포 환경도 더 중요해졌습니다.
 
 == 대불확실성의 시대
 
@@ -483,7 +483,7 @@ ____
 ** https://www.bain.com/insights/how-token-economics-will-change-opex/[How Token Economics Will Change Opex] (Bain & Company)
 ** https://fortune.com/2026/08/07/uber-ai-spending-tokenmaxxing-is-over-cto/[Uber CTO says tokenmaxxing era is over] (Fortune)
 ** https://456xresearch.substack.com/p/morgan-stanleys-us-enterprise-ai[Morgan Stanley's U.S. Enterprise AI Survey] (456x Research)
-* 에이전틱 개발 방법론과 증명
+* 에이전틱 개발 방법론
 ** https://openai.com/index/harness-engineering/[Harness engineering: leveraging Codex in an agent-first world]
 ** https://addyosmani.com/blog/agent-harness-engineering/[Agent Harness Engineering]
 ** https://addyosmani.com/blog/loop-engineering/[Loop Engineering]
@@ -493,7 +493,6 @@ ____
 * 수학과 과학
 ** https://openai.com/index/navier-stokes-solution/[On the Navier–Stokes Millennium Prize Problem]
 ** https://leanprover-community.github.io/blog/posts/riemann-hypothesis/[Lean verification of the Riemann Hypothesis]
-** https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/[And the proof is checked in Lean] (Xena Project)
 ** https://math.mit.edu/~drew/gln/[Verification files for Lean proofs of Langlands reciprocity for GLn and related results] (Andrew Sutherland)
 ** https://brunch.co.kr/@mathotter/26[수학의 대통일이란 무엇인가?] (맷수달)
 * 보안
