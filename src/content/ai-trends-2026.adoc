@@ -368,7 +368,7 @@ OpenAI는 취약점을 찾는 것보다 https://openai.com/index/a-thousand-fewe
 먼저 개발 분야를 보면, 예측과 실제 결과는 크게 달랐습니다.
 
 * **코딩 벤치마크**: Forecasting Research Institute가 2025년 11~12월에 조사했을 때, 전문가들은 https://leap.forecastingresearch.org/reports/wave4[LiveCodeBench Pro(Hard)의 최고 점수]가 2026년 말에 14%, 2030년 말에도 33%일 것으로 전망했습니다(각각 중앙값). 그러나 조사가 끝난 직후에 GPT-5.2가 33%를 기록했고, https://forecastingresearch.org/research/ai-progress-accuracy-update[2026년 5월의 최고 점수는 53.8%]였습니다.
-* **AI가 작성하는 코드의 비율**: Anthropic의 CEO 다리오 아모데이는 2025년 3월에 https://www.cfr.org/event/ceo-speaker-series-dario-amodei-anthropic[3~6개월 안에 AI가 코드의 90%를 작성할 것]이라고 예측했습니다. 그러나 Anthropic의 코드베이스에서도 https://www.anthropic.com/institute/recursive-self-improvement[머지된 코드 중 Claude가 작성한 비율]은 1년 2개월 뒤인 2026년 5월에 80%를 넘긴 정도였습니다.
+* **AI가 작성하는 코드의 비율**: Anthropic의 CEO 다리오 아모데이는 2025년 3월에 https://www.cfr.org/event/ceo-speaker-series-dario-amodei-anthropic[3~6개월 안에 AI가 코드의 90%를 작성할 것]이라고 예측했습니다. 그러나 Anthropic의 코드베이스에서도 https://www.anthropic.com/institute/recursive-self-improvement[머지된 코드 중 Claude가 작성한 비율]은 1년 2개월 뒤인 2026년 5월에 80%를 넘긴 정도였습니다. 다만 아모데이는 2025년 10월에 https://tech.yahoo.com/ai/claude/articles/anthropic-ceo-says-90-code-030401508.html[Anthropic의 대부분 팀에서는 이 예측이 실현되었다]고 말했습니다.
 * **개발자의 생산성**: METR의 2025년 실험에서 숙련된 오픈소스 개발자들은 AI를 사용하면 작업 시간이 24% 줄어들 것으로 예상했지만, https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/[실제로는 19% 더 걸렸습니다]. METR은 올해 2월에 이제는 AI로 작업이 더 빨라졌을 가능성이 높다고 하면서도, https://metr.org/blog/2026-02-24-uplift-update/[얼마나 빨라졌는지는 신뢰할 만하게 측정하지 못했다]고 밝혔습니다. AI 없이 작업하기를 꺼려서 실험에 참여하지 않는 개발자가 늘었기 때문입니다.
 
 벤치마크에서는 AI의 발전을 과소평가했고, 코드 작성 비율과 생산성에서는 과대평가했습니다.
