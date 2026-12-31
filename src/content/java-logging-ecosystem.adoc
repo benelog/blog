@@ -10,12 +10,12 @@
 :toc:
 :toclevels: 3
 
-Java 로깅 라이브러리는 종류가 많고 서로 연결하는 방법도 여러 가지여서, 라이브러리 간의 관계를 제대로 이해하지 못하고 사용하는 경우가 많습니다.
+Java 생태계에서 로깅 라이브러리 사이의 관계는 한 번에 이해하기 쉽지 않습니다.
 많이 사용되는 라이브러리만 해도 SLF4J, Apache Commons Logging, Logback, Log4j 등 여러 가지이고, 실무 프로젝트는 대부분 SLF4J와 Logback처럼 적어도 2개를 조합해서 사용하기 때문입니다.
 
 이 글은 Java 로깅 라이브러리를 파사드와 구현체로 나누어 역할을 설명하고, 라이브러리의 선택 기준을 정리합니다.
-이어서 파사드가 구현체를 찾는 방식이 어떻게 바뀌어 왔는지를 JCL, SLF4J 1.x, SLF4J 2.0, Commons Logging 1.3의 순서로 분석해 봅니다.
-Spring Framework가 5.0에서 ``spring-jcl`` 모듈을 만들었다가 7.0에서 없앤 과정도 함께 다룹니다.
+이어서 파사드가 구현체를 찾는 방식이 어떻게 바뀌어 왔는지를 JCL, SLF4J 1.x, SLF4J 2.0, ``System.Logger``, Commons Logging 1.3의 순서로 분석해 봅니다.
+Spring Framework가 5.0에서 ``spring-jcl`` 모듈을 만들었다가 7.0에서 없앤 과정도 살펴보겠습니다.
 
 == 파사드와 구현체의 역할
 
@@ -26,16 +26,65 @@ Spring Framework가 5.0에서 ``spring-jcl`` 모듈을 만들었다가 7.0에서
 * https://www.slf4j.org/[SLF4J]: Simple Logging Facade for Java의 약자입니다.
 * https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/System.Logger.html[System.Logger]: JDK 9의 https://openjdk.org/jeps/264[JEP 264]로 추가된 파사드입니다. JDK의 ``java.base`` 모듈에 들어 있어서 의존성을 추가하지 않고 사용할 수 있습니다.
 
-``System.Logger``는 ``System.getLogger(name)``으로 로거를 얻고, 구현체는 ``ServiceLoader``로 찾은 ``System.LoggerFinder``가 결정합니다.
-``LoggerFinder``가 없으면 JUL로 보내고, ``java.logging`` 모듈조차 없으면 INFO 이상만 ``System.err``에 출력하는 단순 로거를 사용합니다.
-SLF4J의 ``slf4j-jdk-platform-logging``과 Log4j 2의 ``log4j-jpl``이 이 ``LoggerFinder``를 구현하므로, ``System.Logger``로 남긴 로그를 SLF4J나 Log4j API로 보낼 수 있습니다.
+세 파사드로 같은 로그를 남기는 코드를 비교해 보겠습니다.
+먼저 JCL을 사용한 코드입니다.
+
+[source,java]
+----
+import org.apache.commons.logging.Log;
+import org.apache.commons.logging.LogFactory;
+
+public class OrderService {
+	private static final Log log = LogFactory.getLog(OrderService.class);
+
+	public void order(String orderId) {
+		log.info("주문 접수: " + orderId);
+	}
+}
+----
+
+JCL은 메시지의 자리 표시자를 지원하지 않으므로 문자열을 직접 연결합니다.
+SLF4J는 ``{}``를 자리 표시자로 사용합니다.
+
+[source,java]
+----
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+public class OrderService {
+	private static final Logger log = LoggerFactory.getLogger(OrderService.class);
+
+	public void order(String orderId) {
+		log.info("주문 접수: {}", orderId);
+	}
+}
+----
+
+``System.Logger``는 ``info()`` 같은 레벨별 메서드가 없어서 ``log()``에 레벨을 넘깁니다.
+자리 표시자는 ``java.text.MessageFormat`` 형식인 ``{0}``입니다.
+
+[source,java]
+----
+import java.lang.System.Logger;
+import java.lang.System.Logger.Level;
+
+public class OrderService {
+	private static final Logger log = System.getLogger(OrderService.class.getName());
+
+	public void order(String orderId) {
+		log.log(Level.INFO, "주문 접수: {0}", orderId);
+	}
+}
+----
+
+``System.Logger``의 구현체는 ``System.LoggerFinder``가 결정합니다. 자세한 내용은 <<system-logger-finder,뒤에서>> 다룹니다.
 
 구현체는 로그를 어디에 어떤 형식으로 기록할지 결정하고 실제로 기록합니다.
 SLF4J 문서는 로깅 프레임워크나 백엔드(backend)라고, JEP 264는 백엔드라고 부르기도 합니다.
 이 글은 Log4j 2와 Commons Logging 문서가 사용하는 용어인 logging implementation에 맞춰 구현체라고 부릅니다.
 JCL이나 SLF4J가 정의한 인터페이스에 맞춘 어댑터 클래스는 Logback처럼 구현체 안에 들어 있기도 하고, ``log4j-slf4j2-impl``처럼 별도 모듈로 제공되기도 합니다.
 
-* https://logging.apache.org/log4j/2.x/[Log4j 2]: ``log4j-core``가 구현체입니다.
+* https://logging.apache.org/log4j/2.x/[Log4j 2]: Apache 재단이 Log4j 1.x의 후속으로 만든 라이브러리로, ``log4j-core`` 모듈이 Log4j API를 직접 구현합니다.
 * https://logback.qos.ch/[Logback]: SLF4J의 창시자가 만든 구현체로, SLF4J 인터페이스를 직접 구현합니다.
 * https://docs.oracle.com/en/java/javase/25/core/java-logging-overview.html[java.util.logging](이하 JUL): JDK에 포함된 구현체입니다. 파일 기록과 크기 기준 로테이션은 지원하지만 날짜 기준 로테이션은 없습니다. 자세한 내용은 <<jul-filehandler,뒤에서>> 다룹니다.
 
@@ -45,7 +94,7 @@ Log4j 2는 API 모듈(``log4j-api``)과 구현 모듈(``log4j-core``)을 분리�
 
 == 조합과 연결 모듈
 
-파사드와 구현체가 분리되어 있으므로 JCL, SLF4J, ``System.Logger`` 중 어느 파사드든 Log4j 2, Logback, JUL 중 어느 구현체와도 조합할 수 있습니다.
+JCL, SLF4J, ``System.Logger`` 중 어느 파사드든 Log4j 2, Logback, JUL 중 어느 구현체와도 조합할 수 있습니다.
 아래 그림은 파사드에서 구현체로 호출이 전달되는 경로와 그 사이의 연결 모듈을 정리한 것입니다.
 
 image::img/java-logging-ecosystem/facade-and-implementation.png[로깅 파사드(JCL, SLF4J, System.Logger, Log4j API)에서 구현체(JUL, Logback, Log4j Core)로 이어지는 연결 모듈,width=800]
@@ -361,7 +410,7 @@ Tomcat은 JUL을 확장한 ``org.apache.juli.FileHandler``를 따로 두고, 보
 파사드는 실행 시점에 구현체를 찾아야 합니다.
 구현 클래스를 ``new``로 만들어 인터페이스 타입 변수에 대입하는 일반적인 Java 코드와 달리, 파사드는 클래스패스를 탐색해 구현체를 선택해야 합니다.
 이 탐색 방식은 오랫동안 표준이 없었습니다.
-JCL, SLF4J 1.x, SLF4J 2.0, 그리고 최근의 Commons Logging 1.3 순서로 어떻게 바뀌었는지 살펴봅니다.
+JCL, SLF4J 1.x, SLF4J 2.0, ``System.Logger``, 그리고 최근의 Commons Logging 1.3 순서로 어떻게 바뀌었는지 살펴봅니다.
 마지막으로 Spring Framework의 ``spring-jcl`` 모듈이 5.0에서 추가되었다가 7.0에서 제거된 과정을 정리합니다.
 
 === JCL의 LogFactory 탐색
@@ -530,7 +579,6 @@ SLF4J는 2017년 4월의 1.8.0 알파 버전부터 ``ServiceLoader``로 구현�
 이 계열은 2.0.0-alpha0(2019-06-13)으로 이름을 바꾸어 fluent API를 추가했고, 2.0.0 정식 버전은 2022-08-20에 나왔습니다.
 구현체는 ``SLF4JServiceProvider`` 인터페이스를 구현하고 ``META-INF/services``에 등록합니다.
 SLF4J는 이를 "binding" 대신 "provider"라고 부릅니다.
-``System.Logger``는 JDK 9(2017-09-21)에 추가될 때부터 ``ServiceLoader``로 ``LoggerFinder``를 찾았습니다.
 
 앞의 예제에 대응시키면 ``SLF4JServiceProvider``가 서비스이고, Logback의 ``LogbackServiceProvider``가 provider입니다.
 ``logback-classic`` 1.5.38의 jar에는 아래 등록 파일이 들어 있습니다.
@@ -561,6 +609,14 @@ lidalia의 slf4j-test는 SLF4J 1.7까지만 지원하고, 포크인 https://gith
 ``ServiceLoader``로 바뀌었다고 해서 구현체 두 개를 함께 사용할 수 있게 된 것은 아닙니다.
 바뀐 것은 구현체를 선언하는 방법입니다.
 고정된 이름의 클래스 대신 표준 등록 파일을 사용합니다.
+
+[[system-logger-finder]]
+=== System.Logger의 LoggerFinder 탐색
+
+``System.Logger``는 JDK 9(2017-09-21)에 추가될 때부터 ``ServiceLoader``로 구현체를 찾았습니다.
+``System.LoggerFinder``가 서비스이고, 이를 구현한 provider가 ``System.getLogger(name)``이 돌려줄 로거를 결정합니다.
+SLF4J의 ``slf4j-jdk-platform-logging``과 Log4j 2의 ``log4j-jpl``이 ``LoggerFinder``를 구현하므로, ``System.Logger``로 남긴 로그를 SLF4J나 Log4j API로 보낼 수 있습니다.
+``LoggerFinder`` provider가 없으면 JUL로 보내고, ``java.logging`` 모듈조차 없으면 INFO 이상만 ``System.err``에 출력하는 단순 로거를 사용합니다.
 
 === Commons Logging 1.3의 Log4j API, SLF4J 지원
 
