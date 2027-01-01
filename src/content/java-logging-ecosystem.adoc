@@ -5,7 +5,7 @@
 :jbake-status: published
 :jbake-tags: java, logging, spring
 :description: Java 로깅 라이브러리 중에서 JCL, SLF4J, System.Logger 같은 로깅 파사드와 Log4j, Logback 같은 구현체의 역할을 구분하고 선택 기준을 정리합니다. JCL의 LogFactory부터 SLF4J 2.0의 ServiceLoader, spring-jcl 제거까지 구현체를 찾는 방식의 변천도 살펴봅니다.
-:jbake-og: {"image": "img/java-logging-ecosystem/facade-and-implementation.png"}
+:jbake-og: {"image": "img/java-logging-ecosystem/og-java-logging-ecosystem.png"}
 :idprefix:
 :toc:
 :toclevels: 3

@@ -1,0 +1,32 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="og-java-logging-ecosystem" name="og-java-logging-ecosystem">
+    <mxGraphModel dx="1200" dy="700" grid="1" gridSize="10" page="1" pageWidth="600" pageHeight="315" background="#ffffff">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+<mxCell id="bg" value="" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=none;fillColor=#ffffff;" vertex="1" parent="1"><mxGeometry x="0" y="0" width="600" height="315" as="geometry"/></mxCell>
+<mxCell id="band" value="" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=none;fillColor=#f5f7fa;" vertex="1" parent="1"><mxGeometry x="0" y="0" width="600" height="78" as="geometry"/></mxCell>
+<mxCell id="title" value="Java 로깅 라이브러리 생태계" style="text;html=1;verticalAlign=middle;fontSize=24;fontStyle=1;align=left;fontColor=#222222;" vertex="1" parent="1"><mxGeometry x="30" y="12" width="540" height="36" as="geometry"/></mxCell>
+<mxCell id="subtitle" value="파사드와 구현체의 역할, 선택 기준, 구현체를 찾는 방식의 변천" style="text;html=1;verticalAlign=middle;fontSize=13;align=left;fontColor=#666666;" vertex="1" parent="1"><mxGeometry x="30" y="46" width="540" height="24" as="geometry"/></mxCell>
+<mxCell id="lf" value="파사드" style="text;html=1;verticalAlign=middle;fontSize=14;fontStyle=1;align=right;fontColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="10" y="94" width="66" height="46" as="geometry"/></mxCell>
+<mxCell id="lm" value="연결" style="text;html=1;verticalAlign=middle;fontSize=14;fontStyle=1;align=right;fontColor=#b46504;" vertex="1" parent="1"><mxGeometry x="10" y="170" width="66" height="44" as="geometry"/></mxCell>
+<mxCell id="li" value="구현체" style="text;html=1;verticalAlign=middle;fontSize=14;fontStyle=1;align=right;fontColor=#5b8c3e;" vertex="1" parent="1"><mxGeometry x="10" y="244" width="66" height="46" as="geometry"/></mxCell>
+<mxCell id="f0" value="SLF4J" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fontStyle=1;fontSize=14;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="90.0" y="94" width="114.0" height="46" as="geometry"/></mxCell>
+<mxCell id="f1" value="JCL" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fontStyle=1;fontSize=14;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="214.0" y="94" width="114.0" height="46" as="geometry"/></mxCell>
+<mxCell id="f2" value="System.Logger" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fontStyle=1;fontSize=14;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="338.0" y="94" width="114.0" height="46" as="geometry"/></mxCell>
+<mxCell id="f3" value="Log4j API" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fontStyle=1;fontSize=14;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="462.0" y="94" width="114.0" height="46" as="geometry"/></mxCell>
+<mxCell id="mid" value="연결 모듈과 탐색&lt;br&gt;&lt;span style=&quot;font-weight:normal;font-size:12px&quot;&gt;LogFactory, StaticLoggerBinder, ServiceLoader&lt;/span&gt;" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fontStyle=1;fontSize=14;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1"><mxGeometry x="90" y="170" width="486" height="44" as="geometry"/></mxCell>
+<mxCell id="i0" value="Logback" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fontStyle=1;fontSize=15;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1"><mxGeometry x="90.0" y="244" width="155.33333333333334" height="46" as="geometry"/></mxCell>
+<mxCell id="i1" value="Log4j Core" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fontStyle=1;fontSize=15;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1"><mxGeometry x="255.33333333333334" y="244" width="155.33333333333334" height="46" as="geometry"/></mxCell>
+<mxCell id="i2" value="JUL" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;fontStyle=1;fontSize=15;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1"><mxGeometry x="420.6666666666667" y="244" width="155.33333333333334" height="46" as="geometry"/></mxCell>
+<mxCell id="ef0" value="" style="html=1;strokeColor=#666666;strokeWidth=1.5;endArrow=classic;endSize=5;exitX=0.5;exitY=1;entryX=0.1173;entryY=0;" edge="1" parent="1" source="f0" target="mid"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="ef1" value="" style="html=1;strokeColor=#666666;strokeWidth=1.5;endArrow=classic;endSize=5;exitX=0.5;exitY=1;entryX=0.3724;entryY=0;" edge="1" parent="1" source="f1" target="mid"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="ef2" value="" style="html=1;strokeColor=#666666;strokeWidth=1.5;endArrow=classic;endSize=5;exitX=0.5;exitY=1;entryX=0.6276;entryY=0;" edge="1" parent="1" source="f2" target="mid"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="ef3" value="" style="html=1;strokeColor=#666666;strokeWidth=1.5;endArrow=classic;endSize=5;exitX=0.5;exitY=1;entryX=0.8827;entryY=0;" edge="1" parent="1" source="f3" target="mid"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="ei0" value="" style="html=1;strokeColor=#666666;strokeWidth=1.5;endArrow=classic;endSize=5;exitX=0.1598;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="mid" target="i0"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="ei1" value="" style="html=1;strokeColor=#666666;strokeWidth=1.5;endArrow=classic;endSize=5;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="mid" target="i1"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="ei2" value="" style="html=1;strokeColor=#666666;strokeWidth=1.5;endArrow=classic;endSize=5;exitX=0.8402;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="mid" target="i2"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
