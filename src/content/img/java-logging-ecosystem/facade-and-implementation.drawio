@@ -31,7 +31,7 @@
         <mxCell id="e_jcl_slf4j" value="jcl-over-slf4j 또는&lt;br&gt;Slf4jLogFactory&lt;br&gt;(Commons Logging 1.3+)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="jcl" target="slf4j">
           <mxGeometry relative="1" as="geometry"><mxPoint as="offset" x="0" y="-28"/></mxGeometry>
         </mxCell>
-        <mxCell id="e_l4api_slf4j" value="log4j-to-slf4j" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="l4api" target="slf4j">
+        <mxCell id="e_l4api_slf4j" value="log4j-to-slf4j" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;exitX=0;exitY=0.3;entryX=1;entryY=0.3;" edge="1" parent="1" source="l4api" target="slf4j">
           <mxGeometry relative="1" as="geometry"><mxPoint as="offset" x="0" y="-12"/></mxGeometry>
         </mxCell>
         <mxCell id="e_jcl_l4api" value="log4j-jcl 또는 Log4jApiLogFactory (Commons Logging 1.3+)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;exitX=0.5;exitY=0;entryX=0.5;entryY=0;" edge="1" parent="1" source="jcl" target="l4api">
@@ -46,8 +46,8 @@
         <mxCell id="e_jcl_jul" value="Jdk14Logger&lt;br&gt;(예전 방식의 폴백)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="jcl" target="jul">
           <mxGeometry relative="1" as="geometry"><mxPoint as="offset" x="56" y="0"/></mxGeometry>
         </mxCell>
-        <mxCell id="e_slf4j_l4core" value="log4j-slf4j2-impl" style="rounded=1;html=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.8;exitY=1;entryX=0.2;entryY=0;" edge="1" parent="1" source="slf4j" target="l4core">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="e_slf4j_l4api" value="log4j-slf4j2-impl" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;exitX=1;exitY=0.7;entryX=0;entryY=0.7;" edge="1" parent="1" source="slf4j" target="l4api">
+          <mxGeometry relative="1" as="geometry"><mxPoint as="offset" x="0" y="13"/></mxGeometry>
         </mxCell>
         <mxCell id="e_slf4j_jul" value="slf4j-jdk14" style="rounded=1;html=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.2;exitY=1;entryX=0.8;entryY=0;" edge="1" parent="1" source="slf4j" target="jul">
           <mxGeometry relative="1" as="geometry" />
