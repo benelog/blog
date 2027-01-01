@@ -95,7 +95,7 @@ JCL이나 SLF4J의 인터페이스를 구현한 클래스는 Logback처럼 구�
 Log4j 2는 API 모듈(``log4j-api``)과 구현 모듈(``log4j-core``)을 분리했으므로 ``log4j-api``는 파사드로도 사용됩니다.
 예를 들어 ``log4j-core`` 대신 ``log4j-to-slf4j`` 모듈을 추가하면 Log4j API 호출을 SLF4J로 보낼 수 있습니다.
 
-== 조합과 연결 모듈
+== 라이브러리 조합과 연결 모듈
 
 JCL, SLF4J, ``System.Logger`` 중 어느 파사드든 Log4j 2, Logback, JUL 중 어느 구현체와도 조합할 수 있습니다.
 아래 그림은 파사드에서 구현체로 호출이 전달되는 경로와 그 사이의 연결 모듈을 정리한 것입니다.
@@ -107,7 +107,7 @@ JCL 항목은 ``LogFactory`` 구현 클래스를 따로 지정하지 않은 기�
 
 [cols="1,1,4", options="header"]
 |===
-|파사드 |구현체 |연결 모듈
+^|파사드 ^|구현체 ^|연결 모듈
 
 |JCL
 |Log4j 2
@@ -156,7 +156,7 @@ JUL은 구현체이면서 API이기도 하므로 출발 열과 도착 열에 모
 
 [cols="2,2,3,4", options="header"]
 |===
-|출발 파사드 |도착 파사드 |연결 모듈 |방식과 비고
+^|출발 파사드 ^|도착 파사드 ^|연결 모듈 ^|방식과 비고
 
 |JCL
 |SLF4J
@@ -211,7 +211,7 @@ JUL은 구현체이면서 API이기도 하므로 출발 열과 도착 열에 모
 |JUL
 |SLF4J
 |``jul-to-slf4j``
-|JUL 클래스를 대체할 수 없으므로 ``SLF4JBridgeHandler``가 JUL의 로그 레코드를 받아 SLF4J 로거를 호출합니다. jar를 추가하는 것만으로는 동작하지 않고, 이 핸들러를 JUL의 루트 로거에 설치해야 합니다. 이때 드는 성능 비용은 표 아래에서 설명합니다.
+|JUL 클래스를 대체할 수 없으므로 ``SLF4JBridgeHandler``가 JUL의 로그 레코드를 받아 SLF4J 로거를 호출합니다. jar를 추가하는 것만으로는 동작하지 않고, 이 핸들러를 JUL의 루트 로거에 등록해야 합니다. 이때 드는 성능 비용은 표 아래에서 설명합니다.
 
 |JUL
 |Log4j API
@@ -235,7 +235,7 @@ SLF4J 문서는 아래 조합을 함께 사용하지 말라고 경고합니다.
 
 * ``jcl-over-slf4j`` + ``slf4j-jcl``
 * ``log4j-over-slf4j`` + ``slf4j-reload4j``
-* ``jul-to-slf4j`` + ``slf4j-jdk14``: ``SLF4JBridgeHandler``를 설치했을 때
+* ``jul-to-slf4j`` + ``slf4j-jdk14``: ``SLF4JBridgeHandler``를 등록했을 때
 
 같은 이유로 ``log4j-to-slf4j``와 ``log4j-slf4j2-impl``, ``log4j-to-jul``과 ``log4j-jul``도 함께 사용하면 안 됩니다.
 위 표에서 출발과 도착이 서로 반대인 연결 모듈은 모두 여기에 해당합니다.
@@ -263,7 +263,7 @@ Logback을 사용한다면 ``LevelChangePropagator``가 Logback의 레벨 설정
 
 [cols="2,2,2,3", options="header"]
 |===
-|라이브러리 |최신 버전 |릴리스 날짜 |비고
+^|라이브러리 ^|최신 버전 ^|릴리스 날짜 ^|비고
 
 |SLF4J
 |2.0.20
@@ -317,18 +317,18 @@ JCL도 1.3.0부터 ``ServiceLoader``를 사용하지만 탐색의 한 단계일 
 두 파사드의 탐색 방식이 바뀐 과정은 뒤에서 따로 다룹니다.
 
 ``System.Logger``는 JDK 외의 의존성을 추가하지 않으려는 라이브러리에 적합합니다.
-다만 JEP 264의 목적은 JDK 내부의 로그를 애플리케이션이 선택한 프레임워크로 보내는 것입니다.
+다만 이 API를 도입한 JEP 264의 목적은 JDK 내부의 로그를 애플리케이션이 선택한 프레임워크로 보내는 것입니다.
 JEP 264는 범용 로깅 인터페이스를 정의하는 것이 목표가 아니라고 명시합니다.
 그래서 API가 제공하는 기능이 적습니다.
 파라미터 치환에는 ``MessageFormat``의 ``{0}`` 형식을 사용하고, MDC나 marker에 해당하는 기능은 없습니다.
-저는 애플리케이션 코드에서 SLF4J 대신 ``System.Logger``를 사용할 이유는 적다고 생각합니다.
+그래서 많은 라이브러리를 의미 의존하고 있는 애플리케이션의 코드에서는 SLF4J 대신 ``System.Logger``를 사용할 이유는 적다고 생각합니다.
 
 JCL은 Spring Framework처럼 오래된 라이브러리의 내부 로깅에 여전히 사용됩니다.
 Spring Boot 문서는 Spring Boot가 내부 로깅에 Commons Logging을 사용하되 구현체는 특정하지 않는다고 설명합니다.
 Spring Boot 4.1.1의 ``spring-boot-starter-logging``은 아래 세 의존성으로 구성됩니다.
 
 [source,groovy]
-.starter/spring-boot-starter-logging/build.gradle
+.link:https://github.com/spring-projects/spring-boot/blob/v4.1.1/starter/spring-boot-starter-logging/build.gradle[starter/spring-boot-starter-logging/build.gradle]
 ----
 dependencies {
 	api("ch.qos.logback:logback-classic")
@@ -340,10 +340,11 @@ dependencies {
 Logback을 구현체로 사용하고, Log4j API와 JUL로 들어오는 호출을 SLF4J로 모읍니다.
 Spring 내부의 JCL 호출도 SLF4J로 전달됩니다.
 ``log4j-to-slf4j``가 있으면 Commons Logging 1.3 이상이 SLF4J를 선택하기 때문입니다.
-따라서 Spring Boot에서 아무 설정도 하지 않으면 SLF4J와 Logback 조합을 사용합니다.
+따라서 Spring Boot의 기본 설정으로는 SLF4J와 Logback 조합을 사용합니다.
 
 JUL 호출은 조건이 맞을 때만 SLF4J로 전달됩니다.
-Spring Boot 4.1.1은 JUL의 루트 로거에 핸들러가 없거나 ``ConsoleHandler`` 하나만 있을 때 ``SLF4JBridgeHandler``를 설치합니다.
+Spring Boot 4.1.1은 JUL의 루트 로거에 핸들러가 없거나 ``ConsoleHandler`` 하나만 있을 때 ``SLF4JBridgeHandler``를 루트 로거에 등록합니다.
+이미 있던 ``ConsoleHandler``는 등록하기 전에 제거합니다.
 Spring Boot 문서는 서블릿 컨테이너나 애플리케이션 서버에 배포하면 JUL 로그가 애플리케이션의 로그로 전달되지 않는다고 설명합니다.
 아래 그림은 내장 서버로 실행하는 기본 구성의 경로입니다.
 
@@ -357,11 +358,15 @@ Logback은 Log4j 1.x를 만든 Ceki Gülcü가 https://logback.qos.ch/manual/int
 그 뒤 Log4j 2.x가 Logback의 장점을 받아들이며 계속 발전했습니다.
 저는 현재 두 구현체 중 어느 한쪽이 확실히 우세하다고 보지 않습니다.
 Spring Boot의 기본값이라는 이유로 Logback을 선택하는 것도 합리적이라고 생각합니다.
-JUL은 의존성을 추가하기 어려울 때의 선택지이고, 파일 로테이션 기능이 두 구현체보다 적습니다.
+JUL은 의존성을 추가하기 어려울 때의 선택지입니다.
+다만 JUL은 파일 로테이션 기능이 두 구현체보다 적습니다.
 
 === 성능 비교 자료의 한계
 
 Log4j 2는 LMAX Disruptor의 링 버퍼(ring buffer)를 사용하는 비동기 로거(async logger)와 garbage-free 모드를 근거로 성능을 강조합니다.
+https://lmax-exchange.github.io/disruptor/[LMAX Disruptor]는 금융 거래소를 운영하는 LMAX가 만든 Java 라이브러리로, 같은 프로세스 안의 스레드 사이에서 데이터를 빠르게 전달하는 데 사용합니다.
+링 버퍼는 미리 할당한 고정 크기의 배열을 순환하며 재사용하는 자료 구조이고, Disruptor에서 큐와 같은 역할을 합니다.
+https://logging.apache.org/log4j/2.x/manual/garbagefree.html[garbage-free 모드]는 로그를 기록할 때마다 만들던 임시 객체를 버퍼에 두고 재사용해 가비지 컬렉션(GC)의 부담을 줄이는 방식입니다.
 Logback은 ``BlockingQueue``와 작업 스레드로 동작하는 ``AsyncAppender``를 제공합니다.
 기본 큐 크기는 256이고, 큐의 남은 용량이 20% 아래로 내려가면 TRACE, DEBUG, INFO 이벤트를 버립니다.
 
@@ -378,7 +383,7 @@ Log4j 2의 성능 페이지도 지금은 Logback과 비교한 수치를 싣지 �
 
 === PatternLayout의 위치 정보 옵션
 
-어느 구현체를 사용하든 ``PatternLayout``에서 호출 위치를 출력하는 옵션은 비용이 큽니다.
+어느 구현체를 사용하든 ``PatternLayout``에서 호출 위치를 출력하는 옵션은 컴퓨팅 비용이 큽니다.
 
 * ``%C``: 클래스명
 * ``%F``: 파일명
@@ -516,7 +521,7 @@ Spring Boot의 테스트에서 이 라이브러리가 선택되면 ``LoggerFacto
 SLF4J 2.0을 사용하는 Spring Boot 4.1.1에서는 1.7용인 lidalia의 slf4j-test가 선택되지 않지만, ``LogbackLoggingSystem``에는 아래와 같은 검사 코드가 여전히 있습니다.
 
 [source,java]
-.LogbackLoggingSystem.java (발췌)
+.link:https://github.com/spring-projects/spring-boot/blob/v4.1.1/core/spring-boot/src/main/java/org/springframework/boot/logging/logback/LogbackLoggingSystem.java[LogbackLoggingSystem.java] (발췌)
 ----
 Assert.state(factory instanceof LoggerContext,
 		() -> String.format(
@@ -835,7 +840,7 @@ Andy Wilkinson이 https://github.com/spring-projects/spring-framework/issues/221
 이 분기는 6.2.0에도 있습니다.
 
 [source,java]
-.spring-jcl 6.2.0의 LogAdapter.java (발췌)
+.spring-jcl 6.2.0의 link:https://github.com/spring-projects/spring-framework/blob/v6.2.0/spring-jcl/src/main/java/org/apache/commons/logging/LogAdapter.java[LogAdapter.java] (발췌)
 ----
 private static final boolean log4jSpiPresent = isPresent("org.apache.logging.log4j.spi.ExtendedLogger");
 private static final boolean log4jSlf4jProviderPresent = isPresent("org.apache.logging.slf4j.SLF4JProvider");
@@ -915,7 +920,7 @@ JCL API를 그대로 두고 jar만 바꾸는 방법이 이 목표에 맞았습�
 
 * SLF4J, JCL, ``System.Logger``는 파사드이고, Log4j Core, Logback, JUL은 구현체입니다. SLF4J와 비교할 대상은 Log4j API이고, Log4j Core는 Logback과 비교해야 합니다.
 * 저는 애플리케이션 코드에는 SLF4J를 사용하고, 구현체는 Logback이나 Log4j Core 중 하나만 클래스패스에 두는 구성을 선호합니다.
-* Logback을 사용한다면 Log4j API와 JUL 호출은 ``log4j-to-slf4j``와 ``jul-to-slf4j``로 모읍니다. ``jul-to-slf4j``는 ``SLF4JBridgeHandler``를 JUL의 루트 로거에 설치해야 동작합니다. ``log4j-to-slf4j``가 있으면 Commons Logging 1.3 이상이 JCL 호출도 SLF4J로 연결합니다. Spring Boot의 기본 스타터가 이 구성입니다.
+* Logback을 사용한다면 Log4j API와 JUL 호출은 ``log4j-to-slf4j``와 ``jul-to-slf4j``로 모읍니다. ``jul-to-slf4j``는 ``SLF4JBridgeHandler``를 JUL의 루트 로거에 등록해야 동작합니다. ``log4j-to-slf4j``가 있으면 Commons Logging 1.3 이상이 JCL 호출도 SLF4J로 연결합니다. Spring Boot의 기본 스타터가 이 구성입니다.
 * Logback과 Log4j 2의 성능을 비교한 수치는 측정한 버전과 시점을 확인하고 참고합니다. 성능이 선택 기준이라면 실제 구성으로 직접 측정합니다.
 * ``%C``, ``%F``, ``%L``, ``%M`` 같은 위치 정보 옵션은 운영 환경의 패턴에서 제외합니다.
 * SLF4J는 고정된 이름의 클래스를 찾던 방식을 2.0에서 표준 API인 ``ServiceLoader``로 바꾸었고, Commons Logging은 1.3에서 기존 탐색 과정의 일부를 ``ServiceLoader``로 대체했습니다. 너무 오래 걸렸지만, 늦은 개선이라도 안 하는 것보다는 낫다고 생각합니다.
