@@ -4,7 +4,7 @@
 :jbake-type: post
 :jbake-status: draft
 :jbake-tags: java, logging, spring
-:description: JCL, SLF4J, System.Logger 같은 로깅 파사드와 Log4j, Logback 같은 구현체의 역할을 구분하고, 각 라이브러리의 선택 기준을 정리합니다. JCL의 LogFactory 탐색, SLF4J 1.x의 StaticLoggerBinder, SLF4J 2.0의 ServiceLoader, Commons Logging 1.3과 spring-jcl 제거까지 구현체를 찾는 방식의 변천도 살펴봅니다.
+:description: Java 로깅 라이브러리 중에서 JCL, SLF4J, System.Logger 같은 로깅 파사드와 Log4j, Logback 같은 구현체의 역할을 구분하고, 각 라이브러리의 선택 기준을 정리합니다. JCL의 LogFactory 탐색, SLF4J 1.x의 StaticLoggerBinder, SLF4J 2.0의 ServiceLoader, Commons Logging 1.3과 spring-jcl 제거까지 구현체를 찾는 방식의 변천도 살펴봅니다.
 :jbake-og: {"image": "img/java-logging-ecosystem/facade-and-implementation.png"}
 :idprefix:
 :toc:
@@ -19,7 +19,7 @@ Spring Framework가 5.0에서 ``spring-jcl`` 모듈을 만들었다가 7.0에서
 
 == 파사드와 구현체의 역할
 
-로깅 파사드(facade)는 애플리케이션 코드가 호출하는 인터페이스만 제공하고, 실제 기록은 구현체에 맡깁니다.
+로깅 파사드(facade)는 애플리케이션 코드가 호출하는 인터페이스만 제공하고, 실제 로깅은 구현체에 맡깁니다.
 대표적인 파사드는 세 가지입니다.
 
 * https://commons.apache.org/proper/commons-logging/[Apache Commons Logging]: 예전 이름이 Jakarta Commons Logging이어서 약자로 JCL이라고 부릅니다.
@@ -30,6 +30,7 @@ Spring Framework가 5.0에서 ``spring-jcl`` 모듈을 만들었다가 7.0에서
 먼저 JCL을 사용한 코드입니다.
 
 [source,java]
+.JCL 예제
 ----
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
@@ -47,6 +48,7 @@ JCL은 메시지의 자리 표시자를 지원하지 않으므로 문자열을 �
 SLF4J는 ``{}``를 자리 표시자로 사용합니다.
 
 [source,java]
+.SLF4J 예제
 ----
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -64,6 +66,7 @@ public class OrderService {
 자리 표시자는 ``java.text.MessageFormat`` 형식인 ``{0}``입니다.
 
 [source,java]
+.System.Logger 예제
 ----
 import java.lang.System.Logger;
 import java.lang.System.Logger.Level;
@@ -77,11 +80,9 @@ public class OrderService {
 }
 ----
 
-``System.Logger``의 구현체는 ``System.LoggerFinder``가 결정합니다. 자세한 내용은 <<system-logger-finder,뒤에서>> 다룹니다.
-
 구현체는 로그를 어디에 어떤 형식으로 기록할지 결정하고 실제로 기록합니다.
 SLF4J 문서는 로깅 프레임워크나 백엔드(backend)라고, JEP 264는 백엔드라고 부르기도 합니다.
-이 글은 Log4j 2와 Commons Logging 문서가 사용하는 용어인 logging implementation에 맞춰 구현체라고 부릅니다.
+이 글에서는 Log4j 2와 Commons Logging 문서가 사용하는 용어인 'logging implementation'에 맞춰 구현체라고 칭하겠습니다.
 JCL이나 SLF4J가 정의한 인터페이스에 맞춘 어댑터 클래스는 Logback처럼 구현체 안에 들어 있기도 하고, ``log4j-slf4j2-impl``처럼 별도 모듈로 제공되기도 합니다.
 
 * https://logging.apache.org/log4j/2.x/[Log4j 2]: Apache 재단이 Log4j 1.x의 후속으로 만든 라이브러리로, ``log4j-core`` 모듈이 Log4j API를 직접 구현합니다.
