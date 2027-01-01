@@ -83,7 +83,7 @@ public class OrderService {
 구현체는 로그를 어디에 어떤 형식으로 기록할지 결정하고 실제로 기록합니다.
 SLF4J 문서는 로깅 프레임워크나 백엔드(backend)라고, JEP 264는 백엔드라고 부르기도 합니다.
 이 글에서는 Log4j 2와 Commons Logging 문서가 사용하는 용어인 'logging implementation'에 맞춰 구현체라고 칭하겠습니다.
-JCL이나 SLF4J가 정의한 인터페이스에 맞춘 어댑터 클래스는 Logback처럼 구현체 안에 들어 있기도 하고, ``log4j-slf4j2-impl``처럼 별도 모듈로 제공되기도 합니다.
+JCL이나 SLF4J의 인터페이스를 구현한 클래스는 Logback처럼 구현체 안에 들어 있기도 하고, ``log4j-slf4j2-impl``처럼 별도 모듈로 제공되기도 합니다.
 
 * https://logging.apache.org/log4j/2.x/[Log4j 2]: Apache 재단이 Log4j 1.x의 후속으로 만든 라이브러리로, ``log4j-core`` 모듈이 Log4j API를 직접 구현합니다.
 * https://logback.qos.ch/[Logback]: SLF4J의 창시자가 만든 구현체로, SLF4J 인터페이스를 직접 구현합니다.
@@ -636,7 +636,7 @@ Karwasz는 이 순서가 ``spring-jcl``과 같은 알고리즘이라고 밝혔�
 === spring-jcl 모듈의 도입과 제거
 
 Spring Framework는 내부 로깅에 JCL의 ``Log`` 인터페이스를 사용합니다.
-이 인터페이스를 제공하는 jar는 세 번 바뀌었습니다.
+이 인터페이스를 제공하는 jar는 두 번 바뀌었습니다.
 4.3까지는 ``commons-logging``이었고, 5.0부터 6.2까지는 Spring이 직접 만든 ``spring-jcl``이었으며, 7.0에서 다시 ``commons-logging``이 되었습니다.
 버전별 변화를 표로 먼저 정리하고, 모듈을 만든 이유와 없앤 이유를 차례로 설명합니다.
 
@@ -833,7 +833,7 @@ API는 바꾸지 않고 그 API를 제공하는 jar만 바꾸는 방법이 이 �
 구현이 바뀌면서 생긴 회귀도 하나 있습니다.
 ``spring-jcl``의 SLF4J 어댑터는 메시지 객체를 문자열로 바꾸기 전에 로그 레벨을 확인했는데, Commons Logging의 SLF4J 어댑터는 레벨과 무관하게 ``String.valueOf(message)``를 호출합니다.
 그래서 ``LogAccessor.debug(CharSequence)``에 ``LogMessage.format(...)``을 넘기는 코드는 DEBUG 레벨이 꺼져 있어도 메시지를 만들게 되었습니다.
-이 문제는 2026년 9월에 https://github.com/spring-projects/spring-framework/issues/37266[#37266]으로 보고되었고, ``LogAccessor``에 레벨 확인을 넣는 수정이 보고된 날 커밋되어 7.0.10에 들어갈 예정입니다.
+이 문제는 2026년 9월에 https://github.com/spring-projects/spring-framework/issues/37266[#37266]으로 보고되었고, ``LogAccessor``에 레벨 확인을 추가하는 수정이 보고 당일 커밋되어 7.0.10에 포함되었습니다.
 
 2017년에 Spring이 직접 만들었던 대체 모듈의 역할을 8년 뒤에는 JCL 본체가 수행하게 되었습니다.
 
