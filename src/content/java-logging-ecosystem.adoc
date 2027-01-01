@@ -468,91 +468,10 @@ Tomcat은 JUL을 확장한 ``org.apache.juli.FileHandler``를 따로 제공합�
 
 파사드는 실행 시점에 구현체를 찾아야 합니다.
 구현 클래스를 ``new``로 만들어 인터페이스 타입 변수에 대입하는 일반적인 Java 코드와 달리, 파사드는 클래스패스를 탐색해 구현체를 선택합니다.
-이 절에서는 JCL, SLF4J 1.7, SLF4J 2.0, ``System.Logger``, Commons Logging 1.3의 탐색 방식을 차례로 설명합니다.
+이 절에서는 먼저 Java의 표준 탐색 API인 ``ServiceLoader``를 설명하고, JCL, SLF4J 1.7, SLF4J 2.0, ``System.Logger``, Commons Logging 1.3의 탐색 방식을 차례로 설명합니다.
 마지막으로 Spring Framework의 ``spring-jcl`` 모듈이 5.0에서 추가되었다가 7.0에서 제거된 과정을 정리합니다.
 
-=== JCL의 LogFactory 탐색
-
-JCL 1.2까지의 ``LogFactory``는 아래 우선순위로 구현체를 찾습니다.
-
-. 시스템 프로퍼티 ``org.apache.commons.logging.LogFactory``
-. 클래스패스의 ``META-INF/services/org.apache.commons.logging.LogFactory`` 파일
-. 클래스패스의 ``commons-logging.properties`` 파일
-. 기본 구현인 ``LogFactoryImpl``의 자동 탐지
-
-자동 탐지는 스레드 컨텍스트 클래스로더(TCCL)를 기준으로 클래스를 찾고, 찾은 ``LogFactory``를 클래스로더별로 캐시합니다.
-애플리케이션 서버처럼 클래스로더 여러 개가 부모와 자식 관계로 이어진 환경에서는 이 방식이 자주 문제를 일으켰습니다.
-JCL의 기술 문서는 컨텍스트 클래스로더를 사용하는 코드에서 문제가 생기는 경우를 두 가지로 설명합니다.
-하나는 컨텍스트 클래스로더가 설정되지 않은 경우이고, 다른 하나는 컨테이너가 로깅 클래스를 정의한 클래스로더의 부모도 자식도 아닌 클래스로더를 컨텍스트로 지정한 경우입니다.
-JCL의 사용자 가이드는 메모리 누수가 생길 수 있는 구성도 설명합니다.
-부모 클래스로더가 ``LogFactory``를, 자식 클래스로더가 사용자 정의 ``LogFactory`` 구현 클래스를 로딩하는 구성입니다.
-이때 ``LogFactory.release(ClassLoader)``를 호출하지 않으면 자식 클래스로더가 회수되지 않습니다.
-
-더 큰 제약은 확장 방식에 있었습니다.
-JCL 1.2까지 자동 탐지 대상은 Log4j 1.x와 JUL처럼 코드에 미리 지정된 구현체뿐이었습니다.
-다른 구현체를 사용하려면 ``Log`` 인터페이스를 구현한 클래스를 설정 파일이나 시스템 프로퍼티로 지정하거나, ``LogFactory``를 구현한 클래스를 ``META-INF/services``에 등록해야 했습니다.
-Log4j 2의 ``log4j-jcl``은 ``META-INF/services``에 등록하는 방법을 사용했습니다.
-
-앞에서 설명한 컨텍스트 클래스로더 문제는 ``commons-logging.properties``에 ``use_tccl=false``를 지정해 줄일 수 있었습니다.
-이렇게 하면 ``LogFactory``를 로딩한 클래스로더에서 로깅 클래스를 찾습니다.
-그러나 팩토리를 탐색하고 클래스로더별로 캐시하는 구조 자체를 없애려면 ``org.apache.commons.logging`` 패키지의 클래스를 같은 이름으로 다시 구현해 ``commons-logging.jar``를 통째로 대체해야 했습니다.
-SLF4J의 ``jcl-over-slf4j``가 그렇게 만들어졌고, Spring Framework 5.0부터 6.2까지 있던 ``spring-jcl`` 모듈도 같은 방법을 사용했습니다.
-``spring-jcl``은 <<spring-jcl,뒤에서>> 따로 다룹니다.
-
-=== SLF4J 1.7까지의 StaticLoggerBinder
-
-SLF4J 1.7까지는 ``org.slf4j.impl.StaticLoggerBinder``라는 고정된 이름의 클래스를 클래스패스에서 찾아 구현체와 연결했습니다.
-Logback, ``slf4j-log4j12``, ``slf4j-jdk14`` 같은 구현체는 패키지와 이름이 같은 클래스를 각각 제공했습니다.
-``slf4j-log4j12``는 1.7.35부터 ``slf4j-reload4j``로 대체되었습니다.
-SLF4J 1.7.36의 ``LoggerFactory``는 클래스로더의 ``getResources("org/slf4j/impl/StaticLoggerBinder.class")``로 이 클래스가 몇 군데 있는지 확인하고, 둘 이상이면 경고를 출력합니다.
-경고를 출력하더라도 그중 하나와 연결됩니다.
-SLF4J 문서는 어느 것이 선택될지는 JVM이 결정하며 실질적으로 무작위로 보아야 한다고 설명합니다.
-
-이 방식은 두 가지 면에서 불편합니다.
-첫째, 서로 다른 구현이 같은 이름의 클래스로 제공되므로 스택 트레이스나 IDE에서 ``StaticLoggerBinder``를 보고 어느 jar의 클래스인지 바로 알 수 없습니다.
-둘째, 두 구현체가 클래스패스에 함께 있으면 어느 쪽을 선택할지 지정할 방법이 없습니다.
-
-로깅 구현체를 일부러 두 개 사용하지는 않으니 괜찮다고 생각할 수도 있습니다.
-그러나 테스트 의존성 때문에 두 구현체가 클래스패스에 함께 들어가기도 합니다.
-로그 출력을 검증하는 https://github.com/Mahoney/slf4j-test[lidalia의 slf4j-test]는 ``StaticLoggerBinder``를 제공하는 SLF4J 구현체입니다.
-이 라이브러리를 테스트 의존성에 추가하면 Logback과 함께 클래스패스에 포함되어 둘 중 하나가 선택됩니다.
-Spring Boot의 테스트에서 이 라이브러리가 선택되면 ``LoggerFactory.getILoggerFactory()``가 돌려주는 객체는 Logback의 ``LoggerContext``가 아닙니다.
-``LogbackLoggingSystem``은 이때 예외를 던지므로 ``ApplicationContext``를 초기화하지 못합니다.
-SLF4J 2.0을 사용하는 Spring Boot 4.1.1에서는 1.7용인 lidalia의 slf4j-test가 선택되지 않지만, ``LogbackLoggingSystem``에는 아래와 같은 검사 코드가 여전히 있습니다.
-
-[source,java]
-.link:https://github.com/spring-projects/spring-boot/blob/v4.1.1/core/spring-boot/src/main/java/org/springframework/boot/logging/logback/LogbackLoggingSystem.java[LogbackLoggingSystem.java] (발췌)
-----
-Assert.state(factory instanceof LoggerContext,
-		() -> String.format(
-				"LoggerFactory is not a Logback LoggerContext but Logback is on "
-						+ "the classpath. Either remove Logback or the competing "
-						+ "implementation (%s loaded from %s). ...",
-				factory.getClass(), getLocation(factory)));
-----
-
-https://github.com/portingle/slf4jtesting[portingle/slf4jtesting]은 이 문제를 피하도록 설계된 라이브러리입니다.
-정적 바인딩을 사용하지 않고 ``ILoggerFactory`` 인스턴스를 생성자로 주입받아 테스트마다 로거를 따로 구성합니다.
-README는 static과 singleton이 테스트 가능한 코드를 방해한다고 밝힙니다.
-
-저는 애플리케이션 코드의 로깅이라면 Java의 인터페이스와 구현체 관계를 그대로 사용해도 충분하다고 생각합니다.
-예를 들어 아래처럼 팩토리를 직접 만들어 DI 컨테이너에 등록하면 됩니다.
-정적 접근이 필요하면 프로젝트 안에 작은 유틸리티 클래스를 추가합니다.
-``LogbackLoggerFactory``는 설명을 위해 만든 가상의 클래스 이름입니다.
-
-[source,java]
-----
-ILoggerFactory factory = new LogbackLoggerFactory("logback.xml");
-----
-
-이 방식은 클래스패스 탐색이 없으므로 어떤 구현체를 사용하는지 코드에서 바로 확인할 수 있습니다.
-다만 Spring Framework 같은 라이브러리는 그 라이브러리를 사용하는 애플리케이션이 어떤 구현체를 선택할지 모르므로 파사드와 탐색이 필요합니다.
-SLF4J의 정적 접근은 그 요구에서 나온 설계입니다.
-그러나 SLF4J 1.7까지는 Java의 표준 서비스 탐색 API인 ``ServiceLoader``를 사용하지 않았습니다.
-
-=== SLF4J 2.0의 ServiceLoader
-
-==== ServiceLoader의 동작 방식
+=== Java 표준 API ServiceLoader의 동작 방식
 
 ``java.util.ServiceLoader``는 JDK 6부터 있던 표준 API로, 인터페이스의 구현 클래스를 실행 시점에 찾아서 인스턴스를 만듭니다.
 호출하는 코드는 인터페이스만 알면 되고, 어떤 구현 클래스가 있는지는 ``ServiceLoader``가 jar 안의 등록 파일이나 모듈 선언에서 확인합니다.
@@ -640,7 +559,208 @@ provider와 등록 파일을 클래스패스에서 빼고 실행하면 순회할
 * provider가 여러 개이면 모두 순회 대상이 됩니다. 그중 무엇을 사용할지는 호출하는 코드가 결정합니다.
 * 클래스패스에서는 클래스로더가 등록 파일을 찾은 순서대로 provider가 나옵니다. 따라서 클래스패스에 있는 jar의 순서가 바뀌면 순회 순서도 바뀔 수 있습니다.
 
-==== SLF4J의 provider 등록과 탐색
+이어서 설명할 파사드 중 ``System.Logger``는 JDK 9에 추가될 때부터, SLF4J는 2.0부터, Commons Logging은 1.3.0부터 ``ServiceLoader``를 사용합니다.
+JCL 1.2와 SLF4J 1.7까지는 각자 구현한 방식으로 구현체를 찾았습니다.
+
+=== JCL의 LogFactory 탐색
+
+JCL 1.2까지의 ``LogFactory``는 아래 우선순위로 구현체를 찾습니다.
+
+. 시스템 프로퍼티 ``org.apache.commons.logging.LogFactory``
+. 클래스패스의 ``META-INF/services/org.apache.commons.logging.LogFactory`` 파일
+. 클래스패스의 ``commons-logging.properties`` 파일
+. 기본 구현인 ``LogFactoryImpl``의 자동 탐지
+
+두 번째 단계의 파일은 ``ServiceLoader``의 등록 파일과 위치와 이름 규칙이 같지만, JCL 1.2는 ``ServiceLoader``를 사용하지 않습니다.
+클래스로더의 리소스로 파일을 직접 열고, 첫 줄에 있는 클래스 이름만 읽어 팩토리를 만듭니다.
+이 단계를 ``ServiceLoader``로 바꾼 버전은 1.3.0(2023-11-26)입니다.
+
+자동 탐지는 스레드 컨텍스트 클래스로더(TCCL)를 기준으로 클래스를 찾고, 찾은 ``LogFactory``를 클래스로더별로 캐시합니다.
+애플리케이션 서버처럼 클래스로더 여러 개가 부모와 자식 관계로 이어진 환경에서는 이 방식이 자주 문제를 일으켰습니다.
+JCL의 기술 문서는 컨텍스트 클래스로더를 사용하는 코드에서 문제가 생기는 경우를 두 가지로 설명합니다.
+하나는 컨텍스트 클래스로더가 설정되지 않은 경우이고, 다른 하나는 컨테이너가 로깅 클래스를 정의한 클래스로더의 부모도 자식도 아닌 클래스로더를 컨텍스트로 지정한 경우입니다.
+JCL의 사용자 가이드는 메모리 누수가 생길 수 있는 구성도 설명합니다.
+부모 클래스로더가 ``LogFactory``를, 자식 클래스로더가 사용자 정의 ``LogFactory`` 구현 클래스를 로딩하는 구성입니다.
+이때 ``LogFactory.release(ClassLoader)``를 호출하지 않으면 자식 클래스로더가 회수되지 않습니다.
+
+더 큰 제약은 확장 방식에 있었습니다.
+JCL 1.2까지 자동 탐지 대상은 Log4j 1.x와 JUL처럼 코드에 미리 지정된 구현체뿐이었습니다.
+다른 구현체를 사용하려면 ``Log`` 인터페이스를 구현한 클래스를 설정 파일이나 시스템 프로퍼티로 지정하거나, ``LogFactory``를 구현한 클래스를 ``META-INF/services``에 등록해야 했습니다.
+Log4j 2의 ``log4j-jcl``은 ``META-INF/services``에 등록하는 방법을 사용했습니다.
+
+앞에서 설명한 컨텍스트 클래스로더 문제는 ``commons-logging.properties``에 ``use_tccl=false``를 지정해 줄일 수 있었습니다.
+이렇게 하면 ``LogFactory``를 로딩한 클래스로더에서 로깅 클래스를 찾습니다.
+그러나 팩토리를 탐색하고 클래스로더별로 캐시하는 구조 자체를 없애려면 ``org.apache.commons.logging`` 패키지의 클래스를 같은 이름으로 다시 구현해 ``commons-logging.jar``를 통째로 대체해야 했습니다.
+SLF4J의 ``jcl-over-slf4j``가 그렇게 만들어졌고, Spring Framework 5.0부터 6.2까지 있던 ``spring-jcl`` 모듈도 같은 방법을 사용했습니다.
+``spring-jcl``은 <<spring-jcl,뒤에서>> 따로 다룹니다.
+
+=== SLF4J 1.7까지의 StaticLoggerBinder
+
+SLF4J 1.7까지는 ``org.slf4j.impl.StaticLoggerBinder``라는 고정된 이름의 클래스를 클래스패스에서 찾아 구현체와 연결했습니다.
+Logback, ``slf4j-log4j12``, ``slf4j-jdk14`` 같은 구현체는 패키지와 이름이 같은 클래스를 각각 제공했습니다.
+``slf4j-log4j12``는 1.7.35부터 ``slf4j-reload4j``로 대체되었습니다.
+
+아래 세 모듈의 소스를 비교하면 클래스 이름은 모두 ``org.slf4j.impl.StaticLoggerBinder``이지만 ``getLoggerFactory()``가 돌려주는 객체의 클래스는 서로 다릅니다.
+
+[cols="2,2,3", options="header"]
+|===
+^|모듈 ^|소스 ^|``getLoggerFactory()``가 돌려주는 객체
+
+|``logback-classic`` 1.2.13
+|https://github.com/qos-ch/logback/blob/v_1.2.13/logback-classic/src/main/java/org/slf4j/impl/StaticLoggerBinder.java[StaticLoggerBinder.java]
+|``ch.qos.logback.classic.LoggerContext``
+
+|``log4j-slf4j-impl`` 2.26.1
+|https://github.com/apache/logging-log4j2/blob/rel/2.26.1/log4j-slf4j-impl/src/main/java/org/slf4j/impl/StaticLoggerBinder.java[StaticLoggerBinder.java]
+|``org.apache.logging.slf4j.Log4jLoggerFactory``
+
+|lidalia의 ``slf4j-test`` 1.2.0
+|https://github.com/Mahoney/slf4j-test/blob/slf4j-test-1.2.0/src/main/java/org/slf4j/impl/StaticLoggerBinder.java[StaticLoggerBinder.java]
+|``uk.org.lidalia.slf4jtest.TestLoggerFactory``
+|===
+
+셋 중 코드가 가장 짧은 ``slf4j-test``의 클래스는 아래와 같습니다.
+
+[source,java]
+.slf4j-test 1.2.0의 StaticLoggerBinder.java (발췌)
+----
+package org.slf4j.impl;
+
+public final class StaticLoggerBinder implements LoggerFactoryBinder {
+
+    private static final StaticLoggerBinder SINGLETON = new StaticLoggerBinder();
+
+    public static StaticLoggerBinder getSingleton() {
+        return SINGLETON;
+    }
+
+    public ILoggerFactory getLoggerFactory() {
+        return TestLoggerFactory.getInstance();
+    }
+}
+----
+
+SLF4J의 ``LoggerFactory``는 ``StaticLoggerBinder.getSingleton().getLoggerFactory()``를 직접 호출합니다.
+``slf4j-api``의 jar에는 이 클래스가 들어 있지 않으므로, 실행할 때 클래스로더가 구현체의 jar에서 찾은 클래스가 사용됩니다.
+
+SLF4J 1.7.36의 ``LoggerFactory``는 클래스로더의 ``getResources("org/slf4j/impl/StaticLoggerBinder.class")``로 이 클래스가 몇 군데 있는지 확인하고, 둘 이상이면 경고를 출력합니다.
+경고를 출력하더라도 그중 하나와 연결됩니다.
+SLF4J 문서는 어느 것이 선택될지는 JVM이 결정하며 실질적으로 무작위로 보아야 한다고 설명합니다.
+
+이 방식은 두 가지 면에서 불편합니다.
+첫째, 서로 다른 구현이 같은 이름의 클래스로 제공되므로 스택 트레이스나 IDE에서 ``StaticLoggerBinder``를 보고 어느 jar의 클래스인지 바로 알 수 없습니다.
+둘째, 두 구현체가 클래스패스에 함께 있으면 어느 쪽을 선택할지 지정할 방법이 없습니다.
+
+로깅 구현체를 일부러 두 개 사용하지는 않으니 괜찮다고 생각할 수도 있습니다.
+그러나 테스트 의존성 때문에 두 구현체가 클래스패스에 함께 들어가기도 합니다.
+로그 출력을 검증하는 https://github.com/Mahoney/slf4j-test[lidalia의 slf4j-test]는 ``StaticLoggerBinder``를 제공하는 SLF4J 구현체입니다.
+이 라이브러리를 테스트 의존성에 추가하면 Logback과 함께 클래스패스에 포함되어 둘 중 하나가 선택됩니다.
+SLF4J 1.7.36에서 ``slf4j-test`` 1.2.0을 Logback 1.2.13보다 클래스패스의 앞에 두고 실행하면 아래와 같이 출력됩니다.
+
+[source]
+----
+SLF4J: Class path contains multiple SLF4J bindings.
+SLF4J: Found binding in [jar:file:/.../slf4j-test-1.2.0.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: Found binding in [jar:file:/.../logback-classic-1.2.13.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: See http://www.slf4j.org/codes.html#multiple_bindings for an explanation.
+SLF4J: Actual binding is of type [uk.org.lidalia.slf4jtest.TestLoggerFactory]
+----
+
+두 jar의 순서를 바꾸면 Logback이 선택되었습니다.
+
+Spring Boot의 테스트에서 이 라이브러리가 선택되면 ``LoggerFactory.getILoggerFactory()``가 돌려주는 객체는 Logback의 ``LoggerContext``가 아닙니다.
+``LogbackLoggingSystem``은 이때 예외를 던지므로 ``ApplicationContext``를 초기화하지 못합니다.
+SLF4J 2.0을 사용하는 Spring Boot 4.1.1에서는 1.7용인 lidalia의 slf4j-test가 선택되지 않지만, ``LogbackLoggingSystem``에는 아래와 같은 검사 코드가 여전히 있습니다.
+
+[source,java]
+.link:https://github.com/spring-projects/spring-boot/blob/v4.1.1/core/spring-boot/src/main/java/org/springframework/boot/logging/logback/LogbackLoggingSystem.java[LogbackLoggingSystem.java] (발췌)
+----
+Assert.state(factory instanceof LoggerContext,
+		() -> String.format(
+				"LoggerFactory is not a Logback LoggerContext but Logback is on "
+						+ "the classpath. Either remove Logback or the competing "
+						+ "implementation (%s loaded from %s). ...",
+				factory.getClass(), getLocation(factory)));
+----
+
+https://github.com/portingle/slf4jtesting[portingle/slf4jtesting]은 이 문제를 피하도록 설계된 라이브러리입니다.
+정적 바인딩을 사용하지 않고 ``ILoggerFactory`` 인스턴스를 생성자로 주입받아 테스트마다 로거를 따로 구성합니다.
+README는 static과 singleton이 테스트 가능한 코드를 방해한다고 밝힙니다.
+
+저는 애플리케이션 코드의 로깅이라면 Java의 인터페이스와 구현체 관계를 그대로 사용해도 충분하다고 생각합니다.
+``LoggerFactory``의 정적 메서드를 호출하는 대신 ``ILoggerFactory`` 구현체를 직접 만들어 DI 컨테이너에 등록하고, 로거가 필요한 클래스는 이 인터페이스를 주입받는 방식입니다.
+
+Logback의 ``LoggerContext``는 ``ILoggerFactory``를 구현한 클래스입니다.
+Spring Framework와 Logback 1.5.38을 사용한다면 아래처럼 등록합니다.
+
+[source,java]
+.LoggingConfig.java
+----
+@Configuration
+class LoggingConfig {
+
+	@Bean(destroyMethod = "stop")
+	ILoggerFactory loggerFactory() throws JoranException {
+		LoggerContext context = new LoggerContext();
+		context.setMDCAdapter(new LogbackMDCAdapter());
+
+		JoranConfigurator configurator = new JoranConfigurator();
+		configurator.setContext(context);
+		configurator.doConfigure(LoggingConfig.class.getResource("/app-logback.xml"));
+		return context;
+	}
+}
+----
+
+로그를 기록하는 클래스는 생성자로 ``ILoggerFactory``를 받아 로거를 만듭니다.
+이 클래스는 SLF4J의 인터페이스만 참조하고 Logback의 클래스는 참조하지 않습니다.
+
+[source,java]
+.OrderService.java
+----
+class OrderService {
+
+	private final Logger logger;
+
+	OrderService(ILoggerFactory loggerFactory) {
+		this.logger = loggerFactory.getLogger(OrderService.class.getName());
+	}
+
+	void order(long orderId) {
+		logger.info("order={}", orderId);
+	}
+}
+----
+
+테스트에서는 로그를 메모리에 저장하는 팩토리를 만들어 생성자에 전달합니다.
+테스트마다 팩토리가 따로 있으므로 다른 테스트의 로그가 섞이지 않습니다.
+
+[source,java]
+.OrderServiceTest.java (발췌)
+----
+LoggerContext context = new LoggerContext();
+ListAppender<ILoggingEvent> appender = new ListAppender<>();
+appender.setContext(context);
+appender.start();
+context.getLogger(Logger.ROOT_LOGGER_NAME).addAppender(appender);
+
+new OrderService(context).order(1L);
+
+assertEquals("order=1", appender.list.get(0).getFormattedMessage());
+----
+
+이 방식은 ``OrderService``의 로거를 만들 때 클래스패스를 탐색하지 않으므로 어떤 구현체를 사용하는지 ``LoggingConfig``에서 바로 확인할 수 있습니다.
+클래스패스에 다른 SLF4J 구현체가 함께 있어도 ``OrderService``의 로그는 Logback으로 기록됩니다.
+
+대신 직접 만든 ``LoggerContext``는 ``LoggerFactory``가 사용하는 것과 별개의 객체입니다.
+라이브러리의 로그는 여전히 ``LoggerFactory``를 거치므로 로깅 설정을 두 벌 관리해야 하고, ``org.slf4j.MDC``에 넣은 값도 위의 ``LoggerContext``에는 전달되지 않습니다.
+정적 접근이 필요하면 이 팩토리를 static 필드에 보관하는 작은 유틸리티 클래스를 프로젝트 안에 추가합니다.
+
+다만 Spring Framework 같은 라이브러리는 그 라이브러리를 사용하는 애플리케이션이 어떤 구현체를 선택할지 모르므로 파사드와 탐색이 필요합니다.
+SLF4J의 정적 접근은 그 요구에서 나온 설계입니다.
+그러나 SLF4J 1.7까지는 그 탐색에 ``ServiceLoader``를 사용하지 않았습니다.
+
+=== SLF4J 2.0의 ServiceLoader 탐색
 
 SLF4J는 2017년 4월의 1.8.0 알파 버전부터 ``ServiceLoader``로 구현체를 찾기 시작했고, 1.8.0-beta0(2017-10-20)에서 ``org.slf4j.impl`` 패키지를 없앴습니다.
 이 계열은 2.0.0-alpha0(2019-06-13)으로 버전 번호를 바꾸면서 fluent API를 추가했습니다.
@@ -648,7 +768,7 @@ SLF4J는 2017년 4월의 1.8.0 알파 버전부터 ``ServiceLoader``로 구현�
 구현체는 ``SLF4JServiceProvider`` 인터페이스를 구현하고 ``META-INF/services``에 등록합니다.
 SLF4J는 이런 구현체를 "binding" 대신 "provider"라고 부릅니다.
 
-앞의 예제와 비교하면 ``SLF4JServiceProvider``가 서비스이고, Logback의 ``LogbackServiceProvider``가 provider입니다.
+앞에서 살펴본 ``LogWriter`` 예제와 비교하면 ``SLF4JServiceProvider``가 서비스이고, Logback의 ``LogbackServiceProvider``가 provider입니다.
 ``logback-classic`` 1.5.38의 jar에는 아래 등록 파일이 들어 있습니다.
 
 [source]
@@ -694,7 +814,7 @@ SLF4J의 ``slf4j-jdk-platform-logging``과 Log4j 2의 ``log4j-jpl``이 ``LoggerF
 
 Apache Commons Logging 1.3.0(2023-11-26)은 Log4j API와 SLF4J를 직접 찾는 ``Log4jApiLogFactory``와 ``Slf4jLogFactory``를 추가했습니다.
 이 변경은 Log4j 메인테이너인 Piotr P. Karwasz가 기여했습니다.
-``META-INF/services``에 등록된 ``LogFactory``를 찾는 단계도 1.3.0부터는 ``ServiceLoader``를 사용합니다.
+``META-INF/services``에 등록된 ``LogFactory``를 찾는 단계도 파일을 직접 읽는 대신 ``ServiceLoader``를 사용하도록 바꾸었습니다.
 시스템 프로퍼티, ``META-INF/services``, ``commons-logging.properties`` 중 어디에도 팩토리가 지정되지 않았으면 1.4.0의 ``LogFactory``는 아래 순서로 팩토리를 선택합니다.
 
 . ``log4j-to-slf4j``의 ``SLF4JProvider`` 클래스가 있으면 ``Slf4jLogFactory``
