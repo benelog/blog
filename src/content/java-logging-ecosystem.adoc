@@ -14,8 +14,8 @@ Java 생태계에서 로깅 라이브러리 사이의 관계는 한 번에 이�
 많이 사용되는 라이브러리만 해도 SLF4J, Apache Commons Logging, Logback, Log4j 등 여러 가지이고, 실무 프로젝트에서는 SLF4J와 Logback처럼 둘 이상을 조합해서 사용할 때가 많기 때문입니다.
 
 이 글은 Java 로깅 라이브러리를 파사드와 구현체로 나누어 역할을 설명하고, 라이브러리의 선택 기준을 정리합니다.
-이어서 파사드가 구현체를 찾는 방식이 어떻게 바뀌어 왔는지를 JCL, SLF4J 1.x, SLF4J 2.0, ``System.Logger``, Commons Logging 1.3의 순서로 살펴봅니다.
-Spring Framework가 5.0에서 ``spring-jcl`` 모듈을 만들었다가 7.0에서 없앤 과정도 정리합니다.
+이어서 파사드가 구현체를 찾는 방식이 어떻게 바뀌었는지를 JCL, SLF4J 1.x, SLF4J 2.0, ``System.Logger``, Commons Logging 1.3의 순서로 살펴봅니다.
+Spring Framework가 5.0에서 ``spring-jcl`` 모듈을 만들었다가 7.0에서 없앤 과정도 설명합니다.
 
 == 파사드와 구현체의 역할
 
@@ -174,7 +174,7 @@ JUL은 구현체이면서 API이기도 하므로 출발 열과 도착 열에 모
 |JCL
 |Log4j API
 |Commons Logging 1.3 이상 내장 ``Log4jApiLogFactory``
-|``log4j-api``가 있으면 SLF4J보다 먼저 선택합니다. 따라서 Logback을 사용하면서 ``log4j-to-slf4j`` 없이 ``log4j-api``만 추가하면 JCL 로그가 Logback으로 전달되지 않습니다. 이때는 Log4j API에 내장된 Simple Logger가 ERROR 이상만 콘솔에 출력합니다. ``log4j-to-slf4j``가 함께 있으면 SLF4J로 바로 보냅니다.
+|``log4j-api``가 있으면 ``LogFactory``가 SLF4J보다 Log4j API를 먼저 선택합니다. 따라서 Logback을 사용하면서 ``log4j-to-slf4j`` 없이 ``log4j-api``만 추가하면 JCL 로그가 Logback으로 전달되지 않습니다. 이때는 Log4j API에 내장된 Simple Logger가 ERROR 이상만 콘솔에 출력합니다. ``log4j-to-slf4j``가 함께 있으면 SLF4J로 바로 보냅니다.
 
 |SLF4J
 |Log4j API
@@ -214,7 +214,7 @@ JUL은 구현체이면서 API이기도 하므로 출발 열과 도착 열에 모
 |JUL
 |Log4j API
 |``log4j-jul``
-|JUL이 초기화되기 전에 시스템 프로퍼티로 JUL의 ``LogManager``를 Log4j 2의 것으로 바꿉니다. 애플리케이션 서버처럼 JUL이 먼저 초기화되는 환경에서는 ``Log4jBridgeHandler``를 JUL에 등록합니다.
+|JUL이 초기화되기 전에 시스템 프로퍼티로 JUL의 ``LogManager``를 Log4j 2가 제공하는 클래스로 바꿉니다. 애플리케이션 서버처럼 JUL이 먼저 초기화되는 환경에서는 ``Log4jBridgeHandler``를 JUL에 등록합니다.
 
 |System.Logger
 |SLF4J
@@ -238,13 +238,13 @@ SLF4J 문서는 아래 조합을 함께 사용하지 말라고 경고합니다.
 같은 이유로 ``log4j-to-slf4j``와 ``log4j-slf4j2-impl``, ``log4j-to-jul``과 ``log4j-jul``도 함께 사용하면 안 됩니다.
 위 표에서 출발과 도착이 서로 반대인 연결 모듈은 모두 여기에 해당합니다.
 
-실제로 호출이 반복되는지는 조합에 따라 다릅니다.
+다만 모든 조합에서 호출이 반복되지는 않습니다.
 JDK 25에서 실행해 보면 ``jul-to-slf4j``와 ``slf4j-jdk14`` 조합은 같은 로그를 수백 번 넘게 출력하다가 ``StackOverflowError``로 끝납니다.
 반면 ``jcl-over-slf4j``와 ``slf4j-jcl``, ``log4j-over-slf4j``와 ``slf4j-reload4j``, ``log4j-to-slf4j``와 ``log4j-slf4j2-impl`` 조합은 모듈이 충돌을 감지해 초기화 단계에서 예외를 던집니다.
 
 ``jul-to-slf4j``를 사용할 때는 성능 비용도 고려해야 합니다.
 JUL은 SLF4J 쪽의 레벨 설정을 모르므로, JUL에서 켜져 있는 레벨이면 SLF4J에서 꺼져 있어도 로그 레코드를 만들어 ``SLF4JBridgeHandler``에 전달합니다.
-SLF4J 문서는 이렇게 만들어졌다가 기록되지 않는 로그 호출의 비용이 60배 정도로 늘고, 실제로 기록되는 호출은 20% 정도 느려진다고 설명합니다.
+SLF4J 문서는 이처럼 로그 레코드만 만들고 기록하지 않는 호출의 비용은 60배 정도로 늘고, 실제로 기록하는 호출은 20% 정도 느려진다고 설명합니다.
 측정 환경은 문서에 나와 있지 않으므로 대략적인 규모로만 참고하는 편이 좋습니다.
 Logback을 사용한다면 ``LevelChangePropagator``가 Logback의 레벨 설정을 JUL 로거에 전파하므로, 꺼진 레벨의 로그 호출에서 로그 레코드를 변환하는 비용을 없앨 수 있습니다.
 
@@ -313,7 +313,7 @@ JEP 264는 범용 로깅 인터페이스를 정의하는 것이 목표가 아니
 저는 애플리케이션 코드에서 SLF4J 대신 ``System.Logger``를 사용할 이유는 적다고 생각합니다.
 
 JCL은 Spring Framework처럼 오래된 라이브러리의 내부 로깅에 여전히 사용됩니다.
-Spring Boot 문서는 내부 로깅에 Commons Logging을 사용하되 구현체는 특정하지 않는다고 설명합니다.
+Spring Boot 문서는 Spring Boot가 내부 로깅에 Commons Logging을 사용하되 구현체는 특정하지 않는다고 설명합니다.
 Spring Boot 4.1.1의 ``spring-boot-starter-logging``은 아래 세 의존성으로 구성됩니다.
 
 [source,groovy]
@@ -327,7 +327,8 @@ dependencies {
 ----
 
 Logback을 구현체로 사용하고, Log4j API와 JUL로 들어오는 호출을 SLF4J로 모읍니다.
-Spring 내부의 JCL 호출은 ``log4j-to-slf4j``가 있으므로 Commons Logging 1.3 이상이 SLF4J로 연결합니다.
+Spring 내부의 JCL 호출도 SLF4J로 전달됩니다.
+``log4j-to-slf4j``가 있으면 Commons Logging 1.3 이상이 SLF4J를 선택하기 때문입니다.
 따라서 Spring Boot에서 아무 설정도 하지 않으면 SLF4J와 Logback 조합을 사용합니다.
 
 JUL 호출은 조건이 맞을 때만 SLF4J로 전달됩니다.
@@ -374,7 +375,7 @@ Log4j 2의 성능 페이지도 지금은 Logback과 비교한 수치를 싣지 �
 * ``%M``: 메서드명
 
 이 정보를 얻으려면 로그를 기록할 때마다 스택을 캡처해서 호출한 프레임을 찾아야 합니다.
-예외로 Log4j 2는 Log4j Transform Maven Plugin으로 빌드할 때 위치 정보를 미리 기록해 두는 방법을 제공합니다.
+다만 Log4j 2에는 Log4j Transform Maven Plugin으로 빌드할 때 위치 정보를 미리 기록해 두는 방법이 있습니다.
 Logback 문서는 네 옵션을 설명할 때마다 실행 속도가 중요하면 사용을 피하라고 권합니다.
 아래는 그중 ``%C``의 설명입니다.
 
@@ -382,7 +383,7 @@ Logback 문서는 네 옵션을 설명할 때마다 실행 속도가 중요하�
 ____
 Generating the caller class information is not particularly fast. Thus, its use should be avoided unless execution speed is not an issue.
 
-호출한 클래스의 정보를 생성하는 작업은 그다지 빠르지 않다. 따라서 실행 속도가 문제가 되지 않는 경우가 아니라면 사용을 피해야 한다.
+호출한 클래스의 정보를 생성하는 작업은 그다지 빠르지 않다. 따라서 실행 속도가 중요하다면 사용을 피해야 한다.
 ____
 
 Log4j 2 문서도 같은 이유로 경고합니다.
@@ -395,16 +396,16 @@ This is an expensive operation and should be avoided in performance-sensitive se
 ____
 
 Log4j 2 문서는 위치 정보를 얻는 작업이 비동기 로거와 비동기 appender의 성능에 더 큰 영향을 준다고 설명합니다.
-로그 이벤트를 처리하는 작업 스레드에서는 호출한 스레드의 스택을 볼 수 없으므로, 위치 정보는 이벤트를 Log4j 2의 링 버퍼나 Logback의 큐에 넣기 전에 호출한 스레드에서 미리 캡처해야 합니다.
-그래서 Log4j 2의 비동기 로거는 ``includeLocation``이 기본으로 꺼져 있고, Logback의 ``AsyncAppender``도 ``includeCallerData``가 기본으로 꺼져 있습니다.
+로그 이벤트를 처리하는 작업 스레드에서는 호출한 스레드의 스택을 볼 수 없습니다.
+따라서 위치 정보는 이벤트를 Log4j 2의 링 버퍼나 Logback의 큐에 넣기 전에 호출한 스레드에서 캡처해야 합니다.
+이런 비용 때문에 Log4j 2의 비동기 로거는 ``includeLocation``이 기본으로 꺼져 있고, Logback의 ``AsyncAppender``도 ``includeCallerData``가 기본으로 꺼져 있습니다.
 운영 환경에서는 로거 이름(``%c`` 또는 ``%logger``)으로 위치를 추정하는 편이 좋습니다.
 로거 이름은 로거를 만들 때 확정되므로 추가 비용이 없습니다.
 
 [[jul-filehandler]]
 === JUL의 FileHandler와 크기 기준 로테이션
 
-의존성을 추가하지 않고 JUL만으로 파일에 로그를 기록할 수도 있습니다.
-JUL의 ``FileHandler``는 파일 기록과 크기 기준 로테이션을 지원합니다.
+JUL의 ``FileHandler``를 사용하면 의존성을 추가하지 않고도 로그를 파일에 기록하고 크기 기준으로 로테이션할 수 있습니다.
 아래는 파일 하나에 기록한 양이 1000바이트에 도달하면 새 파일에 기록하기 시작하고, 파일을 3개까지 유지하는 설정입니다.
 
 [source,properties]
@@ -424,7 +425,8 @@ java.util.logging.SimpleFormatter.format = %1$tF %1$tT %4$s %3$s - %5$s%6$s%n
 설정 파일의 위치는 시스템 프로퍼티 ``java.util.logging.config.file``로 지정합니다.
 ``pattern``의 ``%g``는 로테이션할 때 붙는 세대 번호입니다.
 ``formatter``를 지정하지 않으면 ``XMLFormatter``가 사용되어 로그가 XML로 기록됩니다.
-``SimpleFormatter.format``의 ``%6$s``는 예외의 스택 트레이스입니다. 빠뜨리면 예외를 인자로 전달해도 기록되지 않습니다.
+``SimpleFormatter.format``의 ``%6$s``는 예외의 스택 트레이스입니다.
+이 항목을 빠뜨리면 예외를 인자로 전달해도 기록되지 않습니다.
 
 비어 있는 ``logs`` 디렉터리에 이 설정으로 INFO 로그를 100건 기록하면 파일이 3개 생깁니다.
 ``app.0.log``가 현재 기록 중인 파일이고 번호가 클수록 오래된 파일입니다.
@@ -432,7 +434,7 @@ java.util.logging.SimpleFormatter.format = %1$tF %1$tT %4$s %3$s - %5$s%6$s%n
 ``limit``에 도달하면 ``app.0.log``의 내용이 ``app.1.log``로 옮겨지고, ``count``를 넘는 가장 오래된 파일은 지워집니다.
 JDK 25에서 로거 이름과 메시지를 바꿔 가며 실행했을 때 ``app.2.log``는 27번째에서 66번째 사이의 메시지부터 시작했고, 그 앞의 로그는 삭제되었습니다.
 
-Logback, Log4j 2와 비교하면 아래 기능이 없습니다.
+``FileHandler``에는 Logback과 Log4j 2가 제공하는 아래 기능이 없습니다.
 
 * 날짜 기준 로테이션: 크기 기준만 있고, 일별이나 시간별로 파일을 나눌 수 없습니다.
 * 파일 이름의 날짜: ``pattern``에는 세대 번호(``%g``), 충돌을 피하는 고유 번호(``%u``), 임시 디렉터리(``%t``), 홈 디렉터리(``%h``)를 넣을 수 있지만 날짜를 넣는 기호는 없습니다.
@@ -447,8 +449,7 @@ Tomcat은 JUL을 확장한 ``org.apache.juli.FileHandler``를 따로 제공합�
 
 파사드는 실행 시점에 구현체를 찾아야 합니다.
 구현 클래스를 ``new``로 만들어 인터페이스 타입 변수에 대입하는 일반적인 Java 코드와 달리, 파사드는 클래스패스를 탐색해 구현체를 선택합니다.
-이 탐색 방식은 라이브러리와 버전마다 달랐습니다.
-JCL, SLF4J 1.x, SLF4J 2.0, ``System.Logger``, 그리고 최근의 Commons Logging 1.3 순서로 어떻게 바뀌었는지 살펴봅니다.
+이 절에서는 JCL, SLF4J 1.x, SLF4J 2.0, ``System.Logger``, Commons Logging 1.3의 탐색 방식을 차례로 설명합니다.
 마지막으로 Spring Framework의 ``spring-jcl`` 모듈이 5.0에서 추가되었다가 7.0에서 제거된 과정을 정리합니다.
 
 === JCL의 LogFactory 탐색
@@ -466,7 +467,7 @@ JCL의 기술 문서는 컨텍스트 클래스로더를 사용하는 코드에�
 컨텍스트 클래스로더가 설정되지 않은 경우와, 컨테이너가 로깅 클래스를 정의한 클래스로더의 부모도 자식도 아닌 클래스로더를 컨텍스트로 지정한 경우입니다.
 JCL의 사용자 가이드는 클래스로더를 언로드할 때 ``LogFactory.release(ClassLoader)``를 호출하지 않으면 메모리 누수가 생길 수 있다고 설명합니다.
 
-더 큰 제약은 확장 방식에 있습니다.
+더 큰 제약은 확장 방식에 있었습니다.
 JCL 1.2까지 자동 탐지 대상은 Log4j 1.x와 JUL처럼 코드에 미리 지정된 구현체뿐이었습니다.
 다른 구현체를 사용하려면 ``Log`` 인터페이스를 구현한 클래스를 설정 파일이나 시스템 프로퍼티로 지정하거나, ``LogFactory``를 구현한 클래스를 ``META-INF/services``에 등록해야 했습니다.
 Log4j 2의 ``log4j-jcl``은 ``META-INF/services``에 등록하는 방법을 사용했습니다.
@@ -495,7 +496,7 @@ SLF4J 문서는 어느 것이 선택될지는 JVM이 결정하며 실질적으�
 이 라이브러리를 테스트 의존성에 추가하면 Logback과 함께 클래스패스에 포함되어 둘 중 하나가 선택됩니다.
 Spring Boot의 테스트에서 이 라이브러리가 선택되면 ``LoggerFactory.getILoggerFactory()``가 돌려주는 객체는 Logback의 ``LoggerContext``가 아닙니다.
 ``LogbackLoggingSystem``은 이때 예외를 던지므로 ``ApplicationContext``를 초기화하지 못합니다.
-SLF4J 2.0을 사용하는 Spring Boot 4.1.1에서는 1.7용인 lidalia의 slf4j-test가 선택되지 않지만, 같은 검사는 아래와 같이 그대로 있습니다.
+SLF4J 2.0을 사용하는 Spring Boot 4.1.1에서는 1.7용인 lidalia의 slf4j-test가 선택되지 않지만, ``LogbackLoggingSystem``에는 아래와 같은 검사 코드가 여전히 있습니다.
 
 [source,java]
 .LogbackLoggingSystem.java (발췌)
@@ -625,7 +626,7 @@ SLF4J는 2017년 4월의 1.8.0 알파 버전부터 ``ServiceLoader``로 구현�
 구현체는 ``SLF4JServiceProvider`` 인터페이스를 구현하고 ``META-INF/services``에 등록합니다.
 SLF4J는 이런 구현체를 "binding" 대신 "provider"라고 부릅니다.
 
-앞의 예제에 대응시키면 ``SLF4JServiceProvider``가 서비스이고, Logback의 ``LogbackServiceProvider``가 provider입니다.
+앞의 예제와 비교하면 ``SLF4JServiceProvider``가 서비스이고, Logback의 ``LogbackServiceProvider``가 provider입니다.
 ``logback-classic`` 1.5.38의 jar에는 아래 등록 파일이 들어 있습니다.
 
 [source]
@@ -651,7 +652,7 @@ image::img/java-logging-ecosystem/slf4j-binding.png[SLF4J 1.x의 StaticLoggerBin
 테스트 라이브러리도 이 방식에 맞춰 갱신되었습니다.
 lidalia의 slf4j-test는 SLF4J 1.7까지만 지원하고, 포크인 https://github.com/valfirst/slf4j-test[valfirst/slf4j-test]가 ``SLF4JServiceProvider``를 구현해 SLF4J 2.0.x를 지원합니다.
 Spring Boot를 사용하지 않는 테스트에서는 Logback이 클래스패스에 함께 있어도 ``slf4j.provider``로 테스트용 provider를 지정할 수 있습니다.
-그러나 Spring Boot의 ``LoggerContext`` 검사는 그대로이므로, Spring Boot의 로깅 초기화를 유지하면서 구현체를 교체하려면 Logback을 테스트 실행 구성에서 제외해야 합니다.
+그러나 Spring Boot 4.1.1도 선택된 팩토리가 ``LoggerContext``인지 검사하므로, Spring Boot의 로깅 초기화를 유지하면서 구현체를 교체하려면 Logback을 테스트 실행 구성에서 제외해야 합니다.
 시스템 프로퍼티 ``org.springframework.boot.logging.LoggingSystem``을 ``none``으로 지정하면 검사를 피할 수 있지만, Spring Boot의 로깅 설정 기능도 함께 꺼집니다.
 ``ServiceLoader``로 바뀌었다고 해서 구현체 두 개를 함께 사용할 수 있게 된 것은 아닙니다.
 고정된 이름의 클래스 대신 표준 등록 파일을 사용하도록 구현체를 선언하는 방법이 바뀌었을 뿐입니다.
@@ -749,8 +750,7 @@ Spring의 로그를 SLF4J로 보내는 기본적인 방법은 아래처럼 ``spr
 </dependency>
 ----
 
-제외 설정은 ``spring-core`` 한 곳으로 끝나지 않았습니다.
-이 방법을 사용하면 ``commons-logging``에 의존하는 라이브러리가 하나라도 더 있을 때 그 의존성에도 같은 설정을 넣어야 했습니다.
+``commons-logging``에 의존하는 라이브러리가 ``spring-core`` 외에 더 있으면 그 의존성마다 같은 제외 설정을 넣어야 했습니다.
 SLF4J의 FAQ는 이 작업이 번거롭고 실수하기 쉽다며 ``commons-logging``을 ``provided`` 범위로 선언하는 방법과, 내용이 빈 ``commons-logging`` jar로 대체하는 방법도 안내합니다.
 빈 jar는 Spring 4.3의 레퍼런스도 소개했습니다.
 제외 설정을 빠뜨리면 ``org.apache.commons.logging`` 패키지의 클래스를 포함한 jar 두 개가 클래스패스에 함께 있게 되고, 어느 쪽 클래스가 로딩되는지는 클래스패스 순서에 따라 달라집니다.
@@ -802,14 +802,15 @@ Spring Boot도 2.0.0에서 ``spring-boot-starter-logging``의 ``jcl-over-slf4j``
 이때는 JCL 본래의 ``LogFactory``가 사용되므로 ``spring-jcl``의 탐색이 동작하지 않고, 따로 설정하지 않으면 Spring의 로그가 대개 JUL로 전달됩니다.
 ``jcl-over-slf4j``와 ``log4j-jcl``은 ``META-INF/services/org.apache.commons.logging.LogFactory`` 파일을 제공해서 이 상황에서도 JCL 본래의 ``LogFactory``가 두 모듈의 구현을 찾도록 했습니다.
 5.1에서는 같은 파일에 ``LogFactoryService``를 등록해 ``spring-jcl``도 같은 방식으로 동작하게 했습니다(https://github.com/spring-projects/spring-framework/issues/20457[#20457], https://github.com/spring-projects/spring-framework/issues/21127[#21127]).
-다만 두 jar를 함께 두는 구성을 권장한 것은 아닙니다. ``LogFactoryService``는 생성될 때 ``commons-logging.jar``를 클래스패스에서 제거하라는 메시지를 출력합니다.
+다만 두 jar를 함께 두는 구성을 권장한 것은 아닙니다.
+``LogFactoryService``는 생성될 때 ``commons-logging.jar``를 클래스패스에서 제거하라는 메시지를 출력합니다.
 탐색 로직은 ``LogFactory``와 ``LogFactoryService``가 함께 사용하도록 ``LogAdapter``로 옮겼습니다.
 
 5.1.4는 탐색 순서에 분기를 하나 추가했습니다.
 Spring Boot 2.0 이후의 기본 스타터에는 ``log4j-to-slf4j``가 들어 있고, 이 모듈이 ``log4j-api``를 전이 의존성으로 추가합니다.
 ``spring-jcl``은 Log4j 2 API를 가장 먼저 확인하므로, Spring Boot의 기본 구성에서 Spring의 로그는 JCL, Log4j API, SLF4J, Logback의 순서로 전달되었습니다.
 Andy Wilkinson이 https://github.com/spring-projects/spring-framework/issues/22118[#22118]에서 이 경로가 비효율적이라고 지적했고, 5.1.4부터는 ``log4j-to-slf4j``의 ``SLF4JProvider`` 클래스와 SLF4J의 ``LocationAwareLogger``가 모두 있으면 SLF4J로 바로 보냅니다.
-이 분기는 6.2.0까지 그대로 유지되었습니다.
+이 분기는 6.2.0에도 있습니다.
 
 [source,java]
 .spring-jcl 6.2.0의 LogAdapter.java (발췌)
@@ -851,7 +852,7 @@ Commons Logging 1.3.0의 ``LogFactory``가 ``spring-jcl``과 같은 순서로 Lo
 Juergen Hoeller는 Spring이 Commons Logging의 포크를 유지하겠다고 고집하지는 않는다고 답했습니다.
 추가 의존성 없이 Log4j 2와 SLF4J를 지원하고, Log4j 2나 Logback을 클래스패스에 넣기만 하면 설정 없이 동작해야 한다는 것이 Hoeller가 제시한 조건이었습니다.
 
-둘째, 같은 패키지를 포함한 jar가 두 개 있어서 충돌합니다.
+둘째, 두 jar를 함께 사용하면 패키지가 충돌합니다.
 ``spring-jcl``과 ``commons-logging``은 둘 다 ``org.apache.commons.logging`` 패키지를 포함합니다.
 Java 모듈 시스템(JPMS)은 한 패키지를 두 모듈에서 읽는 것을 허용하지 않으므로, 애플리케이션이 모듈 경로에서 두 모듈을 함께 사용하면 오류가 납니다.
 2018년의 https://github.com/spring-projects/spring-framework/issues/21146[#21146]에 아래 오류가 보고되었습니다.
@@ -864,7 +865,7 @@ Error:java: module maven.artifact reads package org.apache.commons.logging from 
 Hoeller는 그 이슈에서 이것이 의도한 설계라고 답했습니다.
 ``spring-jcl``은 ``jcl-over-slf4j``처럼 ``commons-logging``을 대체하는 jar이므로 모듈 경로에는 둘 중 하나만 두어야 한다고 설명했습니다.
 #32459에서도 ``jcl-over-slf4j``나 ``log4j-jcl``을 사용할 때보다 상황이 더 나쁘지는 않다고 답했습니다.
-이에 대해 Karwasz는 ``log4j-jcl``이 ``org.apache.commons.logging`` 패키지를 포함한 적이 없고 ``commons-logging``에 의존했다고 바로잡았습니다.
+Karwasz는 ``log4j-jcl``이 ``org.apache.commons.logging`` 패키지를 포함한 적이 없고 ``commons-logging``에 의존했다고 이 답변을 바로잡았습니다.
 클래스패스에서는 JCL 본래의 ``LogFactory``가 로딩되어도, 다른 팩토리를 지정하지 않았다면 5.1의 ``LogFactoryService``를 거쳐 ``spring-jcl``의 탐색으로 연결됩니다.
 그러나 모듈 경로에서는 Apache HttpClient 4.5처럼 ``commons-logging``에 의존하는 라이브러리를 함께 사용하면 여전히 제외 설정이 필요했습니다.
 Spring이 Apache의 ``commons-logging``에 의존하면 이 문제가 없어집니다.
