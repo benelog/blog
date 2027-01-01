@@ -4,7 +4,7 @@
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="zone1" value="SLF4J 1.x: 정해진 이름의 클래스를 찾는다" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fafafa;strokeColor=#b3b3b3;dashed=1;verticalAlign=top;align=left;fontSize=13;fontStyle=1;spacingLeft=10;spacingTop=6;" vertex="1" parent="1">
+        <mxCell id="zone1" value="SLF4J 1.7까지: 고정된 이름의 클래스를 찾는다" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fafafa;strokeColor=#b3b3b3;dashed=1;verticalAlign=top;align=left;fontSize=13;fontStyle=1;spacingLeft=10;spacingTop=6;" vertex="1" parent="1">
           <mxGeometry x="30" y="30" width="550" height="460" as="geometry" />
         </mxCell>
         <mxCell id="zone2" value="SLF4J 2.0: ServiceLoader로 provider를 찾는다" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fafafa;strokeColor=#b3b3b3;dashed=1;verticalAlign=top;align=left;fontSize=13;fontStyle=1;spacingLeft=10;spacingTop=6;" vertex="1" parent="1">
@@ -28,7 +28,7 @@
         <mxCell id="note1" value="둘 이상 있으면 경고를 내고 그중 하나로 연결. 어느 것인지는 JVM이 정하므로 무작위로 보아야 한다." style="text;html=1;fontSize=11;align=center;verticalAlign=middle;fontColor=#b85450;" vertex="1" parent="1">
           <mxGeometry x="50" y="420" width="510" height="50" as="geometry" />
         </mxCell>
-        <mxCell id="e_lf1_sb" value="getResources(&quot;org/slf4j/impl/StaticLoggerBinder.class&quot;)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="lf1" target="sb">
+        <mxCell id="e_lf1_sb" value="고정된 이름의 클래스를 직접 참조" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="lf1" target="sb">
           <mxGeometry relative="1" as="geometry"><mxPoint as="offset" x="0" y="-12"/></mxGeometry>
         </mxCell>
         <mxCell id="e_p1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;exitX=0.5;exitY=0;entryX=0.2;entryY=1;" edge="1" parent="1" source="p1" target="sb"><mxGeometry relative="1" as="geometry" /></mxCell>
