@@ -12,7 +12,7 @@ import slf4jtest.Settings;
 import slf4jtest.TestLogger;
 import slf4jtest.TestLoggerFactory;
 
-/** 'slf4jtesting의 TestLoggerFactory 주입' 절 */
+/** 'slf4jtesting: DI 전용 라이브러리의 제약' 절. 글에는 코드를 싣지 않고 사용법과 제약을 테스트로 확인한다. */
 class PaymentServiceSlf4jTestingTest {
 
 	@Test

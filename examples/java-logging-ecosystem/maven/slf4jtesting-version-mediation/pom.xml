@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 'slf4jtesting의 TestLoggerFactory 주입' 절: slf4jtesting을 Logback보다 먼저 선언하면 slf4j-api 1.7.32가 선택된다.
+<!-- 'slf4jtesting: DI 전용 라이브러리의 제약' 절: slf4jtesting을 Logback보다 먼저 선언하면 slf4j-api 1.7.32가 선택된다.
      pin-slf4j 프로필은 slf4j-api의 버전을 2.0.x로 직접 지정한다. -->
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"

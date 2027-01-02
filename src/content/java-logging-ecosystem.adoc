@@ -706,7 +706,7 @@ Assert.state(factory instanceof LoggerContext,
 https://github.com/portingle/slf4jtesting[portingle/slf4jtesting]은 이 문제를 피하도록 설계된 라이브러리입니다.
 정적 바인딩을 사용하지 않고 ``ILoggerFactory`` 인스턴스를 생성자로 주입받아 테스트마다 로거를 따로 구성합니다.
 README는 static과 singleton이 테스트 가능한 코드를 방해한다고 밝힙니다.
-``ILoggerFactory``를 주입받는 방식은 <<logger-injection,DI 방식의 로거 주입>>에서, slf4jtesting의 사용법은 <<slf4jtesting,테스트 라이브러리를 소개하는 절>>에서 예제로 설명합니다.
+``ILoggerFactory``를 주입받는 방식은 <<logger-injection,DI 방식의 로거 주입>>에서, slf4jtesting을 지금 사용할 때의 제약은 <<slf4jtesting,테스트 라이브러리를 소개하는 절>>에서 설명합니다.
 
 === SLF4J 2.0의 ServiceLoader 탐색
 
@@ -1188,7 +1188,7 @@ Fowler는 테스트하기 쉬운지를 기준으로는 두 패턴에 차이가 �
 로그를 검증하는 방법도 로거를 얻는 방식에 따라 나뉩니다.
 
 * Service Locator가 반환하는 구현체를 교체: lidalia와 valfirst의 slf4j-test는 SLF4J 구현체로 등록되어 ``LoggerFactory.getLogger()``가 테스트용 로거를 반환하게 합니다. 정적 필드의 로거도 검증할 수 있지만, ``LoggerFactory``가 연결하는 구현체는 프로세스에 하나이므로 Logback 같은 기존 구현체와 함께 사용하기 어렵습니다.
-* DI로 테스트용 팩토리를 전달: slf4jtesting이 이 방식을 전제로 설계되었고, valfirst/slf4j-test도 이렇게 사용할 수 있습니다. 테스트마다 로그가 분리되지만, 테스트할 클래스가 로거나 팩토리를 주입받아야 합니다.
+* DI로 테스트용 팩토리를 전달: valfirst/slf4j-test의 팩토리나 Logback의 ``LoggerContext``를 전달합니다. slf4jtesting은 이 방식만 지원합니다. 테스트마다 로그가 분리되지만, 테스트할 클래스가 로거나 팩토리를 주입받아야 합니다.
 * 구현체는 그대로 두고 로그를 수집하는 appender나 핸들러를 추가: LogUnit, LogCaptor와 구현체별 ``ListAppender``가 이 방식입니다. 정적 필드의 로거도 검증할 수 있지만, 여러 테스트가 같은 로거를 공유하므로 병렬로 실행하면 로그가 섞일 수 있습니다.
 
 아래 표는 이어서 소개할 라이브러리를 정리한 것입니다.
@@ -1196,11 +1196,6 @@ Fowler는 테스트하기 쉬운지를 기준으로는 두 패턴에 차이가 �
 [cols="2,1,3,3", options="header"]
 |===
 ^|라이브러리 ^|버전 ^|수집 대상 ^|방식
-
-|https://github.com/portingle/slf4jtesting[slf4jtesting]
-|1.2.0
-|SLF4J(fluent API 제외)
-|DI
 
 |https://github.com/valfirst/slf4j-test[valfirst/slf4j-test]
 |3.0.3
@@ -1221,47 +1216,28 @@ Fowler는 테스트하기 쉬운지를 기준으로는 두 패턴에 차이가 �
 |2.26.1
 |Log4j 2
 |수집기 추가
+
+|https://github.com/portingle/slf4jtesting[slf4jtesting]
+|1.2.0
+|SLF4J(fluent API 제외)
+|DI
 |===
 
 === SLF4J
 
-[[slf4jtesting]]
-==== slf4jtesting: DI 전용 ILoggerFactory 구현체
+저는 테스트할 코드의 구성에 따라 아래와 같이 선택하는 편이 좋다고 생각합니다.
 
-https://github.com/portingle/slf4jtesting[portingle/slf4jtesting]의 ``TestLoggerFactory``는 기록된 로그를 메모리에 저장하는 ``ILoggerFactory`` 구현체입니다.
-<<logger-injection,DI 방식의 로거 주입>>에서 만든 ``PaymentService``처럼 ``ILoggerFactory``를 생성자로 받는 클래스를 테스트할 때 사용합니다.
-아래 예제는 slf4jtesting 1.2.0을 사용합니다.
-
-[source,java]
-.PaymentServiceTest.java (발췌)
-----
-TestLoggerFactory loggerFactory = Settings.instance()
-		.enable(LogLevel.InfoLevel)
-		.buildLogging();
-
-PaymentService paymentService = new PaymentService(loggerFactory);
-paymentService.approve(1L);
-
-TestLogger logger = loggerFactory.getLogger(PaymentService.class);
-assertThat(logger.matches(LogLevel.InfoLevel, "결제 승인: 1")).isTrue();
-----
-
-기본 설정에서는 ERROR 레벨만 기록되므로 ``enable()``로 INFO 레벨을 추가했습니다.
-``matches()``의 두 번째 인자는 정규식이며, 메시지 전체가 일치해야 ``true``를 반환합니다.
-
-DI 절에서 ``LoggerContext``로 만든 테스트와 비교하면 appender와 MDC 어댑터를 설정하는 코드가 없습니다.
-slf4jtesting은 SLF4J의 provider를 등록하지 않으므로 Logback과 함께 클래스패스에 두어도 ``LoggerFactory``가 선택하는 구현체는 바뀌지 않습니다.
-
-다만 1.2.0은 2021년에 SLF4J 1.7.32를 기준으로 빌드된 버전이어서 SLF4J 2.0과 함께 사용할 때는 두 가지를 확인해야 합니다.
-
-* fluent API: ``logger.atInfo()``가 ``null``을 반환하므로 이어서 메서드를 호출하면 ``NullPointerException``이 발생합니다. 테스트할 코드가 ``logger.info()`` 같은 기존 메서드만 호출할 때 사용할 수 있습니다.
-* ``slf4j-api``의 버전: Maven에서는 의존성 선언 순서에 따라 slf4jtesting의 전이 의존성인 1.7.32가 선택되기도 합니다. ``slf4j-api``의 버전을 2.0.x로 직접 지정하면 됩니다.
+* 테스트에서 Logback을 사용하지 않거나 제외할 수 있을 때: valfirst/slf4j-test
+* Logback을 그대로 두고 로거를 주입받는 코드를 검증할 때: <<logger-injection,DI 방식의 로거 주입>>에서 사용한 ``LoggerContext``와 ``ListAppender``
+* Logback을 그대로 두고 정적 로거를 사용하는 코드를 검증할 때: LogUnit이나 LogCaptor
 
 [[valfirst-slf4j-test]]
 ==== valfirst/slf4j-test: SLF4J 2.0용 테스트 구현체
 
-SLF4J 2.0의 fluent API까지 검증해야 한다면 https://github.com/valfirst/slf4j-test[valfirst/slf4j-test]를 사용할 수 있습니다.
-이 라이브러리의 ``TestLoggerFactory``도 ``ILoggerFactory``를 구현하고 public 생성자가 있으므로 같은 ``PaymentService``에 전달할 수 있습니다.
+https://github.com/valfirst/slf4j-test[valfirst/slf4j-test]는 기록된 로그를 메모리에 저장하는 SLF4J 구현체입니다.
+SLF4J 2.0의 fluent API를 지원하고, 정적 로거와 주입받은 로거를 모두 검증할 수 있습니다.
+``TestLoggerFactory``는 ``ILoggerFactory``를 구현하고 public 생성자가 있으므로 <<logger-injection,DI 방식의 로거 주입>>에서 만든 ``PaymentService``에 그대로 전달할 수 있습니다.
+아래 예제는 3.0.3을 사용합니다.
 
 [source,java]
 .PaymentServiceTest.java (발췌)
@@ -1330,6 +1306,16 @@ LogCaptor는 Logback을 구현체로 사용하며, ``log4j-to-slf4j``와 ``jul-t
 
 Spring Boot를 사용한다면 ``spring-boot-test``의 https://docs.spring.io/spring-boot/reference/testing/test-utilities.html[OutputCaptureExtension]으로 콘솔 출력을 문자열로 확인할 수도 있습니다.
 로깅 라이브러리와 무관하게 동작하지만, 로그 레벨이나 로거 이름은 출력된 문자열에서 찾아야 합니다.
+
+[[slf4jtesting]]
+==== slf4jtesting: DI 전용 라이브러리의 제약
+
+https://github.com/portingle/slf4jtesting[portingle/slf4jtesting]은 ``ILoggerFactory``를 주입받는 코드만 검증하도록 설계된 라이브러리입니다.
+SLF4J provider로 등록되지 않아 Logback과 충돌하지 않는다는 장점이 있지만, 새로 도입하는 것은 권하지 않습니다.
+최신 버전인 1.2.0이 2021년에 SLF4J 1.7.32를 기준으로 빌드되어 SLF4J 2.0의 fluent API를 지원하지 않기 때문입니다.
+``logger.atInfo()``가 ``null``을 반환하므로 이어서 메서드를 호출하면 ``NullPointerException``이 발생합니다.
+Maven에서는 의존성 선언 순서에 따라 전이 의존성인 ``slf4j-api`` 1.7.32가 선택되기도 합니다.
+Logback을 이미 사용하고 있다면 의존성을 추가하지 않고 ``LoggerContext``와 ``ListAppender``로 같은 검증을 할 수 있습니다.
 
 === Log4j 2
 
@@ -1488,7 +1474,7 @@ Commons Logging 1.4.0으로 실행했을 때 앞의 LogCaptor 예제가 수정 �
 ** https://wikibook.co.kr/spring-batch-with-ai/[《AI 에이전트와 스프링 배치를 활용한 배치 엔지니어링》]: 3장 '스프링 부트를 이용한 CLI 애플리케이션', 12장 '이벤트 리스너', 15장 '잡 실행 모니터링'
 ** https://github.com/Mahoney/slf4j-test[lidalia slf4j-test]: SLF4J 1.7까지
 ** https://github.com/valfirst/slf4j-test[valfirst/slf4j-test]: SLF4J 2.0.x 지원 포크
-** https://github.com/portingle/slf4jtesting[portingle/slf4jtesting]: ``ILoggerFactory`` 주입 방식
+** https://github.com/portingle/slf4jtesting[portingle/slf4jtesting]: ``ILoggerFactory`` 주입 방식, SLF4J 1.7 기준
 ** https://valfirst.github.io/slf4j-test/usage.html[SLF4J Test Usage]: 스레드별 로그 저장
 ** https://github.com/netmikey/logunit[LogUnit]: Logback, Log4j 2, JUL의 로그 수집
 ** https://github.com/Hakky54/log-captor[LogCaptor]: Logback으로 로그 수집

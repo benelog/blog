@@ -77,7 +77,7 @@ https://blog.benelog.net/java-logging-ecosystem.html[Java 로깅 라이브러리
 |link:logger-injection/src/test/java/net/benelog/payment/[logger-injection의 테스트], link:classpath-scenarios/src/test/java/net/benelog/logging/SpringTest.java[SpringTest]: `destroyMethod`를 비우지 않았을 때의 Log4j 2
 
 |로그를 검증하는 테스트 라이브러리: SLF4J
-|link:logger-injection/src/test/java/net/benelog/payment/PaymentServiceSlf4jTestingTest.java[PaymentServiceSlf4jTestingTest], link:log-testing/slf4j-test/src/test/java/net/benelog/payment/PaymentServiceTest.java[PaymentServiceTest](valfirst/slf4j-test), link:log-testing/logback/src/test/java/net/benelog/payment/[log-testing/logback의 테스트], link:classpath-scenarios/src/test/java/net/benelog/logging/Slf4jProviderTest.java[Slf4jProviderTest]: slf4j-test와 Logback의 충돌
+|link:log-testing/slf4j-test/src/test/java/net/benelog/payment/PaymentServiceTest.java[PaymentServiceTest](valfirst/slf4j-test), link:log-testing/logback/src/test/java/net/benelog/payment/[log-testing/logback의 테스트], link:classpath-scenarios/src/test/java/net/benelog/logging/Slf4jProviderTest.java[Slf4jProviderTest]: slf4j-test와 Logback의 충돌, link:logger-injection/src/test/java/net/benelog/payment/PaymentServiceSlf4jTestingTest.java[PaymentServiceSlf4jTestingTest]: slf4jtesting의 제약
 
 |로그를 검증하는 테스트 라이브러리: Log4j 2, JUL, JCL
 |link:log-testing/log4j2/src/test/java/net/benelog/payment/[log-testing/log4j2], link:log-testing/jul/src/test/java/net/benelog/payment/[log-testing/jul], link:log-testing/jcl/src/test/java/net/benelog/payment/[log-testing/jcl]의 테스트
