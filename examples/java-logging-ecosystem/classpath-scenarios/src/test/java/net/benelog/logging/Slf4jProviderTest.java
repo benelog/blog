@@ -3,14 +3,19 @@ package net.benelog.logging;
 import static net.benelog.logging.Scenario.SLF4J;
 import static org.assertj.core.api.Assertions.assertThat;
 
+import java.io.File;
 import java.io.IOException;
 import java.lang.module.ModuleDescriptor;
 import java.lang.module.ModuleFinder;
 import java.nio.file.Path;
+import java.util.Arrays;
 import java.util.jar.JarFile;
+import java.util.stream.Collectors;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 import net.benelog.logging.fork.ForkedJvm;
 
@@ -94,21 +99,55 @@ class Slf4jProviderTest {
 		assertThat(result.stdout()).contains("selected=ch.qos.logback.classic.LoggerContext");
 	}
 
-	@Test
-	@DisplayName("slf4j-test의 로거는 Logback이 선택되면 MDC 어댑터가 맞지 않아 ClassCastException을 던진다")
-	void slf4jTestWithLogback() {
-		String main = Scenario.PACKAGE + "slf4j.InjectedTestLoggerMain";
-		String[] logbackFirst = {"slf4j-api", "logback-classic", "logback-core", "valfirst-slf4j-test"};
+	private static final String INJECTED_TEST_LOGGER = Scenario.PACKAGE + "slf4j.InjectedTestLoggerMain";
 
-		var conflict = Scenario.run(main, logbackFirst);
+	@ParameterizedTest(name = "{1}이 선택되었을 때")
+	@CsvSource({
+			"logback-classic logback-core, LogbackMDCAdapter",
+			"log4j-slf4j2-impl log4j-api log4j-core, Log4jMDCAdapter"})
+	@DisplayName("slf4j-test의 로거는 다른 구현체가 선택되면 MDC 어댑터가 맞지 않아 ClassCastException을 던진다")
+	void slf4jTestWithOtherProvider(String provider, String mdcAdapter) {
+		var conflict = Scenario.main(INJECTED_TEST_LOGGER, "slf4j-api")
+				.classpath(provider.split(" ")).classpath("valfirst-slf4j-test").run();
 		assertThat(conflict.exitCode()).isNotZero();
-		assertThat(conflict.stderr()).contains("ClassCastException", "LogbackMDCAdapter");
+		assertThat(conflict.stderr()).contains("ClassCastException", mdcAdapter);
 
-		var explicit = Scenario.main(main, logbackFirst)
+		var explicit = Scenario.main(INJECTED_TEST_LOGGER, "slf4j-api")
+				.classpath(provider.split(" ")).classpath("valfirst-slf4j-test")
 				.jvmArgs("-Dslf4j.provider=com.github.valfirst.slf4jtest.TestSLF4JServiceProvider").run();
 		assertThat(explicit.stdout()).contains("events=1");
+	}
 
-		var withoutLogback = Scenario.run(main, "slf4j-api", "valfirst-slf4j-test");
-		assertThat(withoutLogback.stdout()).contains("events=1");
+	@Test
+	@DisplayName("slf4j-test만 있으면 직접 만든 TestLoggerFactory가 정상으로 동작한다")
+	void slf4jTestOnly() {
+		var result = Scenario.run(INJECTED_TEST_LOGGER, "slf4j-api", "valfirst-slf4j-test");
+
+		assertThat(result.stdout()).contains("events=1");
+	}
+
+	@Test
+	@DisplayName("구현체는 LoggerFactory를 로딩한 클래스로더마다 하나씩 선택된다")
+	void providerPerClassLoader() {
+		var result = Scenario.main(Scenario.PACKAGE + "slf4j.TwoClassLoadersMain")
+				.args(paths("slf4j-api", "logback-classic", "logback-core"), paths("slf4j-api", "valfirst-slf4j-test"))
+				.run();
+
+		assertThat(result.stdout().lines()).containsExactly(
+				"selected=ch.qos.logback.classic.LoggerContext",
+				"selected=com.github.valfirst.slf4jtest.TestLoggerFactory");
+	}
+
+	private static String paths(String... names) {
+		return Arrays.stream(names).map(ForkedJvm::pathOf).collect(Collectors.joining(File.pathSeparator));
+	}
+
+	@Test
+	@DisplayName("logback-test.xml이 있으면 logback.xml보다 먼저 사용한다")
+	void logbackTestXmlFirst() {
+		var result = Scenario.main(SLF4J, "slf4j-api", "logback-classic", "logback-core")
+				.directory(Path.of("src/scenarios/logback-test")).run();
+
+		assertThat(result.stdout()).contains("LOGBACK-TEST INFO");
 	}
 }

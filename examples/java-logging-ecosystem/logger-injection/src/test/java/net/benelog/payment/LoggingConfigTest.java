@@ -2,9 +2,14 @@ package net.benelog.payment;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import java.io.ByteArrayInputStream;
+import java.nio.charset.StandardCharsets;
+
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.slf4j.ILoggerFactory;
 import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
@@ -12,9 +17,13 @@ import org.springframework.context.annotation.AnnotationConfigApplicationContext
 
 import ch.qos.logback.classic.Logger;
 import ch.qos.logback.classic.LoggerContext;
+import ch.qos.logback.classic.joran.JoranConfigurator;
 import ch.qos.logback.classic.spi.ILoggingEvent;
+import ch.qos.logback.classic.util.LogbackMDCAdapter;
 import ch.qos.logback.core.Appender;
+import ch.qos.logback.core.joran.spi.JoranException;
 import ch.qos.logback.core.read.ListAppender;
+import ch.qos.logback.core.status.StatusUtil;
 
 /** ILoggerFactory를 Spring Bean으로 등록하는 두 예제 */
 class LoggingConfigTest {
@@ -68,6 +77,30 @@ class LoggingConfigTest {
 		}
 
 		assertThat(console.isStarted()).isFalse();
+	}
+
+	@ParameterizedTest(name = "encoder가 {0}")
+	@CsvSource(quoteCharacter = '`', value = {
+			"없으면 오류가 기록된다, ``, false",
+			"있으면 오류가 없다, <encoder><pattern>%msg%n</pattern></encoder>, true"})
+	@DisplayName("직접 설정한 LoggerContext의 설정 오류는 예외 없이 StatusManager에만 기록된다")
+	void configurationError(String description, String encoder, boolean errorFree) throws JoranException {
+		String xml = """
+				<configuration>
+					<appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">%s</appender>
+					<root level="INFO"><appender-ref ref="CONSOLE"/></root>
+				</configuration>
+				""".formatted(encoder);
+		LoggerContext context = new LoggerContext();
+		context.setMDCAdapter(new LogbackMDCAdapter());
+		JoranConfigurator configurator = new JoranConfigurator();
+		configurator.setContext(context);
+
+		configurator.doConfigure(new ByteArrayInputStream(xml.getBytes(StandardCharsets.UTF_8)));
+
+		assertThat(new StatusUtil(context).isErrorFree(0)).isEqualTo(errorFree);
+		assertThat(consoleAppender(context).isStarted()).isEqualTo(errorFree);
+		context.stop();
 	}
 
 	private static Appender<ILoggingEvent> consoleAppender(LoggerContext context) {

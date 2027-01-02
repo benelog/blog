@@ -38,6 +38,16 @@ class SpringTest {
 	}
 
 	@Test
+	@DisplayName("slf4j.provider로 slf4j-test를 지정해도 LogbackLoggingSystem의 검사를 통과하지 못한다")
+	void explicitProvider() {
+		var result = Scenario.main(BOOT, "spring-boot-app", "valfirst-slf4j-test")
+				.jvmArgs("-Dslf4j.provider=com.github.valfirst.slf4jtest.TestSLF4JServiceProvider").run();
+
+		assertThat(result.exitCode()).isNotZero();
+		assertThat(result.output()).contains("LoggerFactory is not a Logback LoggerContext");
+	}
+
+	@Test
 	@DisplayName("LoggingSystem을 none으로 지정하면 검사를 피한다")
 	void loggingSystemNone() {
 		var result = Scenario.main(BOOT, "valfirst-slf4j-test", "spring-boot-app")

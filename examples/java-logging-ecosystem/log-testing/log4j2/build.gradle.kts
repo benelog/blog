@@ -1,4 +1,5 @@
 dependencies {
+	testImplementation(libs.spring.boot.test)
 	implementation(libs.log4j.api)
 	runtimeOnly(libs.log4j.core)
 	testImplementation(libs.log4j.core.test)
