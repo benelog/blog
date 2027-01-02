@@ -9,7 +9,7 @@
 :jbake-og: {"image": "img/java-logging-ecosystem/og-java-logging-ecosystem.png"}
 :idprefix:
 :toc:
-:toclevels: 3
+:toclevels: 2
 
 Java 생태계에서 로깅 라이브러리 사이의 관계는 한 번에 이해하기 어렵습니다.
 많이 사용되는 라이브러리만 해도 SLF4J, Apache Commons Logging, Logback, Log4j 등 여러 가지이고, 실무 프로젝트에서는 SLF4J와 Logback처럼 둘 이상을 조합해서 사용할 때가 많기 때문입니다.
