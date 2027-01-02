@@ -1,0 +1,10 @@
+<Configuration status="WARN">
+	<Appenders>
+		<List name="List"/>
+	</Appenders>
+	<Loggers>
+		<Root level="INFO">
+			<AppenderRef ref="List"/>
+		</Root>
+	</Loggers>
+</Configuration>

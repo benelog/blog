@@ -1,0 +1,116 @@
+= Java 로깅 라이브러리 생태계 예제
+
+https://blog.benelog.net/java-logging-ecosystem.html[Java 로깅 라이브러리 생태계] 글에 나오는 예제 코드와, 글에서 설명한 실행 결과를 재현하는 테스트입니다.
+글을 업데이트할 때 버전을 바꾸고 테스트를 다시 실행해 설명이 여전히 맞는지 확인하는 용도로도 사용합니다.
+
+== 실행 환경
+
+* JDK 25
+* Gradle 9.3.1 (Gradle Wrapper 포함)
+
+[source,bash]
+----
+./gradlew test --parallel
+./gradlew :classpath-scenarios:test --tests '*CircularBridgeTest'
+----
+
+== 구성
+
+[cols="1,3"]
+|===
+|모듈 |내용
+
+|link:service-loader/[service-loader]
+|`ServiceLoader` 예제. 서비스, provider, 호출하는 코드를 따로 컴파일하고 provider가 있을 때와 없을 때를 실행합니다.
+
+|link:classpath-scenarios/[classpath-scenarios]
+|jar의 조합과 순서에 따라 결과가 달라지는 예제. 테스트마다 클래스패스를 지정해 별도 JVM을 실행합니다.
+
+|link:logger-injection/[logger-injection]
+|DI 방식의 로거 주입 예제와 테스트. 글에서는 설정 클래스의 이름이 모두 `LoggingConfig`이지만, 한 패키지에 두기 위해 `DefaultContextLoggingConfig`와 `OwnContextLoggingConfig`로 나누었습니다.
+
+|link:log-testing/[log-testing]
+|로그를 검증하는 테스트 라이브러리 예제. 함께 사용할 수 없는 구현체가 있어서 `slf4j-test`, `logback`, `log4j2`, `jul`, `jcl` 모듈로 나누었습니다.
+
+|link:forked-jvm/[forked-jvm]
+|클래스패스를 지정해 별도 JVM을 실행하는 테스트 도구
+
+|link:maven/[maven]
+|Maven 의존성 설정 예제. Gradle 빌드에 포함되지 않으므로 아래 명령으로 따로 확인합니다.
+|===
+
+== 글의 절과 테스트
+
+[cols="2,3"]
+|===
+|글의 절 |테스트
+
+|파사드와 구현체의 역할, 라이브러리 조합과 연결 모듈
+|link:classpath-scenarios/src/test/java/net/benelog/logging/FacadeImplementationTest.java[FacadeImplementationTest]
+
+.2+|파사드 호출을 다른 파사드로 전달하는 연결 모듈
+|link:classpath-scenarios/src/test/java/net/benelog/logging/FacadeBridgeTest.java[FacadeBridgeTest]
+|link:classpath-scenarios/src/test/java/net/benelog/logging/CircularBridgeTest.java[CircularBridgeTest]: 순환 호출
+
+|파사드 선택: SLF4J, Log4j API, JCL, System.Logger
+|link:classpath-scenarios/src/test/java/net/benelog/logging/SpringTest.java[SpringTest]: Spring Boot 기본 스타터의 로그 전달 경로
+
+|JUL의 FileHandler와 크기 기준 로테이션
+|link:classpath-scenarios/src/test/java/net/benelog/logging/JulFileHandlerTest.java[JulFileHandlerTest]
+
+|Java 표준 API ServiceLoader의 동작 방식
+|link:service-loader/src/test/java/example/ServiceLoaderTest.java[ServiceLoaderTest]
+
+|SLF4J 1.7까지의 StaticLoggerBinder
+|link:classpath-scenarios/src/test/java/net/benelog/logging/StaticLoggerBinderTest.java[StaticLoggerBinderTest]
+
+|SLF4J 2.0의 ServiceLoader 탐색
+|link:classpath-scenarios/src/test/java/net/benelog/logging/Slf4jProviderTest.java[Slf4jProviderTest], link:classpath-scenarios/src/test/java/net/benelog/logging/SpringTest.java[SpringTest]: Logback이 아닌 provider가 선택되었을 때
+
+|System.Logger의 LoggerFinder 탐색
+|link:classpath-scenarios/src/test/java/net/benelog/logging/LoggerFinderTest.java[LoggerFinderTest]
+
+|JCL의 LogFactory 탐색, Commons Logging 1.3의 지원, spring-jcl 모듈의 도입과 제거
+|link:classpath-scenarios/src/test/java/net/benelog/logging/CommonsLoggingDiscoveryTest.java[CommonsLoggingDiscoveryTest]
+
+|DI 방식의 로거 주입
+|link:logger-injection/src/test/java/net/benelog/payment/[logger-injection의 테스트], link:classpath-scenarios/src/test/java/net/benelog/logging/SpringTest.java[SpringTest]: `destroyMethod`를 비우지 않았을 때의 Log4j 2
+
+|로그를 검증하는 테스트 라이브러리: SLF4J
+|link:logger-injection/src/test/java/net/benelog/payment/PaymentServiceSlf4jTestingTest.java[PaymentServiceSlf4jTestingTest], link:log-testing/slf4j-test/src/test/java/net/benelog/payment/PaymentServiceTest.java[PaymentServiceTest](valfirst/slf4j-test), link:log-testing/logback/src/test/java/net/benelog/payment/[log-testing/logback의 테스트], link:classpath-scenarios/src/test/java/net/benelog/logging/Slf4jProviderTest.java[Slf4jProviderTest]: slf4j-test와 Logback의 충돌
+
+|로그를 검증하는 테스트 라이브러리: Log4j 2, JUL, JCL
+|link:log-testing/log4j2/src/test/java/net/benelog/payment/[log-testing/log4j2], link:log-testing/jul/src/test/java/net/benelog/payment/[log-testing/jul], link:log-testing/jcl/src/test/java/net/benelog/payment/[log-testing/jcl]의 테스트
+|===
+
+아래 명령은 Maven 예제의 의존성 트리를 출력합니다.
+
+[source,bash]
+----
+# commons-logging이 없고 jcl-over-slf4j가 있다.
+mvn -f maven/spring43-commons-logging-exclusion/pom.xml dependency:tree
+
+# slf4j-api 1.7.32가 선택된다. -Ppin-slf4j를 추가하면 2.0.20이 선택된다.
+mvn -f maven/slf4jtesting-version-mediation/pom.xml dependency:tree
+----
+
+== 글을 업데이트할 때
+
+. link:gradle/libs.versions.toml[gradle/libs.versions.toml]에서 버전을 바꿉니다. `maven/` 아래의 버전은 각 `pom.xml`에서 바꿉니다.
+. `./gradlew test --parallel`을 실행합니다.
+. 실패한 테스트의 이름과 `@DisplayName`으로 글에서 고칠 설명을 찾습니다.
+
+`spring-jcl513`, `spring-core709`처럼 이름에 버전이 들어 있는 항목은 특정 버전의 동작을 확인하는 용도이므로 바꾸지 않습니다.
+
+새 조합을 추가할 때는 `libs.versions.toml`의 `[libraries]`에 라이브러리를 등록하고, 테스트에서 그 이름을 나열합니다.
+`classpath-scenarios`는 전이 의존성을 추가하지 않으므로 필요한 jar를 모두 나열해야 합니다.
+
+[source,java]
+----
+var result = Scenario.run(Scenario.SLF4J, "slf4j-api", "logback-classic", "logback-core");
+----
+
+== 테스트에 포함하지 않은 내용
+
+* 로깅 성능과 위치 정보 옵션의 비용: 글에서도 직접 측정하지 않고 각 라이브러리의 문서를 인용했습니다.
+* 버전별 릴리스 날짜, 이슈의 논의, 소스 인용: link:../../fact-checks/[fact-checks]의 검증 기록에 있습니다.

@@ -84,6 +84,9 @@ a|
 
 |link:examples/java-external-process/[java-external-process]
 |https://blog.benelog.net/java-external-process.html[Java에서 외부 프로세스를 실행할 때: JDK 25와 Linux 6.x 기준]
+
+|link:examples/java-logging-ecosystem/[java-logging-ecosystem]
+|https://blog.benelog.net/java-logging-ecosystem.html[Java 로깅 라이브러리 생태계]
 |===
 
 === 별도 저장소로 유지하는 예제

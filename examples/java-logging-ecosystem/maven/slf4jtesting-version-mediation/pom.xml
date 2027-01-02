@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 'slf4jtesting의 TestLoggerFactory 주입' 절: slf4jtesting을 Logback보다 먼저 선언하면 slf4j-api 1.7.32가 선택된다.
+     pin-slf4j 프로필은 slf4j-api의 버전을 2.0.x로 직접 지정한다. -->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>net.benelog.logging</groupId>
+    <artifactId>slf4jtesting-version-mediation</artifactId>
+    <version>1.0</version>
+    <packaging>pom</packaging>
+
+    <dependencies>
+        <dependency>
+            <groupId>com.portingle</groupId>
+            <artifactId>slf4jtesting</artifactId>
+            <version>1.2.0</version>
+        </dependency>
+        <dependency>
+            <groupId>ch.qos.logback</groupId>
+            <artifactId>logback-classic</artifactId>
+            <version>1.5.38</version>
+        </dependency>
+    </dependencies>
+
+    <profiles>
+        <profile>
+            <id>pin-slf4j</id>
+            <dependencyManagement>
+                <dependencies>
+                    <dependency>
+                        <groupId>org.slf4j</groupId>
+                        <artifactId>slf4j-api</artifactId>
+                        <version>2.0.20</version>
+                    </dependency>
+                </dependencies>
+            </dependencyManagement>
+        </profile>
+    </profiles>
+</project>

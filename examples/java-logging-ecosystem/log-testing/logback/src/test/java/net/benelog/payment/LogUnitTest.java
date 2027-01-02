@@ -1,0 +1,27 @@
+package net.benelog.payment;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.RegisterExtension;
+import org.slf4j.event.LoggingEvent;
+
+import io.github.netmikey.logunit.api.LogCapturer;
+
+/** logunit-logback으로 Logback의 로그를 수집하는 예제 */
+class LogUnitTest {
+
+	@RegisterExtension
+	LogCapturer logs = LogCapturer.create().captureForType(PaymentService.class);
+
+	@Test
+	@DisplayName("정적 필드의 로거로 기록한 로그를 확인한다")
+	void approve() {
+		new PaymentService().approve("1");
+
+		assertThat(logs.getEvents())
+				.extracting(LoggingEvent::getMessage)
+				.containsExactly("결제 승인: 1");
+	}
+}
