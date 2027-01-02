@@ -5,7 +5,7 @@
 :jbake-last_updated: 2027-01-02
 :jbake-status: published
 :jbake-tags: java, logging, spring
-:description: JCL, SLF4J, System.Logger 같은 Java 로깅 파사드와 Log4j, Logback 같은 구현체의 역할을 구분하고 선택 기준을 정리합니다. SLF4J 2.0의 ServiceLoader, spring-jcl 제거 등 구현체를 찾는 방식의 변천과 DI로 로거를 주입받는 방법, slf4j-test, LogUnit, LogCaptor로 로그를 검증하는 방법도 살펴봅니다.
+:description: JCL, SLF4J, System.Logger 같은 Java 로깅 파사드와 Log4j, Logback 같은 구현체의 역할을 구분하고 선택 기준을 정리합니다. ServiceLoader 도입, spring-jcl 제거 등 구현체를 찾는 방식의 변천과 DI로 로거를 주입받는 방법, slf4j-test, LogCaptor 등으로 로그를 검증하는 방법도 살펴봅니다.
 :jbake-og: {"image": "img/java-logging-ecosystem/og-java-logging-ecosystem.png"}
 :idprefix:
 :toc:
