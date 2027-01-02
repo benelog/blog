@@ -6,7 +6,7 @@
 - 범위: `19afaa4` 이후 추가하거나 바꾼 내용. DI 방식의 로거 주입(1033~1142행), 로그를 검증하는 테스트 라이브러리(1144~1406행), Service Locator 설명(486행, 1036행, 1171~1192행), 정리의 마지막 항목(1417행)을 봤다. 그 밖의 절은 다시 검증하지 않았다.
 - 방법: Codex 적대적 리뷰(8건)와 Claude의 독립 재검증을 합친 뒤 Claude가 1차 출처와 JDK 25 실행으로 확인했다. Codex의 지적 8건은 모두 실행이나 원문으로 재현했다.
 - 결과: **우선 수정할 사항 6건, 표현을 보완할 사항 7건.** 예제 코드와 Fowler 인용, 선택 기준의 큰 방향은 맞는다. 라이브러리를 함께 사용할 때의 조건과 부작용이 빠졌거나 잘못 서술된 곳이 주된 문제다.
-- 반영 상태: **미반영.**
+- 반영 상태: **본문 반영 완료.** 아래 13개 항목을 모두 반영했고, 본문 수정은 이 기록의 갱신과 같은 커밋(제목 "Java 로깅 글에 사실 검증 결과 반영")에 들어 있다. 재현 테스트는 바로 앞 커밋에서 `examples/java-logging-ecosystem`에 추가했다.
 - 아래 행 번호는 위 커밋 기준이다.
 
 ## 우선 수정할 사항
@@ -30,6 +30,8 @@ Log4j 2의 `Console` appender와 JUL의 `ConsoleHandler`는 초기화할 때의 
 
 근거: [OutputCaptureExtension Javadoc](https://docs.spring.io/spring-boot/4.1/api/java/org/springframework/boot/test/system/OutputCaptureExtension.html). 실행 확인. JUL의 설정을 다시 읽는 방법은 Javadoc 대조 판정이다.
 
+반영 완료. 재현 테스트: `log-testing/log4j2`의 `OutputCaptureFollowTest`와 `OutputCaptureNoFollowTest`, `log-testing/jul`의 `OutputCaptureWithResetTest`와 `OutputCaptureWithoutResetTest`. JUL의 설정을 다시 읽는 방법도 실행으로 확인했다.
+
 ### 2. valfirst/slf4j-test는 Log4j 2와도 충돌함 (Claude)
 
 **위치: 본문 1230행, 1261행.** 1230행은 "테스트에서 Logback을 사용하지 않거나 제외할 수 있을 때" 이 라이브러리를 선택하라고 하고, 1261행은 Logback과의 충돌만 설명한다.
@@ -44,6 +46,8 @@ Log4j 2의 `Console` appender와 JUL의 `ConsoleHandler`는 초기화할 때의 
 
 근거: [TestLogger.java](https://github.com/valfirst/slf4j-test/blob/slf4j-test-3.0.3/src/main/java/com/github/valfirst/slf4jtest/TestLogger.java)의 `mdc()`. 실행 확인.
 
+반영 완료. 재현 테스트: `Slf4jProviderTest.slf4jTestWithOtherProvider`.
+
 ### 3. `slf4j.provider` 지정으로는 Spring Boot 테스트의 충돌을 해결할 수 없음 (Codex)
 
 **위치: 본문 1261행.** `slf4j.provider`를 지정하면 정상으로 동작한다고 하지만, 761~764행은 Spring Boot에서는 Logback을 제외해야 한다고 설명한다.
@@ -55,6 +59,8 @@ Spring Boot 4.1.1에 `slf4j.provider`를 `TestSLF4JServiceProvider`로 지정하
 > 다른 구현체를 테스트 실행 구성에서 제외하거나, 시스템 프로퍼티 ``slf4j.provider``를 ``com.github.valfirst.slf4jtest.TestSLF4JServiceProvider``로 지정하면 정상으로 동작합니다. 단, Spring Boot를 기동하는 테스트에서는 앞에서 설명한 ``LogbackLoggingSystem``의 검사 때문에 시스템 프로퍼티만으로는 해결되지 않습니다.
 
 근거: [LogbackLoggingSystem.java 4.1.1](https://github.com/spring-projects/spring-boot/blob/v4.1.1/core/spring-boot/src/main/java/org/springframework/boot/logging/logback/LogbackLoggingSystem.java) 423~434행. 실행 확인.
+
+반영 완료. 재현 테스트: `SpringTest.explicitProvider`. 본문에서는 하위 항목으로 나누었다.
 
 ### 4. LogCaptor는 닫은 뒤에도 JUL과 Logback 설정을 바꿔 놓음 (Codex)
 
@@ -74,6 +80,8 @@ Spring Boot 4.1.1에 `slf4j.provider`를 `TestSLF4JServiceProvider`로 지정하
 
 근거: [JavaUtilLoggingLoggerUtils.java 2.13.1](https://github.com/Hakky54/log-captor/blob/v2.13.1/src/main/java/nl/altindag/log/util/JavaUtilLoggingLoggerUtils.java), [LogCaptor.java 2.13.1](https://github.com/Hakky54/log-captor/blob/v2.13.1/src/main/java/nl/altindag/log/LogCaptor.java)의 `close()`. 실행 확인.
 
+반영 완료. 재현 테스트: `log-testing/logback`의 `LogCaptorSideEffectTest`.
+
 ### 5. `MemoryLog`는 제안에 그치지 않고 커밋되었음 (Claude)
 
 **위치: 본문 1401행.** LOGGING-87이 등록되었지만 배포된 jar에는 없다고 서술해, 반영되지 않은 제안처럼 이해된다.
@@ -85,6 +93,8 @@ Spring Boot 4.1.1에 `slf4j.provider`를 `TestSLF4JServiceProvider`로 지정하
 > 단위 테스트용으로 로그를 메모리에 저장하는 ``MemoryLog``가 2004년에 https://issues.apache.org/jira/browse/LOGGING-87[LOGGING-87]로 추가된 적이 있지만, 2005년에 배포 대상에서 빠져 1.1 이후의 정식 버전에는 들어 있지 않습니다.
 
 근거: [23e71e6](https://github.com/apache/commons-logging/commit/23e71e6), [d215df3](https://github.com/apache/commons-logging/commit/d215df3), LOGGING-87의 댓글. 저장소 이력과 1.1, 1.1.3, 1.2, 1.3.5, 1.4.0의 jar 대조 판정.
+
+반영 완료.
 
 ### 6. SLF4J 구현체는 프로세스마다 하나가 아님 (Claude, Codex)
 
@@ -98,6 +108,8 @@ provider는 `LoggerFactory` 클래스의 정적 필드에 저장되므로 그 �
 
 근거: [LoggerFactory.java 2.0.20](https://github.com/qos-ch/slf4j/blob/v_2.0.20/slf4j-api/src/main/java/org/slf4j/LoggerFactory.java). 실행 확인.
 
+반영 완료. 재현 테스트: `Slf4jProviderTest.providerPerClassLoader`.
+
 ## 표현을 보완할 사항
 
 ### 1. `logback-test.xml`이 있으면 `logback.xml`을 사용하지 않음 (Claude)
@@ -110,6 +122,8 @@ provider는 `LoggerFactory` 클래스의 정적 필드에 저장되므로 그 �
 
 근거: [Logback Configuration](https://logback.qos.ch/manual/configuration.html). 실행 확인.
 
+반영 완료. 재현 테스트: `Slf4jProviderTest.logbackTestXmlFirst`.
+
 ### 2. LogCaptor를 "구현체는 그대로 두고"로 분류함 (Claude)
 
 **위치: 본문 1192행.** 1304행은 LogCaptor가 Logback을 구현체로 사용한다고 설명한다. Log4j 2나 JUL을 사용하는 프로젝트에서는 테스트의 구현체가 Logback으로 바뀐다.
@@ -119,6 +133,8 @@ provider는 `LoggerFactory` 클래스의 정적 필드에 저장되므로 그 �
 > 단, LogCaptor는 Logback을 구현체로 사용하므로 다른 구현체를 사용하는 프로젝트에서는 테스트의 로그가 Logback으로 전달됩니다.
 
 근거: [logcaptor 2.13.1 POM](https://repo1.maven.org/maven2/io/github/hakky54/logcaptor/2.13.1/logcaptor-2.13.1.pom). `logback-classic`, `log4j-to-slf4j`, `jul-to-slf4j`가 compile 범위다.
+
+반영 완료.
 
 ### 3. 정적 로거의 로그는 테스트 사이에 누적됨 (Codex)
 
@@ -130,6 +146,8 @@ provider는 `LoggerFactory` 클래스의 정적 필드에 저장되므로 그 �
 
 근거: [SLF4J Test Usage](https://valfirst.github.io/slf4j-test/usage.html), `TestLoggerFactoryExtension.java`. 누적과 `clear()`, `clearAll()`의 범위는 실행 확인, 확장의 동작은 소스 대조 판정이다.
 
+반영 완료. 재현 테스트: `log-testing/slf4j-test`의 `StaticLoggerTest`. 확장의 동작도 실행으로 확인했다.
+
 ### 4. 정규식은 값이 맞는지를 검증하지 못함 (Codex)
 
 **위치: 본문 1169행.** 1160행은 기록한 용량이 맞는지 확인되지 않는 것을 문제로 들었지만, `\d{1,3}%`는 형식만 확인한다. 책도 정확한 값을 검증하려면 `DiskSpaceMeter`를 인터페이스로 추상화하라고 설명한다.
@@ -139,6 +157,8 @@ provider는 `LoggerFactory` 클래스의 정적 필드에 저장되므로 그 �
 > 남은 디스크 용량처럼 실행할 때마다 달라지는 값이 메시지에 들어간다면 ``남은 용량 \d{1,3}%`` 같은 정규식으로 형식을 검증합니다. 값이 맞는지까지 검증하려면 용량을 측정하는 객체도 주입받게 하고, 테스트에서 고정된 값을 반환하는 객체를 전달합니다.
 
 근거: [CheckDiskSpaceTaskTest.java](https://github.com/wikibook/spring-batch-with-ai/blob/main/ch03-log-batch/src/test/java/kr/co/wikibook/logbatch/CheckDiskSpaceTaskTest.java), 책 3장. 원문 대조 판정.
+
+반영 완료.
 
 ### 5. Commons Logging에 LogCaptor만 추가하면 된다는 결론의 전제 (Codex)
 
@@ -150,6 +170,8 @@ provider는 `LoggerFactory` 클래스의 정적 필드에 저장되므로 그 �
 
 근거: [LogFactory.java 1.4.0](https://github.com/apache/commons-logging/blob/rel/commons-logging-1.4.0/src/main/java/org/apache/commons/logging/LogFactory.java). 실행 확인. 설정이 없는 구성에서는 1.3.0, 1.3.5, 1.4.0 모두 수집되었다.
 
+반영 완료. 재현 테스트: `log-testing/jcl`의 `ExplicitLogFactoryTest`.
+
 ### 6. 직접 만든 `LoggerContext`는 설정 오류를 출력하지 않음 (Codex)
 
 **위치: 본문 1093~1115행.** 틀린 서술은 아니지만 알아 둘 차이다. encoder를 빠뜨린 설정을 `doConfigure()`로 읽으니 예외가 발생하지 않았고 로그도 출력되지 않았다. 같은 설정을 `logback.xml`로 두면 Logback이 오류를 콘솔에 출력했다. XML 문법 오류는 `JoranException`이 발생한다.
@@ -160,9 +182,13 @@ provider는 `LoggerFactory` 클래스의 정적 필드에 저장되므로 그 �
 
 근거: [StatusUtil.java 1.5.38](https://github.com/qos-ch/logback/blob/v_1.5.38/logback-core/src/main/java/ch/qos/logback/core/status/StatusUtil.java). 실행 확인. 본문처럼 MDC 어댑터를 지정한 정상 설정에서는 `true`, encoder가 없으면 `false`였다.
 
+반영 완료. 재현 테스트: `LoggingConfigTest.configurationError`.
+
 ### 7. 정리 항목에도 충돌 조건이 필요함 (Claude)
 
 **위치: 본문 1417행.** "테스트용 팩토리를 전달하고"는 2번과 3번의 조건을 생략한다. 1228~1232행의 선택 기준과 맞춰 "Logback의 ``LoggerContext``나 slf4j-test의 팩토리를 전달하고"로 구체화하면 충분하다.
+
+반영 완료.
 
 ## 확인한 사항
 
@@ -191,4 +217,4 @@ provider는 `LoggerFactory` 클래스의 정적 필드에 저장되므로 그 �
 - 책의 인용은 원고로 대조했다. 조판된 책의 쪽 번호와 문구는 확인하지 않았다.
 - LogUnit과 LogCaptor를 병렬로 실행했을 때 로그가 섞이는 현상은 재현하지 않았다. LogUnit의 제약은 README 대조 판정이다.
 - 앱 서버처럼 클래스로더가 여러 개인 환경은 `URLClassLoader` 두 개로만 재현했다.
-- 이 기록의 2~6번 항목을 재현하는 테스트는 예제 프로젝트에 아직 없다.
+- `MemoryLog`의 이력은 저장소 이력으로만 확인했으므로 재현 테스트가 없다.
