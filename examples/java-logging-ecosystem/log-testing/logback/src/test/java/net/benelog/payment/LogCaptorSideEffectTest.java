@@ -22,12 +22,12 @@ class LogCaptorSideEffectTest {
 		var julLogger = java.util.logging.Logger.getLogger("app");
 		Logger logger = (Logger) LoggerFactory.getLogger("app");
 		logger.setAdditive(false);
-		assertThat(julRoot.getHandlers()).hasOnlyElementsOfType(ConsoleHandler.class);
+		assertThat(julRoot.getHandlers()).hasSize(1).hasOnlyElementsOfType(ConsoleHandler.class);
 		assertThat(julLogger.getLevel()).isNull();
 
 		LogCaptor.forName("app").close();
 
-		assertThat(julRoot.getHandlers()).hasOnlyElementsOfType(SLF4JBridgeHandler.class);
+		assertThat(julRoot.getHandlers()).hasSize(1).hasOnlyElementsOfType(SLF4JBridgeHandler.class);
 		assertThat(julLogger.getLevel()).isEqualTo(java.util.logging.Level.ALL);
 		assertThat(logger.isAdditive()).isTrue();
 	}

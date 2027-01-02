@@ -150,4 +150,13 @@ class Slf4jProviderTest {
 
 		assertThat(result.stdout()).contains("LOGBACK-TEST INFO");
 	}
+
+	@Test
+	@DisplayName("Logback이 직접 읽은 설정 파일에서 appender 이름이 틀리면 경고를 콘솔에 출력한다")
+	void wrongAppenderRefPrinted() {
+		var result = Scenario.main(SLF4J, "slf4j-api", "logback-classic", "logback-core")
+				.directory(Path.of("src/scenarios/logback-wrong-ref")).run();
+
+		assertThat(result.stdout()).contains("Appender named [CONSOL] could not be found");
+	}
 }

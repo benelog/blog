@@ -122,4 +122,18 @@ class CommonsLoggingDiscoveryTest {
 
 		assertThat(result.stdout().lines()).as(result.output()).contains("toString=" + expectedCount);
 	}
+
+	@Test
+	@DisplayName("LogCaptor는 log4j-slf4j2-impl이 함께 있으면 JCL 로그를 수집하지 못한다")
+	void logCaptorWithCompetingProvider() {
+		String main = Scenario.PACKAGE + "jcl.LogCaptorMain";
+		String[] logCaptor = {"commons-logging", "slf4j-api", "logcaptor", "log4j-to-slf4j", "jul-to-slf4j", "log4j-api",
+				"logback-classic", "logback-core"};
+
+		assertThat(Scenario.run(main, logCaptor).stdout()).contains("captured=[결제 승인: 1]");
+
+		var conflict = Scenario.main(main, "log4j-slf4j2-impl", "log4j-core").classpath(logCaptor).run();
+		assertThat(conflict.exitCode()).isNotZero();
+		assertThat(conflict.stderr()).contains("log4j-slf4j2-impl cannot be present with log4j-to-slf4j");
+	}
 }

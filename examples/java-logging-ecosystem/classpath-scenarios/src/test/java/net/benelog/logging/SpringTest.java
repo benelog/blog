@@ -48,6 +48,38 @@ class SpringTest {
 	}
 
 	@Test
+	@DisplayName("구현체가 Log4j 2이면 slf4j.provider로 slf4j-test를 지정해 Spring Boot를 기동할 수 있다")
+	void explicitProviderWithLog4j2() {
+		String main = "net.benelog.logging.spring.SpringBootTestLoggerMain";
+		String[] jars = {"spring-boot-without-backend", "log4j-slf4j2-impl", "log4j-api", "log4j-core", "log4j-jul",
+				"valfirst-slf4j-test"};
+
+		var conflict = Scenario.run(main, jars);
+		assertThat(conflict.exitCode()).isNotZero();
+		assertThat(conflict.stdout()).contains("started", "selected=org.apache.logging.slf4j.Log4jLoggerFactory");
+		assertThat(conflict.stderr()).contains("ClassCastException", "Log4jMDCAdapter");
+
+		var explicit = Scenario.main(main, jars)
+				.jvmArgs("-Dslf4j.provider=com.github.valfirst.slf4jtest.TestSLF4JServiceProvider").run();
+		assertThat(explicit.exitCode()).as(explicit.output()).isZero();
+		assertThat(explicit.stdout()).contains(
+				"started", "selected=com.github.valfirst.slf4jtest.TestLoggerFactory", "events=1");
+	}
+
+	@Test
+	@DisplayName("JUL 설정을 다시 읽으면 Spring Boot가 등록한 SLF4JBridgeHandler가 제거된다")
+	void julBridgeRemovedByReadConfiguration() {
+		var result = Scenario.run("net.benelog.logging.spring.SpringBootJulResetMain", "spring-boot-app");
+
+		assertThat(result.stdout().lines()).contains(
+				"before=org.slf4j.bridge.SLF4JBridgeHandler",
+				"LOGBACK INFO  app - JUL before",
+				"after=java.util.logging.ConsoleHandler");
+		assertThat(result.stdout()).doesNotContain("JUL after");
+		assertThat(result.stderr()).contains("JUL after");
+	}
+
+	@Test
 	@DisplayName("LoggingSystem을 none으로 지정하면 검사를 피한다")
 	void loggingSystemNone() {
 		var result = Scenario.main(BOOT, "valfirst-slf4j-test", "spring-boot-app")

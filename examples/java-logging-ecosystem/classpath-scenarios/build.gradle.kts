@@ -6,6 +6,7 @@ dependencies {
 	compileOnly(libs.logback.classic)
 	compileOnly(libs.log4j.api)
 	compileOnly(libs.log4j1)
+	compileOnly(libs.logcaptor)
 	compileOnly(libs.spring.boot.starter)
 	compileOnly(libs.valfirst.slf4j.test)
 
@@ -28,6 +29,9 @@ fun withTransitives(alias: String, vararg excludedGroups: String): FileCollectio
 	return files
 }
 classpathEntries["spring-boot-app"] = withTransitives("spring.boot.starter")
+// Logback과 Log4j 모듈을 제외한 구성. 테스트에서 구현체를 따로 추가한다.
+classpathEntries["spring-boot-without-backend"] =
+	withTransitives("spring.boot.starter", "ch.qos.logback", "org.apache.logging.log4j")
 classpathEntries["spring-context-app"] = withTransitives("spring.context")
 classpathEntries["lidalia-slf4j-test"] = withTransitives("lidalia.slf4j.test", "org.slf4j", "ch.qos.logback")
 classpathEntries["valfirst-slf4j-test"] = withTransitives("valfirst.slf4j.test", "org.slf4j", "ch.qos.logback")

@@ -2,6 +2,9 @@ package net.benelog.payment;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.RepeatedTest;
 import org.junit.jupiter.api.Test;
@@ -42,5 +45,20 @@ class StaticLoggerTest {
 
 		TestLoggerFactory.clearAll();
 		assertThat(logger.getAllLoggingEvents()).isEmpty();
+	}
+
+	@Test
+	@DisplayName("clearAll()은 다른 스레드가 getLoggingEvents()로 확인할 로그도 지운다")
+	void clearAllAffectsOtherThreads() throws Exception {
+		TestLogger logger = TestLoggerFactory.getTestLogger(StaticLoggerTest.class);
+		try (ExecutorService otherThread = Executors.newSingleThreadExecutor()) {
+			otherThread.submit(() -> log.info("다른 스레드")).get();
+
+			TestLoggerFactory.clear();
+			assertThat(otherThread.submit(() -> logger.getLoggingEvents().size()).get()).isEqualTo(1);
+
+			TestLoggerFactory.clearAll();
+			assertThat(otherThread.submit(() -> logger.getLoggingEvents().size()).get()).isZero();
+		}
 	}
 }

@@ -3,6 +3,8 @@ package net.benelog.payment;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
 
 import org.junit.jupiter.api.AfterEach;
@@ -79,28 +81,46 @@ class LoggingConfigTest {
 		assertThat(console.isStarted()).isFalse();
 	}
 
-	@ParameterizedTest(name = "encoder가 {0}")
+	@ParameterizedTest(name = "{0}: isErrorFree = {3}, isWarningOrErrorFree = {4}")
 	@CsvSource(quoteCharacter = '`', value = {
-			"없으면 오류가 기록된다, ``, false",
-			"있으면 오류가 없다, <encoder><pattern>%msg%n</pattern></encoder>, true"})
-	@DisplayName("직접 설정한 LoggerContext의 설정 오류는 예외 없이 StatusManager에만 기록된다")
-	void configurationError(String description, String encoder, boolean errorFree) throws JoranException {
+			"정상 설정, <encoder><pattern>%msg</pattern></encoder>, CONSOLE, true, true",
+			"encoder 누락, ``, CONSOLE, false, false",
+			"appender-ref 이름 오타, <encoder><pattern>%msg</pattern></encoder>, CONSOL, true, false"})
+	@DisplayName("직접 설정한 LoggerContext의 설정 문제는 콘솔에 출력되지 않고 StatusManager에만 기록된다")
+	void configurationProblem(String description, String encoder, String appenderRef, boolean errorFree,
+			boolean warningOrErrorFree) throws JoranException {
 		String xml = """
 				<configuration>
 					<appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">%s</appender>
-					<root level="INFO"><appender-ref ref="CONSOLE"/></root>
+					<root level="INFO"><appender-ref ref="%s"/></root>
 				</configuration>
-				""".formatted(encoder);
+				""".formatted(encoder, appenderRef);
 		LoggerContext context = new LoggerContext();
 		context.setMDCAdapter(new LogbackMDCAdapter());
 		JoranConfigurator configurator = new JoranConfigurator();
 		configurator.setContext(context);
 
-		configurator.doConfigure(new ByteArrayInputStream(xml.getBytes(StandardCharsets.UTF_8)));
+		PrintStream originalOut = System.out;
+		PrintStream originalErr = System.err;
+		ByteArrayOutputStream console = new ByteArrayOutputStream();
+		PrintStream captured = new PrintStream(console, true);
+		StatusUtil status = new StatusUtil(context);
+		try {
+			System.setOut(captured);
+			System.setErr(captured);
+			configurator.doConfigure(new ByteArrayInputStream(xml.getBytes(StandardCharsets.UTF_8)));
 
-		assertThat(new StatusUtil(context).isErrorFree(0)).isEqualTo(errorFree);
-		assertThat(consoleAppender(context).isStarted()).isEqualTo(errorFree);
-		context.stop();
+			assertThat(console.toString()).isEmpty();
+			assertThat(status.isErrorFree(0)).isEqualTo(errorFree);
+			assertThat(status.isWarningOrErrorFree(0)).isEqualTo(warningOrErrorFree);
+
+			context.getLogger("app").info("approved");
+			assertThat(console.toString()).isEqualTo(warningOrErrorFree ? "approved" : "");
+		} finally {
+			System.setOut(originalOut);
+			System.setErr(originalErr);
+			context.stop();
+		}
 	}
 
 	private static Appender<ILoggingEvent> consoleAppender(LoggerContext context) {

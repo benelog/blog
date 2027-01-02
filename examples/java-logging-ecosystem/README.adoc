@@ -77,10 +77,10 @@ https://blog.benelog.net/java-logging-ecosystem.html[Java 로깅 라이브러리
 |link:logger-injection/src/test/java/net/benelog/payment/[logger-injection의 테스트], link:classpath-scenarios/src/test/java/net/benelog/logging/SpringTest.java[SpringTest]: `destroyMethod`를 비우지 않았을 때의 Log4j 2
 
 |로그를 검증하는 테스트 라이브러리: SLF4J
-|link:log-testing/slf4j-test/src/test/java/net/benelog/payment/PaymentServiceTest.java[PaymentServiceTest](valfirst/slf4j-test), link:log-testing/logback/src/test/java/net/benelog/payment/[log-testing/logback의 테스트], link:classpath-scenarios/src/test/java/net/benelog/logging/Slf4jProviderTest.java[Slf4jProviderTest]: slf4j-test와 Logback의 충돌, link:logger-injection/src/test/java/net/benelog/payment/PaymentServiceSlf4jTestingTest.java[PaymentServiceSlf4jTestingTest]: slf4jtesting의 제약
+|link:log-testing/slf4j-test/src/test/java/net/benelog/payment/PaymentServiceTest.java[PaymentServiceTest](valfirst/slf4j-test), link:log-testing/logback/src/test/java/net/benelog/payment/[log-testing/logback의 테스트], link:classpath-scenarios/src/test/java/net/benelog/logging/Slf4jProviderTest.java[Slf4jProviderTest]: slf4j-test와 다른 구현체의 충돌, link:classpath-scenarios/src/test/java/net/benelog/logging/SpringTest.java[SpringTest]: Spring Boot에서 ``slf4j.provider``를 지정했을 때와 JUL 설정을 다시 읽었을 때, link:logger-injection/src/test/java/net/benelog/payment/PaymentServiceSlf4jTestingTest.java[PaymentServiceSlf4jTestingTest]: slf4jtesting의 제약
 
 |로그를 검증하는 테스트 라이브러리: Log4j 2, JUL, JCL
-|link:log-testing/log4j2/src/test/java/net/benelog/payment/[log-testing/log4j2], link:log-testing/jul/src/test/java/net/benelog/payment/[log-testing/jul], link:log-testing/jcl/src/test/java/net/benelog/payment/[log-testing/jcl]의 테스트
+|link:log-testing/log4j2/src/test/java/net/benelog/payment/[log-testing/log4j2], link:log-testing/jul/src/test/java/net/benelog/payment/[log-testing/jul], link:log-testing/jcl/src/test/java/net/benelog/payment/[log-testing/jcl]의 테스트, link:classpath-scenarios/src/test/java/net/benelog/logging/CommonsLoggingDiscoveryTest.java[CommonsLoggingDiscoveryTest]: LogCaptor와 ``log4j-slf4j2-impl``의 충돌
 |===
 
 아래 명령은 Maven 예제의 의존성 트리를 출력합니다.
@@ -103,7 +103,9 @@ mvn -f maven/slf4jtesting-version-mediation/pom.xml dependency:tree
 `spring-jcl513`, `spring-core709`처럼 이름에 버전이 들어 있는 항목은 특정 버전의 동작을 확인하는 용도이므로 바꾸지 않습니다.
 
 새 조합을 추가할 때는 `libs.versions.toml`의 `[libraries]`에 라이브러리를 등록하고, 테스트에서 그 이름을 나열합니다.
-`classpath-scenarios`는 전이 의존성을 추가하지 않으므로 필요한 jar를 모두 나열해야 합니다.
+``classpath-scenarios``는 기본적으로 전이 의존성을 추가하지 않으므로 필요한 jar를 모두 나열해야 합니다.
+``build.gradle.kts``에서 ``withTransitives``로 등록한 이름(`spring-boot-app`, `valfirst-slf4j-test` 등)만 전이 의존성을 포함합니다.
+이 중 slf4j-test 두 항목은 SLF4J와 Logback을, ``spring-boot-without-backend``는 Logback과 Log4j 모듈을 제외한 구성입니다.
 
 [source,java]
 ----
